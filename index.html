@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PragMatrix AI</title>
+  <!-- Google Font identico al concept: Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-main: #202020;
+      --bg-card: #0b0b0b;
+      --bg-btn: #111111;
+      --border-card: #2d2d2d;
+      --border-btn: #3a3a3a;
+      --border-input: #3d3d3d;
+      --text-white: #f5f5f5;
+      --text-gray: #b3b3b3;
+      --text-muted: #7e7e7e;
+      --green-dot: #38d97c;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-white);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Animazioni minimal */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* SIDEBAR SINISTRA */
+    .sidebar {
+      width: 248px;
+      padding: 12px 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex-shrink: 0;
+      z-index: 20;
+      animation: fadeIn 0.5s var(--ease-out) both;
+    }
+
+    .side-card {
+      background-color: var(--bg-card);
+      border: 1px solid var(--border-card);
+      border-radius: 26px;
+      padding: 16px 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Logo in alto a sinistra */
+    .brand {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--text-white);
+      margin-bottom: 16px;
+      transition: opacity 0.2s ease;
+    }
+
+    .brand:hover {
+      opacity: 0.85;
+    }
+
+    .brand img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+    }
+
+    .brand-text {
+      font-size: 19px;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text strong {
+      font-weight: 800;
+    }
+
+    .brand-text span {
+      font-weight: 400;
+    }
+
+    /* Pulsanti menu a pillola */
+    .menu-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .pill-btn {
+      width: 100%;
+      height: 36px;
+      background-color: var(--bg-btn);
+      border: 1px solid var(--border-btn);
+      border-radius: 999px;
+      color: var(--text-white);
+      font-size: 13px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover {
+      background-color: #1c1c1c;
+      border-color: #555555;
+    }
+
+    .pill-btn:active {
+      transform: scale(0.97);
+    }
+
+    .pill-btn svg {
+      width: 15px;
+      height: 15px;
+      flex-shrink: 0;
+    }
+
+    /* Seconda card: Chat */
+    .chat-card {
+      flex: 1;
+      padding: 18px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .chat-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 24px;
+    }
+
+    .chat-header span {
+      font-size: 18px;
+      font-weight: 700;
+      color: #6b6b6b;
+    }
+
+    .chat-header svg {
+      width: 17px;
+      height: 17px;
+      color: #6b6b6b;
+      cursor: pointer;
+    }
+
+    .chat-login-prompt {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      padding: 4px 2px;
+      transition: opacity 0.2s ease;
+    }
+
+    .chat-login-prompt:hover {
+      opacity: 0.85;
+    }
+
+    .chat-login-prompt svg {
+      width: 36px;
+      height: 36px;
+      color: #b5b5b5;
+      flex-shrink: 0;
+    }
+
+    .chat-login-prompt p {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.25;
+      color: #d4d4d4;
+    }
+
+    .chat-history {
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+      overflow-y: auto;
+    }
+
+    .history-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--text-gray);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .history-item:hover {
+      background: #1a1a1a;
+      color: var(--text-white);
+    }
+
+    /* AREA PRINCIPALE */
+    .main {
+      flex: 1;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      padding: 14px 22px 18px;
+    }
+
+    /* Top bar destra */
+    .topbar {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      height: 34px;
+    }
+
+    .mobile-toggle {
+      display: none;
+      margin-right: auto;
+      background: none;
+      border: 1px solid var(--border-btn);
+      color: var(--text-white);
+      border-radius: 8px;
+      padding: 5px 8px;
+      cursor: pointer;
+    }
+
+    .login-top {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      border: none;
+      color: var(--text-white);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: opacity 0.2s ease;
+    }
+
+    .login-top:hover {
+      opacity: 0.78;
+    }
+
+    .login-top svg {
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Contenuto centrale */
+    .center-area {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow-y: auto;
+      padding-bottom: 50px;
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      animation: fadeUp 0.65s var(--ease-out) both;
+    }
+
+    .hero.hidden {
+      display: none;
+    }
+
+    .hero-owl {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      margin: 0 auto 14px;
+      display: block;
+      transition: transform 0.4s var(--ease-out);
+    }
+
+    .hero-owl:hover {
+      transform: scale(1.06);
+    }
+
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .hero p {
+      font-size: clamp(14px, 1.35vw, 17px);
+      font-weight: 500;
+      line-height: 1.4;
+      color: #e0e0e0;
+    }
+
+    /* Area messaggi chat */
+    .messages {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 680px;
+      margin-bottom: auto;
+      padding: 12px 0;
+    }
+
+    .messages.active {
+      display: flex;
+    }
+
+    .msg {
+      display: flex;
+      gap: 10px;
+      animation: fadeUp 0.35s var(--ease-out) both;
+    }
+
+    .msg.user {
+      justify-content: flex-end;
+    }
+
+    .bubble {
+      max-width: 80%;
+      padding: 11px 16px;
+      border-radius: 16px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+
+    .msg.user .bubble {
+      background: #0f0f0f;
+      border: 1px solid var(--border-input);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+
+    .msg.ai .bubble {
+      background: transparent;
+      color: #e8e8e8;
+      padding-left: 0;
+    }
+
+    /* Barra prompt in basso */
+    .composer {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto 4px;
+      animation: fadeUp 0.75s var(--ease-out) 0.1s both;
+    }
+
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .prompt-input-wrap {
+      flex: 1;
+      height: 46px;
+      background-color: #191919;
+      border: 1px solid var(--border-input);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      padding: 0 8px 0 12px;
+      gap: 10px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .prompt-input-wrap:focus-within {
+      border-color: #666666;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+    }
+
+    .plus-btn {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 4px;
+    }
+
+    .prompt-input-wrap input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 500;
+    }
+
+    .prompt-input-wrap input::placeholder {
+      color: #606060;
+      font-weight: 600;
+    }
+
+    .send-btn {
+      width: 34px;
+      height: 30px;
+      border-radius: 8px;
+      border: none;
+      background: #424242;
+      color: #202020;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .send-btn.active {
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .send-btn:active {
+      transform: scale(0.93);
+    }
+
+    .prompt-right-tools {
+      height: 46px;
+      background-color: #191919;
+      border: 1px solid var(--border-input);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      padding: 0 6px;
+    }
+
+    .tool-btn {
+      background: none;
+      border: none;
+      color: #e0e0e0;
+      width: 32px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .tool-divider {
+      width: 1px;
+      height: 22px;
+      background: #3d3d3d;
+      margin: 0 2px;
+    }
+
+    /* Riga inferiore (modello + mode + disclaimer GEK) */
+    .bottom-meta {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 9px;
+      flex-wrap: wrap;
+    }
+
+    .meta-pill {
+      height: 22px;
+      background: #141414;
+      border: 1px solid #3c3c3c;
+      border-radius: 999px;
+      padding: 0 10px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 10.5px;
+      color: #e6e6e6;
+      cursor: pointer;
+    }
+
+    .meta-pill strong {
+      font-weight: 700;
+    }
+
+    .meta-pill select {
+      background: transparent;
+      border: none;
+      outline: none;
+      color: #cfcfcf;
+      font-size: 10.5px;
+      font-weight: 500;
+      cursor: pointer;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .meta-pill select option {
+      background: #191919;
+      color: #fff;
+    }
+
+    .green-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--green-dot);
+    }
+
+    .gek-disclaimer {
+      font-size: 10.5px;
+      font-weight: 500;
+      color: #888888;
+      margin-left: auto;
+    }
+
+    /* Banner Cookie identico al concept */
+    .cookie-card {
+      position: fixed;
+      right: 14px;
+      bottom: 14px;
+      width: 242px;
+      background-color: #161616;
+      border: 1px solid #3d3d3d;
+      border-radius: 20px;
+      padding: 18px 16px 14px;
+      z-index: 40;
+      animation: fadeUp 0.6s var(--ease-out) 0.25s both;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .cookie-card.hide {
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+    }
+
+    .cookie-card p {
+      font-size: 11px;
+      font-weight: 500;
+      line-height: 1.38;
+      color: #dcdcdc;
+      margin-bottom: 14px;
+    }
+
+    .cookie-btns {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cookie-btn {
+      flex: 1;
+      height: 30px;
+      border-radius: 999px;
+      border: none;
+      background-color: #c2c2c2;
+      color: #0e0e0e;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, transform 0.12s ease;
+    }
+
+    .cookie-btn:hover {
+      background-color: #e2e2e2;
+    }
+
+    .cookie-btn:active {
+      transform: scale(0.96);
+    }
+
+    .cookie-links {
+      display: flex;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 500;
+    }
+
+    .cookie-links a {
+      color: #b8b8b8;
+      text-decoration: underline;
+    }
+
+    /* Modale Log-in */
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease;
+    }
+
+    .modal-bg.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-box {
+      width: 100%;
+      max-width: 340px;
+      background: #141414;
+      border: 1px solid #3a3a3a;
+      border-radius: 22px;
+      padding: 24px;
+      text-align: center;
+    }
+
+    .modal-box h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .modal-box p {
+      font-size: 12px;
+      color: #9e9e9e;
+      margin-bottom: 16px;
+    }
+
+    .modal-box input {
+      width: 100%;
+      height: 38px;
+      background: #1f1f1f;
+      border: 1px solid #3a3a3a;
+      border-radius: 10px;
+      padding: 0 12px;
+      color: #fff;
+      font-size: 13px;
+      margin-bottom: 10px;
+      outline: none;
+    }
+
+    .modal-box button.submit {
+      width: 100%;
+      height: 38px;
+      border-radius: 999px;
+      border: none;
+      background: #e2e2e2;
+      color: #0e0e0e;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Mobile */
+    @media (max-width: 900px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        background: var(--bg-main);
+        transform: translateX(-100%);
+        transition: transform 0.3s var(--ease-out);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .mobile-toggle {
+        display: inline-flex;
+      }
+      .gek-disclaimer {
+        width: 100%;
+        margin-left: 0;
+      }
+      .cookie-card {
+        left: 14px;
+        right: 14px;
+        width: auto;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="side-card">
+      <a href="#" class="brand" onclick="resetChat(event)">
+        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Logo" />
+        <span class="brand-text"><strong>Prag</strong><span>Matrix</span></span>
+      </a>
+
+      <div class="menu-list">
+        <button class="pill-btn" onclick="resetChat()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 4v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/></svg>
+          New Chat
+        </button>
+
+        <button class="pill-btn" onclick="quickSend('Create an image or video concept')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
+          AI Picture and Videos
+        </button>
+
+        <button class="pill-btn" onclick="quickSend('Show available plugins')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/></svg>
+          Plugins
+        </button>
+
+        <button class="pill-btn" onclick="quickSend('Show more options')">
+          More Options
+        </button>
+      </div>
+    </div>
+
+    <div class="side-card chat-card">
+      <div class="chat-header">
+        <span>Chat</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </div>
+
+      <div class="chat-login-prompt" id="loginPromptBox" onclick="openLogin()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
+        <p>Log-in to save<br />your Pragma<br />Chats</p>
+      </div>
+
+      <div class="chat-history" id="chatHistory"></div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="topbar">
+      <button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <button class="login-top" onclick="openLogin()">
+        <span>Log-In</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
+      </button>
+    </div>
+
+    <div class="center-area" id="scrollArea">
+      <div class="hero" id="hero">
+        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Owl" class="hero-owl" />
+        <h1>Less noise. Clearer calls.</h1>
+        <p>Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
+      </div>
+
+      <div class="messages" id="messages"></div>
+    </div>
+
+    <!-- PROMPT BAR -->
+    <div class="composer">
+      <div class="prompt-row">
+        <form class="prompt-input-wrap" id="promptForm">
+          <button type="button" class="plus-btn" aria-label="Add">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input type="text" id="promptInput" placeholder="Ask Pragma anything..." autocomplete="off" />
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+          </button>
+        </form>
+
+        <div class="prompt-right-tools">
+          <button type="button" class="tool-btn" aria-label="Voice">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+          </button>
+          <div class="tool-divider"></div>
+          <button type="button" class="tool-btn" aria-label="More">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bottom-meta">
+        <label class="meta-pill">
+          <strong>Pragma 1.6</strong>
+          <select id="modelTier">
+            <option>Medium</option>
+            <option>Pro</option>
+            <option>Fast</option>
+          </select>
+        </label>
+
+        <label class="meta-pill">
+          <strong>Mode</strong>
+          <select id="modeType">
+            <option>Enhanced Chat</option>
+            <option>Deep Synthesis</option>
+            <option>Workflow Exec</option>
+          </select>
+          <span class="green-dot"></span>
+        </label>
+
+        <span class="gek-disclaimer">GEK PragMatrix is an AI and can make mistakes.</span>
+      </div>
+    </div>
+  </main>
+
+  <!-- COOKIE BANNER -->
+  <div class="cookie-card" id="cookieCard">
+    <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
+    <div class="cookie-btns">
+      <button class="cookie-btn" onclick="closeCookies()">Accept</button>
+      <button class="cookie-btn" onclick="closeCookies()">Decline</button>
+    </div>
+    <div class="cookie-links">
+      <a href="#" onclick="return false;">Cookie Policy</a>
+      <a href="#" onclick="return false;">Terms and conditions</a>
+    </div>
+  </div>
+
+  <!-- MODALE LOG-IN -->
+  <div class="modal-bg" id="loginModal" onclick="if(event.target===this) closeLogin()">
+    <div class="modal-box">
+      <h2>Log-In</h2>
+      <p>Save your Pragma 1.6 chats and preferences.</p>
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button class="submit" onclick="closeLogin()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    const input = document.getElementById('promptInput');
+    const sendBtn = document.getElementById('sendBtn');
+    const form = document.getElementById('promptForm');
+    const hero = document.getElementById('hero');
+    const messages = document.getElementById('messages');
+    const loginPromptBox = document.getElementById('loginPromptBox');
+    const chatHistory = document.getElementById('chatHistory');
+    const scrollArea = document.getElementById('scrollArea');
+
+    input.addEventListener('input', () => {
+      sendBtn.classList.toggle('active', input.value.trim().length > 0);
+    });
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = input.value.trim();
+      if (!text) return;
+      sendMsg(text);
+    });
+
+    function quickSend(text) {
+      document.getElementById('sidebar').classList.remove('open');
+      sendMsg(text);
+    }
+
+    function sendMsg(text) {
+      input.value = '';
+      sendBtn.classList.remove('active');
+      hero.classList.add('hidden');
+      messages.classList.add('active');
+
+      loginPromptBox.style.display = 'none';
+      chatHistory.style.display = 'flex';
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.textContent = text;
+      chatHistory.prepend(item);
+
+      const u = document.createElement('div');
+      u.className = 'msg user';
+      u.innerHTML = `<div class="bubble"></div>`;
+      u.querySelector('.bubble').textContent = text;
+      messages.appendChild(u);
+
+      const a = document.createElement('div');
+      a.className = 'msg ai';
+      a.innerHTML = `<div class="bubble">Pragma 1.6 (${document.getElementById('modeType').value}): ricevuto. Collega qui la tua API per generare risposte reali.</div>`;
+      messages.appendChild(a);
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    function resetChat(e) {
+      if (e) e.preventDefault();
+      messages.innerHTML = '';
+      messages.classList.remove('active');
+      hero.classList.remove('hidden');
+      document.getElementById('sidebar').classList.remove('open');
+    }
+
+    function closeCookies() {
+      const card = document.getElementById('cookieCard');
+      card.classList.add('hide');
+      setTimeout(() => (card.style.display = 'none'), 250);
+    }
+
+    function openLogin() {
+      document.getElementById('loginModal').classList.add('open');
+    }
+
+    function closeLogin() {
+      document.getElementById('loginModal').classList.remove('open');
+    }
+  </script>
+</body>
+</html>

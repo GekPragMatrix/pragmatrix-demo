@@ -10,6 +10,7 @@
 
   <style>
     :root {
+      --font-main: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
       --bg-main: #18191c;
       --bg-card: rgba(14, 15, 18, 0.72);
       --bg-btn: rgba(24, 26, 30, 0.72);
@@ -35,7 +36,17 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif; -webkit-tap-highlight-color: transparent; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: var(--font-main);
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body, button, input, select, textarea {
+      font-family: var(--font-main);
+    }
 
     body {
       background:
@@ -133,42 +144,14 @@
     .gen-svg-wrap { max-width: min(100%, 460px); border-radius: 16px; overflow: hidden; border: 1px solid rgba(255,255,255,0.16); background: #101114; margin-top: 8px; box-shadow: var(--glass-card); }
     .gen-svg-wrap svg { display: block; width: 100%; height: auto; }
 
-    /* Barra pulsanti sotto ogni risposta */
     .msg-actions { position: relative; display: flex; align-items: center; gap: 4px; opacity: 0.85; transition: opacity 0.2s ease; }
     .msg.ai:hover .msg-actions { opacity: 1; }
-    .act-btn {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: #b4b8c2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-spring);
-    }
+    .act-btn { width: 28px; height: 28px; border-radius: 8px; border: 1px solid transparent; background: transparent; color: #b4b8c2; display: inline-flex; align-items: center; justify-content: center; cursor: pointer; transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-spring); }
     .act-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: #fff; transform: translateY(-1px); }
     .act-btn.active { color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); }
     .act-status { font-size: 10.5px; color: #9da2ad; margin-left: 4px; }
 
-    .act-menu {
-      position: absolute;
-      left: 0;
-      bottom: calc(100% + 6px);
-      min-width: 158px;
-      background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.92) 100%);
-      backdrop-filter: blur(18px);
-      border: 1px solid rgba(255,255,255,0.18);
-      border-radius: 14px;
-      padding: 5px;
-      display: none;
-      flex-direction: column;
-      gap: 3px;
-      box-shadow: var(--glass-card);
-      z-index: 35;
-    }
+    .act-menu { position: absolute; left: 0; bottom: calc(100% + 6px); min-width: 158px; background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.92) 100%); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 5px; display: none; flex-direction: column; gap: 3px; box-shadow: var(--glass-card); z-index: 35; }
     .act-menu.open { display: flex; }
     .act-menu button { height: 28px; border-radius: 999px; border: none; background: transparent; color: #e8eaef; font-size: 11px; font-weight: 600; text-align: left; padding: 0 10px; cursor: pointer; }
     .act-menu button:hover { background: rgba(255,255,255,0.1); }
@@ -662,8 +645,12 @@
         try { data = JSON.parse(raw); } catch (_) {}
 
         if (!res.ok) {
-          const msg = typeof data?.error === 'string' ? data.error : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
-          throw new Error(msg);
+          const errMsg =
+            (typeof data?.error === 'string' && data.error) ||
+            data?.error?.message ||
+            (raw && raw.trim()) ||
+            `HTTP ${res.status}`;
+          throw new Error(errMsg);
         }
 
         aBubble.innerHTML = '';
@@ -694,7 +681,8 @@
           aBubble.textContent = 'Nessuna risposta.';
         }
       } catch (err) {
-        lastReply = `Errore: ${err.message}`;
+        const msg = err?.message || 'Errore di rete';
+        lastReply = `Errore: ${msg}`;
         aBubble.textContent = lastReply;
       }
 

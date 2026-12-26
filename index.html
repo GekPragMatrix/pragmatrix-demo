@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>PragMatrix AI</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -10,17 +10,18 @@
 
   <style>
     :root {
-      --bg-main: #202020;
+      --bg-main: #1b1b1b;
       --bg-card: #0b0b0b;
       --bg-btn: #111111;
-      --border-card: #2d2d2d;
-      --border-btn: #3a3a3a;
-      --border-input: #3d3d3d;
+      --bg-surface: #171717;
+      --border-card: #292929;
+      --border-btn: #343434;
+      --border-input: #3c3c3c;
       --text-white: #f5f5f5;
       --text-gray: #b3b3b3;
-      --text-muted: #7e7e7e;
+      --text-muted: #7a7a7a;
       --green-dot: #38d97c;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     * {
@@ -28,45 +29,77 @@
       margin: 0;
       padding: 0;
       font-family: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      -webkit-tap-highlight-color: transparent;
     }
 
-    body {
+    html, body {
+      height: 100dvh;
       background-color: var(--bg-main);
       color: var(--text-white);
-      height: 100vh;
       overflow: hidden;
       display: flex;
       -webkit-font-smoothing: antialiased;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    /* Animazioni fluide */
+    @keyframes msgIn {
+      0% { opacity: 0; transform: translateY(14px) scale(0.985); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    @keyframes heroIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.97); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
+    @keyframes popIn {
+      0% { opacity: 0; transform: translateY(6px) scale(0.95); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes dotPulse {
+      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
+      40% { transform: scale(1.1); opacity: 1; }
+    }
+
+    @keyframes shimmer {
+      0% { background-position: -200% 0; }
+      100% { background-position: 200% 0; }
+    }
+
+    /* Overlay mobile sidebar */
+    .drawer-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(6px);
+      z-index: 25;
+      opacity: 0;
+      transition: opacity 0.28s var(--ease-spring);
+    }
+    .drawer-backdrop.open { display: block; opacity: 1; }
+
+    /* Sidebar */
     .sidebar {
       width: 248px;
       padding: 12px 10px 12px 12px;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      gap: 12px;
       flex-shrink: 0;
-      z-index: 20;
-      animation: fadeIn 0.5s var(--ease-out) both;
+      z-index: 30;
+      transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
-      background-color: var(--bg-card);
+      background: linear-gradient(180deg, #0e0e0e 0%, #090909 100%);
       border: 1px solid var(--border-card);
       border-radius: 26px;
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
     }
 
     .brand {
@@ -77,16 +110,15 @@
       text-decoration: none;
       color: var(--text-white);
       margin-bottom: 16px;
-      transition: opacity 0.2s ease;
+      transition: transform 0.25s var(--ease-spring), opacity 0.2s;
     }
-
-    .brand:hover { opacity: 0.85; }
+    .brand:hover { transform: translateY(-1px); opacity: 0.9; }
     .brand img { width: 22px; height: 22px; object-fit: contain; }
     .brand-text { font-size: 19px; letter-spacing: -0.02em; }
     .brand-text strong { font-weight: 800; }
     .brand-text span { font-weight: 400; }
 
-    .menu-list { display: flex; flex-direction: column; gap: 9px; }
+    .menu-list { display: flex; flex-direction: column; gap: 8px; }
 
     .pill-btn {
       width: 100%;
@@ -95,73 +127,108 @@
       border: 1px solid var(--border-btn);
       border-radius: 999px;
       color: var(--text-white);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
+      transition: transform 0.2s var(--ease-spring), background-color 0.2s, border-color 0.2s;
     }
-
-    .pill-btn:hover { background-color: #1c1c1c; border-color: #555555; }
-    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn:hover { background-color: #191919; border-color: #525252; transform: translateY(-1px); }
+    .pill-btn:active { transform: scale(0.96); }
     .pill-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    .chat-card { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; }
-    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
-    .chat-header span { font-size: 18px; font-weight: 700; color: #6b6b6b; }
-    .chat-header svg { width: 17px; height: 17px; color: #6b6b6b; cursor: pointer; }
+    /* Sottomenu minimal (accordion a pillola) */
+    .sub-drawer {
+      max-height: 0;
+      opacity: 0;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 0 2px;
+      transition: max-height 0.32s var(--ease-spring), opacity 0.24s ease, margin 0.28s var(--ease-spring);
+    }
+    .sub-drawer.open {
+      max-height: 180px;
+      opacity: 1;
+      margin-top: 2px;
+      margin-bottom: 4px;
+    }
+    .sub-pill {
+      height: 30px;
+      border-radius: 999px;
+      border: 1px solid #2b2b2b;
+      background: #141414;
+      color: #d6d6d6;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.18s, border-color 0.18s, color 0.18s;
+    }
+    .sub-pill:hover { background: #202020; border-color: #4d4d4d; color: #fff; }
+
+    .chat-card { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; min-height: 0; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+    .chat-header span { font-size: 17px; font-weight: 700; color: #6b6b6b; }
+    .chat-header svg { width: 17px; height: 17px; color: #6b6b6b; }
 
     .chat-login-prompt {
       display: flex;
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      padding: 4px 2px;
-      transition: opacity 0.2s ease;
+      padding: 6px 4px;
+      border-radius: 14px;
+      transition: background 0.2s, transform 0.2s var(--ease-spring);
     }
-
-    .chat-login-prompt:hover { opacity: 0.85; }
-    .chat-login-prompt svg { width: 36px; height: 36px; color: #b5b5b5; flex-shrink: 0; }
-    .chat-login-prompt p { font-size: 15px; font-weight: 600; line-height: 1.25; color: #d4d4d4; }
+    .chat-login-prompt:hover { background: #131313; transform: translateX(2px); }
+    .chat-login-prompt svg { width: 34px; height: 34px; color: #b5b5b5; flex-shrink: 0; }
+    .chat-login-prompt p { font-size: 14px; font-weight: 600; line-height: 1.25; color: #d4d4d4; }
 
     .chat-history { display: none; flex-direction: column; gap: 6px; overflow-y: auto; }
     .history-item {
       padding: 8px 10px;
-      border-radius: 10px;
-      font-size: 12.5px;
+      border-radius: 12px;
+      font-size: 12px;
       font-weight: 500;
       color: var(--text-gray);
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      transition: background 0.2s;
+      animation: popIn 0.28s var(--ease-spring) both;
+      transition: background 0.18s, color 0.18s;
     }
-    .history-item:hover { background: #1a1a1a; color: var(--text-white); }
+    .history-item:hover { background: #181818; color: var(--text-white); }
 
+    /* Main */
     .main {
       flex: 1;
       position: relative;
       display: flex;
       flex-direction: column;
-      height: 100vh;
-      padding: 14px 22px 18px;
+      height: 100dvh;
+      padding: 12px 20px calc(14px + env(safe-area-inset-bottom));
+      min-width: 0;
     }
 
-    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; }
+    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 36px; gap: 8px; }
     .mobile-toggle {
       display: none;
       margin-right: auto;
-      background: none;
+      background: #141414;
       border: 1px solid var(--border-btn);
       color: var(--text-white);
-      border-radius: 8px;
-      padding: 5px 8px;
+      border-radius: 10px;
+      padding: 6px 10px;
+      font-size: 14px;
       cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
     }
+    .mobile-toggle:active { transform: scale(0.94); }
 
     .login-top {
       display: flex;
@@ -173,10 +240,9 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.2s, transform 0.2s var(--ease-spring);
     }
-
-    .login-top:hover { opacity: 0.78; }
+    .login-top:hover { opacity: 0.8; transform: translateY(-1px); }
     .login-top svg { width: 18px; height: 18px; }
 
     .center-area {
@@ -186,10 +252,11 @@
       align-items: center;
       justify-content: center;
       overflow-y: auto;
-      padding-bottom: 50px;
+      padding: 8px 4px 28px;
+      scroll-behavior: smooth;
     }
 
-    .hero { text-align: center; max-width: 780px; animation: fadeUp 0.65s var(--ease-out) both; }
+    .hero { text-align: center; max-width: 760px; animation: heroIn 0.7s var(--ease-spring) both; }
     .hero.hidden { display: none; }
     .hero-owl {
       width: 68px;
@@ -197,142 +264,200 @@
       object-fit: contain;
       margin: 0 auto 14px;
       display: block;
-      transition: transform 0.4s var(--ease-out);
+      transition: transform 0.45s var(--ease-spring);
     }
-    .hero-owl:hover { transform: scale(1.06); }
-    .hero h1 {
-      font-size: clamp(32px, 4.2vw, 48px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: #ffffff;
-      margin-bottom: 14px;
-    }
-    .hero p { font-size: clamp(14px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; color: #e0e0e0; }
+    .hero-owl:hover { transform: scale(1.08) rotate(-2deg); }
+    .hero h1 { font-size: clamp(30px, 4.2vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; margin-bottom: 12px; }
+    .hero p { font-size: clamp(13.5px, 1.35vw, 16.5px); font-weight: 500; line-height: 1.45; color: #dcdcdc; }
 
     .messages {
       display: none;
       flex-direction: column;
-      gap: 16px;
+      gap: 14px;
       width: 100%;
-      max-width: 680px;
+      max-width: 700px;
       margin-bottom: auto;
-      padding: 12px 0;
+      padding: 8px 0;
     }
     .messages.active { display: flex; }
-    .msg { display: flex; gap: 10px; animation: fadeUp 0.35s var(--ease-out) both; }
+
+    .msg { display: flex; gap: 10px; animation: msgIn 0.36s var(--ease-spring) both; }
     .msg.user { justify-content: flex-end; }
 
     .bubble {
-      max-width: 80%;
+      max-width: min(84%, 560px);
       padding: 11px 16px;
-      border-radius: 16px;
+      border-radius: 18px;
       font-size: 13.5px;
-      line-height: 1.5;
+      line-height: 1.55;
       font-weight: 500;
       white-space: pre-wrap;
+      word-break: break-word;
     }
-
     .msg.user .bubble {
-      background: #0f0f0f;
+      background: #101010;
       border: 1px solid var(--border-input);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
+      color: #fff;
+      border-bottom-right-radius: 5px;
+    }
+    .msg.ai .bubble { background: transparent; color: #ececec; padding-left: 2px; }
+
+    .gen-img {
+      display: block;
+      max-width: min(100%, 440px);
+      border-radius: 16px;
+      border: 1px solid #323232;
+      margin-top: 8px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.38);
+      animation: msgIn 0.45s var(--ease-spring) both;
     }
 
-    .msg.ai .bubble { background: transparent; color: #e8e8e8; padding-left: 0; }
+    .img-skeleton {
+      width: min(100%, 340px);
+      height: 210px;
+      border-radius: 16px;
+      border: 1px solid #2e2e2e;
+      background: linear-gradient(90deg, #141414 25%, #232323 50%, #141414 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.4s infinite linear;
+      margin-top: 8px;
+    }
 
-    .composer { width: 100%; max-width: 640px; margin: 0 auto 4px; animation: fadeUp 0.75s var(--ease-out) 0.1s both; }
+    .typing-dots { display: inline-flex; align-items: center; gap: 4px; height: 18px; }
+    .typing-dots i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #b8b8b8;
+      display: block;
+      animation: dotPulse 1.1s infinite ease-in-out;
+    }
+    .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
+    .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
+
+    /* Composer */
+    .composer { width: 100%; max-width: 660px; margin: 0 auto; position: relative; }
     .prompt-row { display: flex; align-items: center; gap: 8px; }
 
     .prompt-input-wrap {
       flex: 1;
       height: 46px;
-      background-color: #191919;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-input);
       border-radius: 14px;
       display: flex;
       align-items: center;
       padding: 0 8px 0 12px;
-      gap: 10px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      gap: 8px;
+      min-width: 0;
+      transition: border-color 0.2s, box-shadow 0.25s var(--ease-spring);
     }
-
     .prompt-input-wrap:focus-within {
-      border-color: #666666;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+      border-color: #6b6b6b;
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.06);
     }
 
-    .plus-btn {
+    .icon-btn {
       background: none;
       border: none;
-      color: #e0e0e0;
+      color: #dcdcdc;
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 4px;
+      flex-shrink: 0;
+      transition: background 0.18s, color 0.18s, transform 0.18s var(--ease-spring);
     }
+    .icon-btn:hover { background: #242424; color: #fff; }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn.active-mode { background: #ffffff; color: #111111; }
 
     .prompt-input-wrap input {
       flex: 1;
+      min-width: 0;
       background: transparent;
       border: none;
       outline: none;
-      color: #ffffff;
+      color: #fff;
       font-size: 13.5px;
       font-weight: 500;
     }
-
-    .prompt-input-wrap input::placeholder { color: #606060; font-weight: 600; }
+    .prompt-input-wrap input::placeholder { color: #666; font-weight: 600; }
 
     .send-btn {
       width: 34px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: 9px;
       border: none;
-      background: #424242;
-      color: #202020;
+      background: #3d3d3d;
+      color: #1c1c1c;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      flex-shrink: 0;
+      transition: background 0.2s, color 0.2s, transform 0.18s var(--ease-spring);
     }
-
-    .send-btn.active { background: #ffffff; color: #111111; }
-    .send-btn:active { transform: scale(0.93); }
+    .send-btn.active { background: #fff; color: #111; }
+    .send-btn:active { transform: scale(0.92); }
 
     .prompt-right-tools {
       height: 46px;
-      background-color: #191919;
+      background-color: var(--bg-surface);
       border: 1px solid var(--border-input);
       border-radius: 14px;
       display: flex;
       align-items: center;
-      padding: 0 6px;
+      padding: 0 5px;
+      flex-shrink: 0;
     }
+    .tool-divider { width: 1px; height: 22px; background: #3b3b3b; margin: 0 2px; }
 
-    .tool-btn {
-      background: none;
-      border: none;
-      color: #e0e0e0;
-      width: 32px;
-      height: 30px;
+    /* Popover minimal */
+    .popover {
+      position: absolute;
+      bottom: calc(100% + 8px);
+      right: 0;
+      width: 210px;
+      background: #121212;
+      border: 1px solid #353535;
+      border-radius: 16px;
+      padding: 6px;
       display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      flex-direction: column;
+      gap: 4px;
+      opacity: 0;
+      transform: translateY(8px) scale(0.97);
+      pointer-events: none;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.45);
+      transition: opacity 0.2s, transform 0.26s var(--ease-spring);
+      z-index: 45;
     }
+    .popover.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .popover button {
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #e6e6e6;
+      font-size: 11.5px;
+      font-weight: 600;
+      text-align: left;
+      padding: 0 12px;
+      cursor: pointer;
+      transition: background 0.16s, border-color 0.16s;
+    }
+    .popover button:hover { background: #1d1d1d; border-color: #3e3e3e; }
 
-    .tool-divider { width: 1px; height: 22px; background: #3d3d3d; margin: 0 2px; }
-
-    .bottom-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
-
+    /* Meta row */
+    .bottom-meta { display: flex; align-items: center; gap: 8px; margin-top: 9px; flex-wrap: wrap; }
     .meta-pill {
-      height: 22px;
+      height: 24px;
       background: #141414;
-      border: 1px solid #3c3c3c;
+      border: 1px solid #383838;
       border-radius: 999px;
       padding: 0 10px;
       display: inline-flex;
@@ -341,87 +466,81 @@
       font-size: 10.5px;
       color: #e6e6e6;
       cursor: pointer;
+      transition: border-color 0.18s, transform 0.18s var(--ease-spring);
     }
-
+    .meta-pill:hover { border-color: #5a5a5a; transform: translateY(-1px); }
     .meta-pill strong { font-weight: 700; }
     .meta-pill select {
       background: transparent;
       border: none;
       outline: none;
-      color: #cfcfcf;
+      color: #d4d4d4;
       font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
       appearance: none;
-      -webkit-appearance: none;
     }
+    .meta-pill select option { background: #181818; color: #fff; }
+    .green-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green-dot); }
+    .gek-disclaimer { font-size: 10.5px; color: #888; margin-left: auto; }
 
-    .meta-pill select option { background: #191919; color: #fff; }
-    .green-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green-dot); }
-    .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #888888; margin-left: auto; }
-
+    /* Cookie & Modal */
     .cookie-card {
       position: fixed;
       right: 14px;
       bottom: 14px;
-      width: 242px;
-      background-color: #161616;
-      border: 1px solid #3d3d3d;
+      width: 238px;
+      background: #151515;
+      border: 1px solid #383838;
       border-radius: 20px;
-      padding: 18px 16px 14px;
+      padding: 16px 15px 13px;
       z-index: 40;
-      animation: fadeUp 0.6s var(--ease-out) 0.25s both;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      transition: opacity 0.25s, transform 0.3s var(--ease-spring);
     }
-
-    .cookie-card.hide { opacity: 0; transform: translateY(10px); pointer-events: none; }
-    .cookie-card p { font-size: 11px; font-weight: 500; line-height: 1.38; color: #dcdcdc; margin-bottom: 14px; }
-    .cookie-btns { display: flex; gap: 8px; margin-bottom: 12px; }
-
+    .cookie-card.hide { opacity: 0; transform: translateY(12px); pointer-events: none; }
+    .cookie-card p { font-size: 11px; line-height: 1.38; color: #dcdcdc; margin-bottom: 12px; }
+    .cookie-btns { display: flex; gap: 8px; margin-bottom: 10px; }
     .cookie-btn {
       flex: 1;
-      height: 30px;
+      height: 29px;
       border-radius: 999px;
       border: none;
-      background-color: #c2c2c2;
+      background: #c6c6c6;
       color: #0e0e0e;
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 700;
       cursor: pointer;
-      transition: background 0.15s ease, transform 0.12s ease;
     }
-
-    .cookie-btn:hover { background-color: #e2e2e2; }
-    .cookie-btn:active { transform: scale(0.96); }
-    .cookie-links { display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; }
+    .cookie-links { display: flex; justify-content: space-between; font-size: 10px; }
     .cookie-links a { color: #b8b8b8; text-decoration: underline; }
 
     .modal-bg {
       position: fixed;
       inset: 0;
       background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(5px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
-
     .modal-bg.open { opacity: 1; pointer-events: auto; }
     .modal-box {
-      width: 100%;
-      max-width: 340px;
+      width: min(92vw, 340px);
       background: #141414;
       border: 1px solid #3a3a3a;
       border-radius: 22px;
       padding: 24px;
       text-align: center;
+      transform: scale(0.95);
+      transition: transform 0.28s var(--ease-spring);
     }
-
+    .modal-bg.open .modal-box { transform: scale(1); }
     .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
-    .modal-box p { font-size: 12px; color: #9e9e9e; margin-bottom: 16px; }
+    .modal-box p { font-size: 12px; color: #9e9e9e; margin-bottom: 14px; }
     .modal-box input {
       width: 100%;
       height: 38px;
@@ -434,7 +553,6 @@
       margin-bottom: 10px;
       outline: none;
     }
-
     .modal-box button.submit {
       width: 100%;
       height: 38px;
@@ -447,24 +565,30 @@
       cursor: pointer;
     }
 
+    /* Mobile */
     @media (max-width: 900px) {
       .sidebar {
         position: fixed;
         top: 0;
         left: 0;
         bottom: 0;
+        width: min(82vw, 276px);
         background: var(--bg-main);
-        transform: translateX(-100%);
-        transition: transform 0.3s var(--ease-out);
+        transform: translateX(-104%);
+        padding-top: calc(12px + env(safe-area-inset-top));
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
       }
       .sidebar.open { transform: translateX(0); }
       .mobile-toggle { display: inline-flex; }
-      .gek-disclaimer { width: 100%; margin-left: 0; }
-      .cookie-card { left: 14px; right: 14px; width: auto; }
+      .main { padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); }
+      .prompt-right-tools { display: none; }
+      .gek-disclaimer { width: 100%; margin-left: 0; font-size: 10px; }
+      .cookie-card { left: 12px; right: 12px; bottom: calc(10px + env(safe-area-inset-bottom)); width: auto; }
     }
   </style>
 </head>
 <body>
+  <div class="drawer-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
 
   <aside class="sidebar" id="sidebar">
     <div class="side-card">
@@ -474,24 +598,19 @@
       </a>
 
       <div class="menu-list">
-        <button class="pill-btn" onclick="resetChat()">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 4v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/></svg>
-          New Chat
-        </button>
+        <button class="pill-btn" onclick="resetChat()">New Chat</button>
+        <button class="pill-btn" onclick="toggleImageMode(true); toggleSidebar(false);">AI Picture &amp; Image</button>
+        <button class="pill-btn" onclick="toggleSub('pluginsSub')">Plugins</button>
+        <div class="sub-drawer" id="pluginsSub">
+          <button class="sub-pill" onclick="quickSend('Sintetizza questo concetto in 3 punti chiave')">Synthesis</button>
+          <button class="sub-pill" onclick="quickImg('Logo minimal nero e bianco per PragMatrix AI')">Logo Gen</button>
+        </div>
 
-        <button class="pill-btn" onclick="quickSend('Create an image or video concept')">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
-          AI Picture and Videos
-        </button>
-
-        <button class="pill-btn" onclick="quickSend('Show available plugins')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/></svg>
-          Plugins
-        </button>
-
-        <button class="pill-btn" onclick="quickSend('Show more options')">
-          More Options
-        </button>
+        <button class="pill-btn" onclick="toggleSub('moreSub')">More Options</button>
+        <div class="sub-drawer" id="moreSub">
+          <button class="sub-pill" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
+          <button class="sub-pill" onclick="setMode('Workflow Exec')">Workflow Exec</button>
+        </div>
       </div>
     </div>
 
@@ -500,19 +619,17 @@
         <span>Chat</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </div>
-
       <div class="chat-login-prompt" id="loginPromptBox" onclick="openLogin()">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
         <p>Log-in to save<br />your Pragma<br />Chats</p>
       </div>
-
       <div class="chat-history" id="chatHistory"></div>
     </div>
   </aside>
 
   <main class="main">
     <div class="topbar">
-      <button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
+      <button class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
       <button class="login-top" onclick="openLogin()">
         <span>Log-In</span>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
@@ -525,15 +642,20 @@
         <h1>Less noise. Clearer calls.</h1>
         <p>Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
       </div>
-
       <div class="messages" id="messages"></div>
     </div>
 
     <div class="composer">
+      <div class="popover" id="quickPopover">
+        <button type="button" onclick="toggleImageMode(); closePopover();">Toggle Image Mode</button>
+        <button type="button" onclick="quickImg('Minimalist dark tech poster, crisp lighting'); closePopover();">Sample Image</button>
+        <button type="button" onclick="resetChat(); closePopover();">Clear Chat</button>
+      </div>
+
       <div class="prompt-row">
         <form class="prompt-input-wrap" id="promptForm">
-          <button type="button" class="plus-btn" aria-label="Add">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <button type="button" class="icon-btn" id="imgModeBtn" title="Image mode" onclick="toggleImageMode()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>
           </button>
           <input type="text" id="promptInput" placeholder="Ask Pragma anything..." autocomplete="off" />
           <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
@@ -542,12 +664,12 @@
         </form>
 
         <div class="prompt-right-tools">
-          <button type="button" class="tool-btn" aria-label="Voice">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+          <button type="button" class="icon-btn" onclick="toggleImageMode()" title="Image">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12h14"/></svg>
           </button>
           <div class="tool-divider"></div>
-          <button type="button" class="tool-btn" aria-label="More">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+          <button type="button" class="icon-btn" onclick="togglePopover()" title="More">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
           </button>
         </div>
       </div>
@@ -561,7 +683,6 @@
             <option>Fast</option>
           </select>
         </label>
-
         <label class="meta-pill">
           <strong>Mode</strong>
           <select id="modeType">
@@ -571,21 +692,20 @@
           </select>
           <span class="green-dot"></span>
         </label>
-
         <span class="gek-disclaimer">GEK PragMatrix is an AI and can make mistakes.</span>
       </div>
     </div>
   </main>
 
   <div class="cookie-card" id="cookieCard">
-    <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
+    <p>Cookies enable this site to function correctly and measure usage.</p>
     <div class="cookie-btns">
       <button class="cookie-btn" onclick="closeCookies()">Accept</button>
       <button class="cookie-btn" onclick="closeCookies()">Decline</button>
     </div>
     <div class="cookie-links">
       <a href="#" onclick="return false;">Cookie Policy</a>
-      <a href="#" onclick="return false;">Terms and conditions</a>
+      <a href="#" onclick="return false;">Terms</a>
     </div>
   </div>
 
@@ -601,34 +721,69 @@
 
   <script>
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
+    let imageMode = false;
 
     const input = document.getElementById('promptInput');
     const sendBtn = document.getElementById('sendBtn');
+    const imgModeBtn = document.getElementById('imgModeBtn');
     const form = document.getElementById('promptForm');
     const hero = document.getElementById('hero');
     const messages = document.getElementById('messages');
     const loginPromptBox = document.getElementById('loginPromptBox');
     const chatHistory = document.getElementById('chatHistory');
     const scrollArea = document.getElementById('scrollArea');
+    const popover = document.getElementById('quickPopover');
 
-    input.addEventListener('input', () => {
-      sendBtn.classList.toggle('active', input.value.trim().length > 0);
-    });
+    input.addEventListener('input', () => sendBtn.classList.toggle('active', input.value.trim().length > 0));
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
       const text = input.value.trim();
       if (!text) return;
-      sendMsg(text);
+      if (imageMode || text.toLowerCase().startsWith('/img ')) {
+        const cleanPrompt = text.toLowerCase().startsWith('/img ') ? text.slice(5).trim() : text;
+        sendMsg(cleanPrompt, 'image');
+      } else {
+        sendMsg(text, 'chat');
+      }
     });
 
-    function quickSend(text) {
-      document.getElementById('sidebar').classList.remove('open');
-      sendMsg(text);
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('backdrop');
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      bd.classList.toggle('open', open);
     }
 
-    async function sendMsg(text) {
+    function toggleSub(id) {
+      document.querySelectorAll('.sub-drawer').forEach((el) => {
+        if (el.id !== id) el.classList.remove('open');
+      });
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function setMode(mode) {
+      document.getElementById('modeType').value = mode;
+      toggleSidebar(false);
+    }
+
+    function togglePopover() { popover.classList.toggle('open'); }
+    function closePopover() { popover.classList.remove('open'); }
+
+    function toggleImageMode(forceOn) {
+      imageMode = typeof forceOn === 'boolean' ? forceOn : !imageMode;
+      imgModeBtn.classList.toggle('active-mode', imageMode);
+      input.placeholder = imageMode ? 'Describe an image to generate...' : 'Ask Pragma anything...';
+      input.focus();
+    }
+
+    function quickSend(text) { toggleSidebar(false); sendMsg(text, 'chat'); }
+    function quickImg(text) { toggleSidebar(false); sendMsg(text, 'image'); }
+
+    async function sendMsg(text, kind = 'chat') {
       const mode = document.getElementById('modeType').value;
+      const tier = document.getElementById('modelTier').value;
 
       input.value = '';
       sendBtn.classList.remove('active');
@@ -639,20 +794,27 @@
       chatHistory.style.display = 'flex';
       const item = document.createElement('div');
       item.className = 'history-item';
-      item.textContent = text;
+      item.textContent = (kind === 'image' ? '🖼 ' : '') + text;
       chatHistory.prepend(item);
 
       const u = document.createElement('div');
       u.className = 'msg user';
-      u.innerHTML = `<div class="bubble"></div>`;
-      u.querySelector('.bubble').textContent = text;
+      const uBubble = document.createElement('div');
+      uBubble.className = 'bubble';
+      uBubble.textContent = (kind === 'image' ? '[Image] ' : '') + text;
+      u.appendChild(uBubble);
       messages.appendChild(u);
 
       const a = document.createElement('div');
       a.className = 'msg ai';
       const aBubble = document.createElement('div');
       aBubble.className = 'bubble';
-      aBubble.textContent = 'Sto pensando...';
+      aBubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+      if (kind === 'image') {
+        const sk = document.createElement('div');
+        sk.className = 'img-skeleton';
+        aBubble.appendChild(sk);
+      }
       a.appendChild(aBubble);
       messages.appendChild(a);
       scrollArea.scrollTop = scrollArea.scrollHeight;
@@ -661,7 +823,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: text, mode }),
+          body: JSON.stringify({ prompt: text, mode, tier, type: kind }),
         });
 
         const raw = await res.text();
@@ -669,14 +831,22 @@
         try { data = JSON.parse(raw); } catch (_) {}
 
         if (!res.ok) {
-          const msg =
-            typeof data?.error === 'string'
-              ? data.error
-              : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
+          const msg = typeof data?.error === 'string'
+            ? data.error
+            : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
           throw new Error(msg);
         }
 
-        aBubble.textContent = data.reply || 'Nessuna risposta.';
+        if (kind === 'image' && (data.image || data.imageUrl)) {
+          aBubble.innerHTML = '';
+          const img = document.createElement('img');
+          img.className = 'gen-img';
+          img.alt = text;
+          img.src = data.imageUrl || `data:${data.mimeType || 'image/png'};base64,${data.image}`;
+          aBubble.appendChild(img);
+        } else {
+          aBubble.textContent = data.reply || 'Nessuna risposta.';
+        }
       } catch (err) {
         aBubble.textContent = `Errore: ${err.message}`;
       }
@@ -689,13 +859,13 @@
       messages.innerHTML = '';
       messages.classList.remove('active');
       hero.classList.remove('hidden');
-      document.getElementById('sidebar').classList.remove('open');
+      toggleSidebar(false);
     }
 
     function closeCookies() {
       const card = document.getElementById('cookieCard');
       card.classList.add('hide');
-      setTimeout(() => (card.style.display = 'none'), 250);
+      setTimeout(() => (card.style.display = 'none'), 260);
     }
 
     function openLogin() { document.getElementById('loginModal').classList.add('open'); }

@@ -10,17 +10,28 @@
 
   <style>
     :root {
-      --bg-main: #202020;
+      --bg-main: #1b1b1b;
       --bg-card: #0b0b0b;
       --bg-btn: #111111;
-      --border-card: #2d2d2d;
-      --border-btn: #3a3a3a;
-      --border-input: #3d3d3d;
+      --border-card: #2c2c2c;
+      --border-btn: #383838;
+      --border-input: #3b3b3b;
       --text-white: #f5f5f5;
       --text-gray: #b3b3b3;
-      --text-muted: #7e7e7e;
       --green-dot: #38d97c;
-      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+      --relief-card:
+        0 18px 38px rgba(0, 0, 0, 0.55),
+        0 4px 10px rgba(0, 0, 0, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.08);
+      --relief-pill:
+        0 8px 18px rgba(0, 0, 0, 0.48),
+        0 2px 4px rgba(0, 0, 0, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.09);
+      --relief-pill-hover:
+        0 12px 24px rgba(0, 0, 0, 0.62),
+        0 3px 6px rgba(0, 0, 0, 0.45),
+        inset 0 1px 0 rgba(255, 255, 255, 0.16);
     }
 
     * {
@@ -32,7 +43,9 @@
     }
 
     body {
-      background-color: var(--bg-main);
+      background:
+        radial-gradient(ellipse 65% 45% at 54% 38%, rgba(255, 255, 255, 0.045), transparent 70%),
+        var(--bg-main);
       color: var(--text-white);
       height: 100dvh;
       overflow: hidden;
@@ -40,30 +53,35 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes floatIn {
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(4px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
     }
 
-    @keyframes fadeIn {
-      from { opacity: 0; }
-      to { opacity: 1; }
+    @keyframes owlBreath {
+      0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 12px 24px rgba(0, 0, 0, 0.55)); }
+      50% { transform: translateY(-4px) scale(1.02); filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.68)); }
+    }
+
+    @keyframes msgIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.985); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
 
     @keyframes dotPulse {
       0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
-      40% { transform: scale(1.1); opacity: 1; }
+      40% { transform: scale(1.15); opacity: 1; }
     }
 
     .drawer-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.6);
-      backdrop-filter: blur(5px);
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(6px);
       z-index: 18;
       opacity: 0;
-      transition: opacity 0.25s var(--ease-out);
+      transition: opacity 0.25s var(--ease-spring);
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
@@ -76,17 +94,18 @@
       gap: 14px;
       flex-shrink: 0;
       z-index: 20;
-      animation: fadeIn 0.45s var(--ease-out) both;
-      transition: transform 0.32s var(--ease-out);
+      animation: floatIn 0.55s var(--ease-spring) both;
+      transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
-      background-color: var(--bg-card);
+      background: linear-gradient(180deg, #101010 0%, var(--bg-card) 100%);
       border: 1px solid var(--border-card);
       border-radius: 26px;
       padding: 16px 14px;
       display: flex;
       flex-direction: column;
+      box-shadow: var(--relief-card);
     }
 
     .brand {
@@ -97,10 +116,10 @@
       text-decoration: none;
       color: var(--text-white);
       margin-bottom: 16px;
-      transition: opacity 0.2s ease, transform 0.25s var(--ease-out);
+      transition: transform 0.28s var(--ease-spring), opacity 0.2s ease;
     }
-    .brand:hover { opacity: 0.85; transform: translateY(-1px); }
-    .brand img { width: 22px; height: 22px; object-fit: contain; }
+    .brand:hover { transform: translateY(-1px) scale(1.02); opacity: 0.92; }
+    .brand img { width: 22px; height: 22px; object-fit: contain; filter: drop-shadow(0 2px 6px rgba(0,0,0,0.6)); }
     .brand-text { font-size: 19px; letter-spacing: -0.02em; }
     .brand-text strong { font-weight: 800; }
     .brand-text span { font-weight: 400; }
@@ -110,7 +129,7 @@
     .pill-btn {
       width: 100%;
       height: 36px;
-      background-color: var(--bg-btn);
+      background: linear-gradient(180deg, #171717 0%, var(--bg-btn) 100%);
       border: 1px solid var(--border-btn);
       border-radius: 999px;
       color: var(--text-white);
@@ -121,10 +140,18 @@
       justify-content: center;
       gap: 8px;
       cursor: pointer;
-      transition: background 0.2s ease, border-color 0.2s ease, transform 0.16s var(--ease-out);
+      box-shadow: var(--relief-pill);
+      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), border-color 0.2s ease;
     }
-    .pill-btn:hover { background-color: #1c1c1c; border-color: #555555; transform: translateY(-1px); }
-    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn:hover {
+      border-color: #5a5a5a;
+      transform: translateY(-2px);
+      box-shadow: var(--relief-pill-hover);
+    }
+    .pill-btn:active {
+      transform: translateY(1px) scale(0.97);
+      box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.65);
+    }
     .pill-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     /* Sottomenu minimal a pillola */
@@ -132,36 +159,25 @@
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.28s var(--ease-out), opacity 0.22s ease, margin 0.28s var(--ease-out);
-      margin-top: 0;
+      transition: grid-template-rows 0.3s var(--ease-spring), opacity 0.22s ease, margin 0.28s var(--ease-spring);
     }
-    .sub-menu.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: -2px;
-      margin-bottom: 2px;
-    }
-    .sub-menu-inner {
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-      padding: 0 6px;
-    }
+    .sub-menu.open { grid-template-rows: 1fr; opacity: 1; margin-top: -2px; margin-bottom: 2px; }
+    .sub-menu-inner { overflow: hidden; display: flex; flex-direction: column; gap: 5px; padding: 2px 8px; }
     .sub-pill-btn {
       width: 100%;
-      height: 29px;
+      height: 28px;
       border-radius: 999px;
-      background: #0d0d0d;
-      border: 1px solid #2b2b2b;
-      color: #c8c8c8;
-      font-size: 11.5px;
+      background: linear-gradient(180deg, #141414 0%, #0b0b0b 100%);
+      border: 1px solid #2e2e2e;
+      color: #d2d2d2;
+      font-size: 11px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+      box-shadow: 0 5px 12px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      transition: transform 0.18s var(--ease-spring), border-color 0.18s ease, color 0.18s ease;
     }
-    .sub-pill-btn:hover { background: #181818; border-color: #4a4a4a; color: #fff; }
-    .sub-pill-btn.active { border-color: #7c7c7c; color: #fff; }
+    .sub-pill-btn:hover { transform: translateY(-1px); border-color: #555; color: #fff; }
+    .sub-pill-btn.active { border-color: #8c8c8c; color: #fff; }
 
     .chat-card { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; min-height: 0; }
     .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
@@ -173,17 +189,18 @@
       align-items: center;
       gap: 12px;
       cursor: pointer;
-      padding: 4px 2px;
-      transition: opacity 0.2s ease, transform 0.2s var(--ease-out);
+      padding: 6px;
+      border-radius: 16px;
+      transition: background 0.2s ease, transform 0.22s var(--ease-spring);
     }
-    .chat-login-prompt:hover { opacity: 0.85; transform: translateX(2px); }
-    .chat-login-prompt svg { width: 36px; height: 36px; color: #b5b5b5; flex-shrink: 0; }
+    .chat-login-prompt:hover { background: rgba(255,255,255,0.03); transform: translateX(3px); }
+    .chat-login-prompt svg { width: 36px; height: 36px; color: #b5b5b5; flex-shrink: 0; filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5)); }
     .chat-login-prompt p { font-size: 15px; font-weight: 600; line-height: 1.25; color: #d4d4d4; }
 
     .chat-history { display: none; flex-direction: column; gap: 6px; overflow-y: auto; }
     .history-item {
       padding: 8px 10px;
-      border-radius: 10px;
+      border-radius: 12px;
       font-size: 12.5px;
       font-weight: 500;
       color: var(--text-gray);
@@ -191,10 +208,10 @@
       overflow: hidden;
       text-overflow: ellipsis;
       cursor: pointer;
-      animation: fadeUp 0.25s var(--ease-out) both;
-      transition: background 0.2s, color 0.2s;
+      animation: msgIn 0.28s var(--ease-spring) both;
+      transition: background 0.18s ease, color 0.18s ease, transform 0.18s var(--ease-spring);
     }
-    .history-item:hover { background: #1a1a1a; color: var(--text-white); }
+    .history-item:hover { background: #181818; color: #fff; transform: translateX(2px); }
 
     /* AREA PRINCIPALE */
     .main {
@@ -211,12 +228,13 @@
     .mobile-toggle {
       display: none;
       margin-right: auto;
-      background: #141414;
+      background: linear-gradient(180deg, #1b1b1b 0%, #101010 100%);
       border: 1px solid var(--border-btn);
       color: var(--text-white);
-      border-radius: 8px;
-      padding: 5px 9px;
+      border-radius: 10px;
+      padding: 6px 10px;
       cursor: pointer;
+      box-shadow: var(--relief-pill);
     }
 
     .login-top {
@@ -229,9 +247,11 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: opacity 0.2s ease;
+      padding: 5px 8px;
+      border-radius: 999px;
+      transition: opacity 0.2s ease, transform 0.22s var(--ease-spring), background 0.2s ease;
     }
-    .login-top:hover { opacity: 0.78; }
+    .login-top:hover { background: rgba(255,255,255,0.05); transform: translateY(-1px); }
     .login-top svg { width: 18px; height: 18px; }
 
     .center-area {
@@ -245,7 +265,7 @@
       scroll-behavior: smooth;
     }
 
-    .hero { text-align: center; max-width: 780px; animation: fadeUp 0.6s var(--ease-out) both; }
+    .hero { text-align: center; max-width: 780px; animation: floatIn 0.72s var(--ease-spring) both; }
     .hero.hidden { display: none; }
     .hero-owl {
       width: 68px;
@@ -253,10 +273,17 @@
       object-fit: contain;
       margin: 0 auto 14px;
       display: block;
-      transition: transform 0.35s var(--ease-out);
+      animation: owlBreath 4.2s ease-in-out infinite;
     }
-    .hero-owl:hover { transform: scale(1.06); }
-    .hero h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #ffffff; margin-bottom: 14px; }
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 14px;
+      text-shadow: 0 10px 28px rgba(0, 0, 0, 0.55);
+    }
     .hero p { font-size: clamp(14px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; color: #e0e0e0; }
 
     .messages {
@@ -270,7 +297,7 @@
     }
     .messages.active { display: flex; }
 
-    .msg { display: flex; gap: 10px; animation: fadeUp 0.32s var(--ease-out) both; }
+    .msg { display: flex; gap: 10px; animation: msgIn 0.36s var(--ease-spring) both; }
     .msg.user { justify-content: flex-end; }
 
     .bubble {
@@ -284,28 +311,22 @@
       word-break: break-word;
     }
     .msg.user .bubble {
-      background: #0f0f0f;
+      background: linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
       border: 1px solid var(--border-input);
       color: #ffffff;
       border-bottom-right-radius: 4px;
+      box-shadow: var(--relief-pill);
     }
     .msg.ai .bubble { background: transparent; color: #e8e8e8; padding-left: 0; }
 
-    .msg-attachment {
+    .msg-attachment, .gen-img {
       display: block;
-      max-width: 260px;
-      border-radius: 12px;
-      border: 1px solid #363636;
-      margin-bottom: 6px;
-    }
-
-    .gen-img {
-      display: block;
-      max-width: min(100%, 420px);
+      max-width: min(100%, 400px);
       border-radius: 14px;
-      border: 1px solid #363636;
+      border: 1px solid #3a3a3a;
       margin-top: 6px;
-      animation: fadeUp 0.38s var(--ease-out) both;
+      box-shadow: var(--relief-card);
+      animation: msgIn 0.42s var(--ease-spring) both;
     }
 
     .typing-dots { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
@@ -313,58 +334,47 @@
       width: 6px;
       height: 6px;
       border-radius: 50%;
-      background: #b5b5b5;
+      background: #c2c2c2;
       display: block;
       animation: dotPulse 1.1s infinite ease-in-out;
     }
     .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
 
-    /* BARRA PROMPT */
+    /* BARRA PROMPT IN RILIEVO */
     .composer {
       width: 100%;
       max-width: 640px;
       margin: 0 auto 4px;
       position: relative;
-      animation: fadeUp 0.7s var(--ease-out) 0.08s both;
+      animation: floatIn 0.78s var(--ease-spring) 0.1s both;
     }
 
-    .attach-strip {
-      display: none;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-bottom: 7px;
-    }
+    .attach-strip { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
     .attach-strip.has-files { display: flex; }
     .attach-chip {
       height: 26px;
       padding: 0 10px;
       border-radius: 999px;
       background: #141414;
-      border: 1px solid #3c3c3c;
+      border: 1px solid #3e3e3e;
       color: #e6e6e6;
       font-size: 11px;
       font-weight: 600;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      animation: fadeUp 0.2s var(--ease-out) both;
+      box-shadow: var(--relief-pill);
+      animation: msgIn 0.22s var(--ease-spring) both;
     }
-    .attach-chip button {
-      background: none;
-      border: none;
-      color: #9e9e9e;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1;
-    }
+    .attach-chip button { background: none; border: none; color: #9e9e9e; cursor: pointer; font-size: 13px; }
 
     .prompt-row { display: flex; align-items: center; gap: 8px; }
 
     .prompt-input-wrap {
       flex: 1;
       height: 46px;
-      background-color: #191919;
+      background: linear-gradient(180deg, #1e1e1e 0%, #151515 100%);
       border: 1px solid var(--border-input);
       border-radius: 14px;
       display: flex;
@@ -372,11 +382,13 @@
       padding: 0 8px 0 12px;
       gap: 10px;
       min-width: 0;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      box-shadow: var(--relief-card);
+      transition: border-color 0.22s ease, box-shadow 0.25s var(--ease-spring), transform 0.22s var(--ease-spring);
     }
     .prompt-input-wrap:focus-within {
-      border-color: #666666;
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.05);
+      border-color: #6b6b6b;
+      transform: translateY(-1px);
+      box-shadow: 0 22px 44px rgba(0, 0, 0, 0.65), 0 0 0 3px rgba(255, 255, 255, 0.06), inset 0 1px 0 rgba(255, 255, 255, 0.14);
     }
 
     .plus-btn {
@@ -387,10 +399,12 @@
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      padding: 4px;
-      transition: transform 0.16s var(--ease-out);
+      padding: 5px;
+      border-radius: 8px;
+      transition: transform 0.2s var(--ease-spring), background 0.18s ease;
     }
-    .plus-btn:active { transform: scale(0.92); }
+    .plus-btn:hover { background: rgba(255,255,255,0.06); transform: rotate(90deg); }
+    .plus-btn:active { transform: scale(0.9); }
 
     .prompt-input-wrap input {
       flex: 1;
@@ -402,34 +416,40 @@
       font-size: 13.5px;
       font-weight: 500;
     }
-    .prompt-input-wrap input::placeholder { color: #606060; font-weight: 600; }
+    .prompt-input-wrap input::placeholder { color: #666666; font-weight: 600; }
 
     .send-btn {
       width: 34px;
       height: 30px;
-      border-radius: 8px;
-      border: none;
-      background: #424242;
-      color: #202020;
+      border-radius: 9px;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(180deg, #4b4b4b 0%, #383838 100%);
+      color: #1c1c1c;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
       flex-shrink: 0;
-      transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.14);
+      transition: background 0.2s ease, color 0.2s ease, transform 0.18s var(--ease-spring);
     }
-    .send-btn.active { background: #ffffff; color: #111111; }
-    .send-btn:active { transform: scale(0.93); }
+    .send-btn.active {
+      background: linear-gradient(180deg, #ffffff 0%, #dcdcdc 100%);
+      color: #111111;
+      box-shadow: 0 6px 16px rgba(255,255,255,0.16);
+    }
+    .send-btn:active { transform: scale(0.92); }
 
     .prompt-right-tools {
       height: 46px;
-      background-color: #191919;
+      background: linear-gradient(180deg, #1e1e1e 0%, #151515 100%);
       border: 1px solid var(--border-input);
       border-radius: 14px;
       display: flex;
       align-items: center;
       padding: 0 6px;
       flex-shrink: 0;
+      box-shadow: var(--relief-card);
     }
 
     .tool-btn {
@@ -438,35 +458,35 @@
       color: #e0e0e0;
       width: 32px;
       height: 30px;
-      border-radius: 8px;
+      border-radius: 9px;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      transition: background 0.16s, color 0.16s;
+      transition: background 0.18s ease, transform 0.18s var(--ease-spring);
     }
-    .tool-btn:hover { background: #262626; }
-    .tool-btn.recording { color: #38d97c; background: rgba(56, 217, 124, 0.12); }
-
+    .tool-btn:hover { background: rgba(255,255,255,0.08); transform: translateY(-1px); }
+    .tool-btn.recording { color: #38d97c; background: rgba(56, 217, 124, 0.14); }
     .tool-divider { width: 1px; height: 22px; background: #3d3d3d; margin: 0 2px; }
 
     /* Popover minimal ⋯ */
     .mini-popover {
       position: absolute;
       right: 0;
-      bottom: calc(100% + 8px);
-      width: 190px;
-      background: #111111;
-      border: 1px solid #353535;
-      border-radius: 16px;
+      bottom: calc(100% + 10px);
+      width: 196px;
+      background: linear-gradient(180deg, #161616 0%, #0d0d0d 100%);
+      border: 1px solid #3a3a3a;
+      border-radius: 18px;
       padding: 6px;
       display: flex;
       flex-direction: column;
       gap: 4px;
       opacity: 0;
-      transform: translateY(6px) scale(0.97);
+      transform: translateY(8px) scale(0.96);
       pointer-events: none;
-      transition: opacity 0.18s ease, transform 0.24s var(--ease-out);
+      box-shadow: var(--relief-card);
+      transition: opacity 0.2s ease, transform 0.26s var(--ease-spring);
       z-index: 45;
     }
     .mini-popover.open { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
@@ -475,35 +495,39 @@
       border-radius: 999px;
       border: 1px solid transparent;
       background: transparent;
-      color: #e2e2e2;
+      color: #e6e6e6;
       font-size: 11.5px;
       font-weight: 600;
       padding: 0 12px;
       text-align: left;
       cursor: pointer;
+      transition: background 0.16s ease, border-color 0.16s ease;
     }
-    .mini-popover button:hover { background: #1d1d1d; border-color: #3d3d3e; }
+    .mini-popover button:hover { background: #1c1c1c; border-color: #3d3d3d; }
 
     .bottom-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
     .meta-pill {
-      height: 22px;
-      background: #141414;
+      height: 24px;
+      background: linear-gradient(180deg, #191919 0%, #111111 100%);
       border: 1px solid #3c3c3c;
       border-radius: 999px;
-      padding: 0 10px;
+      padding: 0 11px;
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 10.5px;
       color: #e6e6e6;
       cursor: pointer;
+      box-shadow: var(--relief-pill);
+      transition: transform 0.2s var(--ease-spring), border-color 0.2s ease;
     }
+    .meta-pill:hover { transform: translateY(-1px); border-color: #5b5b5b; }
     .meta-pill strong { font-weight: 700; }
     .meta-pill select {
       background: transparent;
       border: none;
       outline: none;
-      color: #cfcfcf;
+      color: #d4d4d4;
       font-size: 10.5px;
       font-weight: 500;
       cursor: pointer;
@@ -511,23 +535,25 @@
       -webkit-appearance: none;
     }
     .meta-pill select option { background: #191919; color: #fff; }
-    .green-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green-dot); }
+    .green-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green-dot); box-shadow: 0 0 8px rgba(56,217,124,0.7); }
     .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #888888; margin-left: auto; }
 
+    /* COOKIE CARD IN RILIEVO */
     .cookie-card {
       position: fixed;
       right: 14px;
       bottom: 14px;
       width: 242px;
-      background-color: #161616;
+      background: linear-gradient(180deg, #1b1b1b 0%, #131313 100%);
       border: 1px solid #3d3d3d;
       border-radius: 20px;
       padding: 18px 16px 14px;
       z-index: 40;
-      animation: fadeUp 0.6s var(--ease-out) 0.25s both;
-      transition: opacity 0.25s ease, transform 0.25s ease;
+      box-shadow: var(--relief-card);
+      animation: floatIn 0.65s var(--ease-spring) 0.22s both;
+      transition: opacity 0.25s ease, transform 0.28s var(--ease-spring);
     }
-    .cookie-card.hide { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .cookie-card.hide { opacity: 0; transform: translateY(12px) scale(0.97); pointer-events: none; }
     .cookie-card p { font-size: 11px; font-weight: 500; line-height: 1.38; color: #dcdcdc; margin-bottom: 14px; }
     .cookie-btns { display: flex; gap: 8px; margin-bottom: 12px; }
     .cookie-btn {
@@ -535,42 +561,51 @@
       height: 30px;
       border-radius: 999px;
       border: none;
-      background-color: #c2c2c2;
+      background: linear-gradient(180deg, #d6d6d6 0%, #b4b4b4 100%);
       color: #0e0e0e;
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
+      box-shadow: 0 6px 14px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.65);
+      transition: transform 0.18s var(--ease-spring), filter 0.18s ease;
     }
+    .cookie-btn:hover { filter: brightness(1.06); transform: translateY(-1px); }
+    .cookie-btn:active { transform: translateY(1px) scale(0.96); }
     .cookie-links { display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; }
     .cookie-links a { color: #b8b8b8; text-decoration: underline; }
 
     .modal-bg {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.65);
+      background: rgba(0, 0, 0, 0.68);
+      backdrop-filter: blur(6px);
       display: flex;
       align-items: center;
       justify-content: center;
       z-index: 60;
       opacity: 0;
       pointer-events: none;
-      transition: opacity 0.2s ease;
+      transition: opacity 0.22s ease;
     }
     .modal-bg.open { opacity: 1; pointer-events: auto; }
     .modal-box {
       width: min(92vw, 340px);
-      background: #141414;
-      border: 1px solid #3a3a3a;
+      background: linear-gradient(180deg, #191919 0%, #111111 100%);
+      border: 1px solid #3c3c3c;
       border-radius: 22px;
       padding: 24px;
       text-align: center;
+      box-shadow: var(--relief-card);
+      transform: scale(0.95);
+      transition: transform 0.28s var(--ease-spring);
     }
+    .modal-bg.open .modal-box { transform: scale(1); }
     .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
     .modal-box p { font-size: 12px; color: #9e9e9e; margin-bottom: 16px; }
     .modal-box input {
       width: 100%;
       height: 38px;
-      background: #1f1f1f;
+      background: #1d1d1d;
       border: 1px solid #3a3a3a;
       border-radius: 10px;
       padding: 0 12px;
@@ -578,13 +613,14 @@
       font-size: 13px;
       margin-bottom: 10px;
       outline: none;
+      box-shadow: inset 0 2px 6px rgba(0,0,0,0.45);
     }
     .modal-box button.submit {
       width: 100%;
       height: 38px;
       border-radius: 999px;
       border: none;
-      background: #e2e2e2;
+      background: linear-gradient(180deg, #f0f0f0 0%, #c8c8c8 100%);
       color: #0e0e0e;
       font-size: 13px;
       font-weight: 700;
@@ -594,9 +630,7 @@
     @media (max-width: 900px) {
       .sidebar {
         position: fixed;
-        top: 0;
-        left: 0;
-        bottom: 0;
+        top: 0; left: 0; bottom: 0;
         width: min(82vw, 272px);
         background: var(--bg-main);
         transform: translateX(-104%);
@@ -617,431 +651,4 @@
   <aside class="sidebar" id="sidebar">
     <div class="side-card">
       <a href="#" class="brand" onclick="resetChat(event)">
-        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Logo" />
-        <span class="brand-text"><strong>Prag</strong><span>Matrix</span></span>
-      </a>
-
-      <div class="menu-list">
-        <button class="pill-btn" onclick="resetChat()">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 4v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/></svg>
-          New Chat
-        </button>
-
-        <button class="pill-btn" onclick="quickSend('Create an image or video concept')">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
-          AI Picture and Videos
-        </button>
-
-        <button class="pill-btn" onclick="toggleSubMenu('pluginsSub')">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/></svg>
-          Plugins
-        </button>
-        <div class="sub-menu" id="pluginsSub">
-          <div class="sub-menu-inner">
-            <button class="sub-pill-btn" onclick="quickSend('Sintetizza in 3 punti chiave')">Synthesis</button>
-            <button class="sub-pill-btn" onclick="quickSend('Crea una tabella comparativa strutturata')">Table</button>
-          </div>
-        </div>
-
-        <button class="pill-btn" onclick="toggleSubMenu('moreSub')">
-          More Options
-        </button>
-        <div class="sub-menu" id="moreSub">
-          <div class="sub-menu-inner">
-            <button class="sub-pill-btn" id="subEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
-            <button class="sub-pill-btn" id="subDeep" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
-            <button class="sub-pill-btn" id="subWorkflow" onclick="setMode('Workflow Exec')">Workflow Exec</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="side-card chat-card">
-      <div class="chat-header">
-        <span>Chat</span>
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
-      </div>
-
-      <div class="chat-login-prompt" id="loginPromptBox" onclick="openLogin()">
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
-        <p>Log-in to save<br />your Pragma<br />Chats</p>
-      </div>
-
-      <div class="chat-history" id="chatHistory"></div>
-    </div>
-  </aside>
-
-  <main class="main">
-    <div class="topbar">
-      <button class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
-      <button class="login-top" onclick="openLogin()">
-        <span>Log-In</span>
-        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
-      </button>
-    </div>
-
-    <div class="center-area" id="scrollArea">
-      <div class="hero" id="hero">
-        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Owl" class="hero-owl" />
-        <h1>Less noise. Clearer calls.</h1>
-        <p>Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
-      </div>
-
-      <div class="messages" id="messages"></div>
-    </div>
-
-    <div class="composer">
-      <div class="attach-strip" id="attachStrip"></div>
-
-      <div class="mini-popover" id="miniPopover">
-        <button type="button" onclick="openFilePicker(); closePopover();">Allega file / doc</button>
-        <button type="button" onclick="toggleVoice(); closePopover();">Dettatura vocale</button>
-        <button type="button" onclick="resetChat(); closePopover();">Pulisci chat</button>
-      </div>
-
-      <div class="prompt-row">
-        <form class="prompt-input-wrap" id="promptForm">
-          <button type="button" class="plus-btn" id="plusBtn" aria-label="Attach files" onclick="openFilePicker()">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
-          </button>
-          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" hidden />
-          <input type="text" id="promptInput" placeholder="Ask Pragma anything..." autocomplete="off" />
-          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
-          </button>
-        </form>
-
-        <div class="prompt-right-tools">
-          <button type="button" class="tool-btn" id="voiceBtn" aria-label="Voice" onclick="toggleVoice()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
-          </button>
-          <div class="tool-divider"></div>
-          <button type="button" class="tool-btn" aria-label="More" onclick="togglePopover()">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
-          </button>
-        </div>
-      </div>
-
-      <div class="bottom-meta">
-        <label class="meta-pill">
-          <strong>Pragma 1.6</strong>
-          <select id="modelTier">
-            <option>Medium</option>
-            <option>Pro</option>
-            <option>Fast</option>
-          </select>
-        </label>
-
-        <label class="meta-pill">
-          <strong>Mode</strong>
-          <select id="modeType" onchange="syncModeButtons()">
-            <option>Enhanced Chat</option>
-            <option>Deep Synthesis</option>
-            <option>Workflow Exec</option>
-          </select>
-          <span class="green-dot"></span>
-        </label>
-
-        <span class="gek-disclaimer">GEK PragMatrix is an AI and can make mistakes.</span>
-      </div>
-    </div>
-  </main>
-
-  <div class="cookie-card" id="cookieCard">
-    <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
-    <div class="cookie-btns">
-      <button class="cookie-btn" onclick="closeCookies()">Accept</button>
-      <button class="cookie-btn" onclick="closeCookies()">Decline</button>
-    </div>
-    <div class="cookie-links">
-      <a href="#" onclick="return false;">Cookie Policy</a>
-      <a href="#" onclick="return false;">Terms and conditions</a>
-    </div>
-  </div>
-
-  <div class="modal-bg" id="loginModal" onclick="if(event.target===this) closeLogin()">
-    <div class="modal-box">
-      <h2>Log-In</h2>
-      <p>Save your Pragma 1.6 chats and preferences.</p>
-      <input type="email" placeholder="Email" />
-      <input type="password" placeholder="Password" />
-      <button class="submit" onclick="closeLogin()">Continue</button>
-    </div>
-  </div>
-
-  <script>
-    const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
-
-    const input = document.getElementById('promptInput');
-    const fileInput = document.getElementById('fileInput');
-    const attachStrip = document.getElementById('attachStrip');
-    const sendBtn = document.getElementById('sendBtn');
-    const voiceBtn = document.getElementById('voiceBtn');
-    const popover = document.getElementById('miniPopover');
-    const form = document.getElementById('promptForm');
-    const hero = document.getElementById('hero');
-    const messages = document.getElementById('messages');
-    const loginPromptBox = document.getElementById('loginPromptBox');
-    const chatHistory = document.getElementById('chatHistory');
-    const scrollArea = document.getElementById('scrollArea');
-
-    let attachments = [];
-    let recognition = null;
-
-    function updateSendState() {
-      sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0);
-    }
-
-    input.addEventListener('input', updateSendState);
-
-    function openFilePicker() { fileInput.click(); }
-
-    fileInput.addEventListener('change', async () => {
-      const files = Array.from(fileInput.files || []);
-      for (const file of files) {
-        const isImg = file.type.startsWith('image/');
-        let dataUrl = '';
-        let textPreview = '';
-        if (isImg) {
-          dataUrl = await readAsDataUrl(file);
-        } else if (file.size < 250000) {
-          textPreview = await file.text().catch(() => '');
-        }
-        attachments.push({ name: file.name, type: file.type, isImg, dataUrl, textPreview });
-      }
-      fileInput.value = '';
-      renderAttachments();
-      updateSendState();
-    });
-
-    function readAsDataUrl(file) {
-      return new Promise((resolve) => {
-        const r = new FileReader();
-        r.onload = () => resolve(String(r.result || ''));
-        r.onerror = () => resolve('');
-        r.readAsDataURL(file);
-      });
-    }
-
-    function renderAttachments() {
-      attachStrip.innerHTML = '';
-      attachStrip.classList.toggle('has-files', attachments.length > 0);
-      attachments.forEach((f, idx) => {
-        const chip = document.createElement('div');
-        chip.className = 'attach-chip';
-        chip.innerHTML = `<span>${f.name}</span><button type="button" aria-label="Remove">×</button>`;
-        chip.querySelector('button').onclick = () => {
-          attachments.splice(idx, 1);
-          renderAttachments();
-          updateSendState();
-        };
-        attachStrip.appendChild(chip);
-      });
-    }
-
-    function toggleVoice() {
-      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert('Dettatura vocale non supportata su questo browser.');
-        return;
-      }
-      if (recognition) {
-        recognition.stop();
-        recognition = null;
-        voiceBtn.classList.remove('recording');
-        return;
-      }
-      recognition = new SpeechRecognition();
-      recognition.lang = navigator.language || 'it-IT';
-      recognition.interimResults = false;
-      voiceBtn.classList.add('recording');
-      recognition.onresult = (e) => {
-        const transcript = e.results?.[0]?.[0]?.transcript || '';
-        if (transcript) {
-          input.value = (input.value + ' ' + transcript).trim();
-          updateSendState();
-        }
-      };
-      recognition.onend = () => {
-        voiceBtn.classList.remove('recording');
-        recognition = null;
-      };
-      recognition.onerror = () => {
-        voiceBtn.classList.remove('recording');
-        recognition = null;
-      };
-      recognition.start();
-    }
-
-    function toggleSidebar(force) {
-      const sb = document.getElementById('sidebar');
-      const bd = document.getElementById('backdrop');
-      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
-      sb.classList.toggle('open', open);
-      bd.classList.toggle('open', open);
-    }
-
-    function toggleSubMenu(id) {
-      document.querySelectorAll('.sub-menu').forEach((el) => {
-        if (el.id !== id) el.classList.remove('open');
-      });
-      document.getElementById(id).classList.toggle('open');
-    }
-
-    function setMode(mode) {
-      document.getElementById('modeType').value = mode;
-      syncModeButtons();
-      toggleSidebar(false);
-    }
-
-    function syncModeButtons() {
-      const current = document.getElementById('modeType').value;
-      document.getElementById('subEnhanced').classList.toggle('active', current === 'Enhanced Chat');
-      document.getElementById('subDeep').classList.toggle('active', current === 'Deep Synthesis');
-      document.getElementById('subWorkflow').classList.toggle('active', current === 'Workflow Exec');
-    }
-
-    function togglePopover() { popover.classList.toggle('open'); }
-    function closePopover() { popover.classList.remove('open'); }
-
-    document.addEventListener('click', (e) => {
-      if (!e.target.closest('.composer')) closePopover();
-    });
-
-    function wantsImageGeneration(text) {
-      const t = text.toLowerCase().trim();
-      if (t.startsWith('/img ')) return true;
-      return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(t)
-        || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(t);
-    }
-
-    form.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const rawText = input.value.trim();
-      if (!rawText && attachments.length === 0) return;
-      const isImgReq = wantsImageGeneration(rawText);
-      const cleanPrompt = rawText.toLowerCase().startsWith('/img ') ? rawText.slice(5).trim() : rawText;
-      sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments]);
-    });
-
-    function quickSend(text) {
-      toggleSidebar(false);
-      sendMsg(text, wantsImageGeneration(text) ? 'image' : 'chat', []);
-    }
-
-    async function sendMsg(text, type = 'chat', files = []) {
-      const mode = document.getElementById('modeType').value;
-      const tier = document.getElementById('modelTier').value;
-
-      input.value = '';
-      attachments = [];
-      renderAttachments();
-      updateSendState();
-      hero.classList.add('hidden');
-      messages.classList.add('active');
-
-      loginPromptBox.style.display = 'none';
-      chatHistory.style.display = 'flex';
-      const item = document.createElement('div');
-      item.className = 'history-item';
-      item.textContent = text;
-      chatHistory.prepend(item);
-
-      const u = document.createElement('div');
-      u.className = 'msg user';
-      const uBubble = document.createElement('div');
-      uBubble.className = 'bubble';
-      files.forEach((f) => {
-        if (f.isImg && f.dataUrl) {
-          const im = document.createElement('img');
-          im.className = 'msg-attachment';
-          im.src = f.dataUrl;
-          im.alt = f.name;
-          uBubble.appendChild(im);
-        }
-      });
-      const textNode = document.createElement('div');
-      textNode.textContent = text;
-      uBubble.appendChild(textNode);
-      u.appendChild(uBubble);
-      messages.appendChild(u);
-
-      const a = document.createElement('div');
-      a.className = 'msg ai';
-      const aBubble = document.createElement('div');
-      aBubble.className = 'bubble';
-      aBubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
-      a.appendChild(aBubble);
-      messages.appendChild(a);
-      scrollArea.scrollTop = scrollArea.scrollHeight;
-
-      const docContext = files
-        .filter((f) => !f.isImg && f.textPreview)
-        .map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`)
-        .join('\n\n');
-
-      const finalPrompt = docContext ? `${text}\n\n${docContext}` : text;
-      const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
-
-      try {
-        const res = await fetch(WORKER_URL, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, mode, tier, type, attachments: imgFiles }),
-        });
-
-        const raw = await res.text();
-        let data = {};
-        try { data = JSON.parse(raw); } catch (_) {}
-
-        if (!res.ok) {
-          const msg =
-            typeof data?.error === 'string'
-              ? data.error
-              : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
-          throw new Error(msg);
-        }
-
-        if (type === 'image' && (data.image || data.imageUrl)) {
-          aBubble.innerHTML = '';
-          if (data.reply) {
-            const p = document.createElement('div');
-            p.textContent = data.reply;
-            aBubble.appendChild(p);
-          }
-          const img = document.createElement('img');
-          img.className = 'gen-img';
-          img.alt = text;
-          img.src = data.imageUrl || `data:${data.mimeType || 'image/png'};base64,${data.image}`;
-          aBubble.appendChild(img);
-        } else {
-          aBubble.textContent = data.reply || 'Nessuna risposta.';
-        }
-      } catch (err) {
-        aBubble.textContent = `Errore: ${err.message}`;
-      }
-
-      scrollArea.scrollTop = scrollArea.scrollHeight;
-    }
-
-    function resetChat(e) {
-      if (e) e.preventDefault();
-      messages.innerHTML = '';
-      messages.classList.remove('active');
-      hero.classList.remove('hidden');
-      toggleSidebar(false);
-    }
-
-    function closeCookies() {
-      const card = document.getElementById('cookieCard');
-      card.classList.add('hide');
-      setTimeout(() => (card.style.display = 'none'), 250);
-    }
-
-    function openLogin() { document.getElementById('loginModal').classList.add('open'); }
-    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-
-    syncModeButtons();
-  </script>
-</body>
-</html>
+        <img src="pragmatrix-logo-bianco.png" alt

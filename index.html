@@ -651,4 +651,424 @@
   <aside class="sidebar" id="sidebar">
     <div class="side-card">
       <a href="#" class="brand" onclick="resetChat(event)">
-        <img src="pragmatrix-logo-bianco.png" alt
+        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Logo" />
+        <span class="brand-text"><strong>Prag</strong><span>Matrix</span></span>
+      </a>
+
+      <div class="menu-list">
+        <button class="pill-btn" onclick="resetChat()">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 4v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/></svg>
+          New Chat
+        </button>
+
+        <button class="pill-btn" onclick="quickSend('Crea un concept visivo o video per PragMatrix')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
+          AI Picture and Videos
+        </button>
+
+        <button class="pill-btn" onclick="toggleSubMenu('pluginsSub')">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/></svg>
+          Plugins
+        </button>
+        <div class="sub-menu" id="pluginsSub">
+          <div class="sub-menu-inner">
+            <button class="sub-pill-btn" onclick="quickSend('Sintetizza in 3 punti chiave')">Synthesis</button>
+            <button class="sub-pill-btn" onclick="quickSend('Crea una tabella comparativa strutturata')">Table</button>
+          </div>
+        </div>
+
+        <button class="pill-btn" onclick="toggleSubMenu('moreSub')">
+          More Options
+        </button>
+        <div class="sub-menu" id="moreSub">
+          <div class="sub-menu-inner">
+            <button class="sub-pill-btn" id="subEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
+            <button class="sub-pill-btn" id="subDeep" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
+            <button class="sub-pill-btn" id="subWorkflow" onclick="setMode('Workflow Exec')">Workflow Exec</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-card chat-card">
+      <div class="chat-header">
+        <span>Chat</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
+      </div>
+
+      <div class="chat-login-prompt" id="loginPromptBox" onclick="openLogin()">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
+        <p>Log-in to save<br />your Pragma<br />Chats</p>
+      </div>
+
+      <div class="chat-history" id="chatHistory"></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <div class="topbar">
+      <button class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
+      <button class="login-top" onclick="openLogin()">
+        <span>Log-In</span>
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
+      </button>
+    </div>
+
+    <div class="center-area" id="scrollArea">
+      <div class="hero" id="hero">
+        <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Owl" class="hero-owl" />
+        <h1>Less noise. Clearer calls.</h1>
+        <p>Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
+      </div>
+
+      <div class="messages" id="messages"></div>
+    </div>
+
+    <div class="composer">
+      <div class="attach-strip" id="attachStrip"></div>
+
+      <div class="mini-popover" id="miniPopover">
+        <button type="button" onclick="openFilePicker(); closePopover();">Allega file / doc</button>
+        <button type="button" onclick="toggleVoice(); closePopover();">Dettatura vocale</button>
+        <button type="button" onclick="resetChat(); closePopover();">Pulisci chat</button>
+      </div>
+
+      <div class="prompt-row">
+        <form class="prompt-input-wrap" id="promptForm">
+          <button type="button" class="plus-btn" id="plusBtn" aria-label="Attach files" onclick="openFilePicker()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          </button>
+          <input type="file" id="fileInput" multiple accept="image/*,.pdf,.txt,.md,.csv,.json,.doc,.docx" hidden />
+          <input type="text" id="promptInput" placeholder="Ask Pragma anything..." autocomplete="off" />
+          <button type="submit" class="send-btn" id="sendBtn" aria-label="Send">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="6 11 12 5 18 11"/></svg>
+          </button>
+        </form>
+
+        <div class="prompt-right-tools">
+          <button type="button" class="tool-btn" id="voiceBtn" aria-label="Voice" onclick="toggleVoice()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
+          </button>
+          <div class="tool-divider"></div>
+          <button type="button" class="tool-btn" aria-label="More" onclick="togglePopover()">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="bottom-meta">
+        <label class="meta-pill">
+          <strong>Pragma 1.6</strong>
+          <select id="modelTier">
+            <option>Medium</option>
+            <option>Pro</option>
+            <option>Fast</option>
+          </select>
+        </label>
+
+        <label class="meta-pill">
+          <strong>Mode</strong>
+          <select id="modeType" onchange="syncModeButtons()">
+            <option>Enhanced Chat</option>
+            <option>Deep Synthesis</option>
+            <option>Workflow Exec</option>
+          </select>
+          <span class="green-dot"></span>
+        </label>
+
+        <span class="gek-disclaimer">GEK PragMatrix is an AI and can make mistakes.</span>
+      </div>
+    </div>
+  </main>
+
+  <div class="cookie-card" id="cookieCard">
+    <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
+    <div class="cookie-btns">
+      <button class="cookie-btn" onclick="closeCookies()">Accept</button>
+      <button class="cookie-btn" onclick="closeCookies()">Decline</button>
+    </div>
+    <div class="cookie-links">
+      <a href="#" onclick="return false;">Cookie Policy</a>
+      <a href="#" onclick="return false;">Terms and conditions</a>
+    </div>
+  </div>
+
+  <div class="modal-bg" id="loginModal" onclick="if(event.target===this) closeLogin()">
+    <div class="modal-box">
+      <h2>Log-In</h2>
+      <p>Save your Pragma 1.6 chats and preferences.</p>
+      <input type="email" placeholder="Email" />
+      <input type="password" placeholder="Password" />
+      <button class="submit" onclick="closeLogin()">Continue</button>
+    </div>
+  </div>
+
+  <script>
+    const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
+
+    const input = document.getElementById('promptInput');
+    const fileInput = document.getElementById('fileInput');
+    const attachStrip = document.getElementById('attachStrip');
+    const sendBtn = document.getElementById('sendBtn');
+    const voiceBtn = document.getElementById('voiceBtn');
+    const popover = document.getElementById('miniPopover');
+    const form = document.getElementById('promptForm');
+    const hero = document.getElementById('hero');
+    const messages = document.getElementById('messages');
+    const loginPromptBox = document.getElementById('loginPromptBox');
+    const chatHistory = document.getElementById('chatHistory');
+    const scrollArea = document.getElementById('scrollArea');
+
+    let attachments = [];
+    let recognition = null;
+
+    function updateSendState() {
+      sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0);
+    }
+    input.addEventListener('input', updateSendState);
+
+    function openFilePicker() { fileInput.click(); }
+
+    fileInput.addEventListener('change', async () => {
+      const files = Array.from(fileInput.files || []);
+      for (const file of files) {
+        const isImg = file.type.startsWith('image/');
+        let dataUrl = '';
+        let textPreview = '';
+        if (isImg) {
+          dataUrl = await readAsDataUrl(file);
+        } else if (file.size < 250000) {
+          textPreview = await file.text().catch(() => '');
+        }
+        attachments.push({ name: file.name, type: file.type, isImg, dataUrl, textPreview });
+      }
+      fileInput.value = '';
+      renderAttachments();
+      updateSendState();
+    });
+
+    function readAsDataUrl(file) {
+      return new Promise((resolve) => {
+        const r = new FileReader();
+        r.onload = () => resolve(String(r.result || ''));
+        r.onerror = () => resolve('');
+        r.readAsDataURL(file);
+      });
+    }
+
+    function renderAttachments() {
+      attachStrip.innerHTML = '';
+      attachStrip.classList.toggle('has-files', attachments.length > 0);
+      attachments.forEach((f, idx) => {
+        const chip = document.createElement('div');
+        chip.className = 'attach-chip';
+        chip.innerHTML = `<span>${f.name}</span><button type="button" aria-label="Remove">×</button>`;
+        chip.querySelector('button').onclick = () => {
+          attachments.splice(idx, 1);
+          renderAttachments();
+          updateSendState();
+        };
+        attachStrip.appendChild(chip);
+      });
+    }
+
+    function toggleVoice() {
+      const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRecognition) {
+        alert('Dettatura vocale non supportata su questo browser.');
+        return;
+      }
+      if (recognition) {
+        recognition.stop();
+        recognition = null;
+        voiceBtn.classList.remove('recording');
+        return;
+      }
+      recognition = new SpeechRecognition();
+      recognition.lang = navigator.language || 'it-IT';
+      recognition.interimResults = false;
+      voiceBtn.classList.add('recording');
+      recognition.onresult = (e) => {
+        const transcript = e.results?.[0]?.[0]?.transcript || '';
+        if (transcript) {
+          input.value = (input.value + ' ' + transcript).trim();
+          updateSendState();
+        }
+      };
+      recognition.onend = () => { voiceBtn.classList.remove('recording'); recognition = null; };
+      recognition.onerror = () => { voiceBtn.classList.remove('recording'); recognition = null; };
+      recognition.start();
+    }
+
+    function toggleSidebar(force) {
+      const sb = document.getElementById('sidebar');
+      const bd = document.getElementById('backdrop');
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      sb.classList.toggle('open', open);
+      bd.classList.toggle('open', open);
+    }
+
+    function toggleSubMenu(id) {
+      document.querySelectorAll('.sub-menu').forEach((el) => {
+        if (el.id !== id) el.classList.remove('open');
+      });
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function setMode(mode) {
+      document.getElementById('modeType').value = mode;
+      syncModeButtons();
+      toggleSidebar(false);
+    }
+
+    function syncModeButtons() {
+      const current = document.getElementById('modeType').value;
+      document.getElementById('subEnhanced').classList.toggle('active', current === 'Enhanced Chat');
+      document.getElementById('subDeep').classList.toggle('active', current === 'Deep Synthesis');
+      document.getElementById('subWorkflow').classList.toggle('active', current === 'Workflow Exec');
+    }
+
+    function togglePopover() { popover.classList.toggle('open'); }
+    function closePopover() { popover.classList.remove('open'); }
+
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.composer')) closePopover();
+    });
+
+    function wantsImageGeneration(text) {
+      const t = text.toLowerCase().trim();
+      if (t.startsWith('/img ')) return true;
+      return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(t)
+        || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(t);
+    }
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const rawText = input.value.trim();
+      if (!rawText && attachments.length === 0) return;
+      const isImgReq = wantsImageGeneration(rawText);
+      const cleanPrompt = rawText.toLowerCase().startsWith('/img ') ? rawText.slice(5).trim() : rawText;
+      sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments]);
+    });
+
+    function quickSend(text) {
+      toggleSidebar(false);
+      sendMsg(text, wantsImageGeneration(text) ? 'image' : 'chat', []);
+    }
+
+    async function sendMsg(text, type = 'chat', files = []) {
+      const mode = document.getElementById('modeType').value;
+      const tier = document.getElementById('modelTier').value;
+
+      input.value = '';
+      attachments = [];
+      renderAttachments();
+      updateSendState();
+      hero.classList.add('hidden');
+      messages.classList.add('active');
+
+      loginPromptBox.style.display = 'none';
+      chatHistory.style.display = 'flex';
+      const item = document.createElement('div');
+      item.className = 'history-item';
+      item.textContent = text;
+      chatHistory.prepend(item);
+
+      const u = document.createElement('div');
+      u.className = 'msg user';
+      const uBubble = document.createElement('div');
+      uBubble.className = 'bubble';
+      files.forEach((f) => {
+        if (f.isImg && f.dataUrl) {
+          const im = document.createElement('img');
+          im.className = 'msg-attachment';
+          im.src = f.dataUrl;
+          im.alt = f.name;
+          uBubble.appendChild(im);
+        }
+      });
+      const textNode = document.createElement('div');
+      textNode.textContent = text;
+      uBubble.appendChild(textNode);
+      u.appendChild(uBubble);
+      messages.appendChild(u);
+
+      const a = document.createElement('div');
+      a.className = 'msg ai';
+      const aBubble = document.createElement('div');
+      aBubble.className = 'bubble';
+      aBubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
+      a.appendChild(aBubble);
+      messages.appendChild(a);
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+
+      const docContext = files
+        .filter((f) => !f.isImg && f.textPreview)
+        .map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`)
+        .join('\n\n');
+
+      const finalPrompt = docContext ? `${text}\n\n${docContext}` : text;
+      const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: finalPrompt, mode, tier, type, attachments: imgFiles }),
+        });
+
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) {}
+
+        if (!res.ok) {
+          const msg =
+            typeof data?.error === 'string'
+              ? data.error
+              : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
+          throw new Error(msg);
+        }
+
+        if (type === 'image' && (data.image || data.imageUrl)) {
+          aBubble.innerHTML = '';
+          if (data.reply) {
+            const p = document.createElement('div');
+            p.textContent = data.reply;
+            aBubble.appendChild(p);
+          }
+          const img = document.createElement('img');
+          img.className = 'gen-img';
+          img.alt = text;
+          img.src = data.imageUrl || `data:${data.mimeType || 'image/png'};base64,${data.image}`;
+          aBubble.appendChild(img);
+        } else {
+          aBubble.textContent = data.reply || 'Nessuna risposta.';
+        }
+      } catch (err) {
+        aBubble.textContent = `Errore: ${err.message}`;
+      }
+
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+    }
+
+    function resetChat(e) {
+      if (e) e.preventDefault();
+      messages.innerHTML = '';
+      messages.classList.remove('active');
+      hero.classList.remove('hidden');
+      toggleSidebar(false);
+    }
+
+    function closeCookies() {
+      const card = document.getElementById('cookieCard');
+      card.classList.add('hide');
+      setTimeout(() => (card.style.display = 'none'), 260);
+    }
+
+    function openLogin() { document.getElementById('loginModal').classList.add('open'); }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
+
+    syncModeButtons();
+  </script>
+</body>
+</html>

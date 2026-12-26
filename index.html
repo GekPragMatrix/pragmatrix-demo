@@ -359,6 +359,7 @@
       font-size: 13.5px;
       line-height: 1.5;
       font-weight: 500;
+      white-space: pre-wrap;
     }
 
     .msg.user .bubble {
@@ -846,6 +847,8 @@
   </div>
 
   <script>
+    const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
+
     const input = document.getElementById('promptInput');
     const sendBtn = document.getElementById('sendBtn');
     const form = document.getElementById('promptForm');
@@ -871,7 +874,9 @@
       sendMsg(text);
     }
 
-    function sendMsg(text) {
+    async function sendMsg(text) {
+      const mode = document.getElementById('modeType').value;
+
       input.value = '';
       sendBtn.classList.remove('active');
       hero.classList.add('hidden');
@@ -892,8 +897,28 @@
 
       const a = document.createElement('div');
       a.className = 'msg ai';
-      a.innerHTML = `<div class="bubble">Pragma 1.6 (${document.getElementById('modeType').value}): ricevuto. Collega qui la tua API per generare risposte reali.</div>`;
+      const aBubble = document.createElement('div');
+      aBubble.className = 'bubble';
+      aBubble.textContent = 'Sto pensando...';
+      a.appendChild(aBubble);
       messages.appendChild(a);
+      scrollArea.scrollTop = scrollArea.scrollHeight;
+
+      try {
+        const res = await fetch(WORKER_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ prompt: text, mode }),
+        });
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error(data?.error?.message || data?.error || `HTTP ${res.status}`);
+        }
+        aBubble.textContent = data.reply || 'Nessuna risposta.';
+      } catch (err) {
+        aBubble.textContent = `Errore: ${err.message}`;
+      }
+
       scrollArea.scrollTop = scrollArea.scrollHeight;
     }
 

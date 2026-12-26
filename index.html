@@ -4,7 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>PragMatrix AI</title>
-  <!-- Google Font identico al concept: Montserrat -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -40,7 +39,6 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* Animazioni minimal */
     @keyframes fadeUp {
       from { opacity: 0; transform: translateY(10px); }
       to { opacity: 1; transform: translateY(0); }
@@ -51,7 +49,6 @@
       to { opacity: 1; }
     }
 
-    /* SIDEBAR SINISTRA */
     .sidebar {
       width: 248px;
       padding: 12px 10px 12px 12px;
@@ -72,7 +69,6 @@
       flex-direction: column;
     }
 
-    /* Logo in alto a sinistra */
     .brand {
       display: flex;
       align-items: center;
@@ -84,35 +80,13 @@
       transition: opacity 0.2s ease;
     }
 
-    .brand:hover {
-      opacity: 0.85;
-    }
+    .brand:hover { opacity: 0.85; }
+    .brand img { width: 22px; height: 22px; object-fit: contain; }
+    .brand-text { font-size: 19px; letter-spacing: -0.02em; }
+    .brand-text strong { font-weight: 800; }
+    .brand-text span { font-weight: 400; }
 
-    .brand img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-    }
-
-    .brand-text {
-      font-size: 19px;
-      letter-spacing: -0.02em;
-    }
-
-    .brand-text strong {
-      font-weight: 800;
-    }
-
-    .brand-text span {
-      font-weight: 400;
-    }
-
-    /* Pulsanti menu a pillola */
-    .menu-list {
-      display: flex;
-      flex-direction: column;
-      gap: 9px;
-    }
+    .menu-list { display: flex; flex-direction: column; gap: 9px; }
 
     .pill-btn {
       width: 100%;
@@ -131,48 +105,14 @@
       transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease;
     }
 
-    .pill-btn:hover {
-      background-color: #1c1c1c;
-      border-color: #555555;
-    }
+    .pill-btn:hover { background-color: #1c1c1c; border-color: #555555; }
+    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
-    .pill-btn:active {
-      transform: scale(0.97);
-    }
-
-    .pill-btn svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
-    }
-
-    /* Seconda card: Chat */
-    .chat-card {
-      flex: 1;
-      padding: 18px 16px;
-      display: flex;
-      flex-direction: column;
-    }
-
-    .chat-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 24px;
-    }
-
-    .chat-header span {
-      font-size: 18px;
-      font-weight: 700;
-      color: #6b6b6b;
-    }
-
-    .chat-header svg {
-      width: 17px;
-      height: 17px;
-      color: #6b6b6b;
-      cursor: pointer;
-    }
+    .chat-card { flex: 1; padding: 18px 16px; display: flex; flex-direction: column; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px; }
+    .chat-header span { font-size: 18px; font-weight: 700; color: #6b6b6b; }
+    .chat-header svg { width: 17px; height: 17px; color: #6b6b6b; cursor: pointer; }
 
     .chat-login-prompt {
       display: flex;
@@ -183,31 +123,11 @@
       transition: opacity 0.2s ease;
     }
 
-    .chat-login-prompt:hover {
-      opacity: 0.85;
-    }
+    .chat-login-prompt:hover { opacity: 0.85; }
+    .chat-login-prompt svg { width: 36px; height: 36px; color: #b5b5b5; flex-shrink: 0; }
+    .chat-login-prompt p { font-size: 15px; font-weight: 600; line-height: 1.25; color: #d4d4d4; }
 
-    .chat-login-prompt svg {
-      width: 36px;
-      height: 36px;
-      color: #b5b5b5;
-      flex-shrink: 0;
-    }
-
-    .chat-login-prompt p {
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.25;
-      color: #d4d4d4;
-    }
-
-    .chat-history {
-      display: none;
-      flex-direction: column;
-      gap: 6px;
-      overflow-y: auto;
-    }
-
+    .chat-history { display: none; flex-direction: column; gap: 6px; overflow-y: auto; }
     .history-item {
       padding: 8px 10px;
       border-radius: 10px;
@@ -220,13 +140,8 @@
       cursor: pointer;
       transition: background 0.2s;
     }
+    .history-item:hover { background: #1a1a1a; color: var(--text-white); }
 
-    .history-item:hover {
-      background: #1a1a1a;
-      color: var(--text-white);
-    }
-
-    /* AREA PRINCIPALE */
     .main {
       flex: 1;
       position: relative;
@@ -236,14 +151,7 @@
       padding: 14px 22px 18px;
     }
 
-    /* Top bar destra */
-    .topbar {
-      display: flex;
-      justify-content: flex-end;
-      align-items: center;
-      height: 34px;
-    }
-
+    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; }
     .mobile-toggle {
       display: none;
       margin-right: auto;
@@ -268,16 +176,9 @@
       transition: opacity 0.2s ease;
     }
 
-    .login-top:hover {
-      opacity: 0.78;
-    }
+    .login-top:hover { opacity: 0.78; }
+    .login-top svg { width: 18px; height: 18px; }
 
-    .login-top svg {
-      width: 18px;
-      height: 18px;
-    }
-
-    /* Contenuto centrale */
     .center-area {
       flex: 1;
       display: flex;
@@ -288,16 +189,8 @@
       padding-bottom: 50px;
     }
 
-    .hero {
-      text-align: center;
-      max-width: 780px;
-      animation: fadeUp 0.65s var(--ease-out) both;
-    }
-
-    .hero.hidden {
-      display: none;
-    }
-
+    .hero { text-align: center; max-width: 780px; animation: fadeUp 0.65s var(--ease-out) both; }
+    .hero.hidden { display: none; }
     .hero-owl {
       width: 68px;
       height: 68px;
@@ -306,11 +199,7 @@
       display: block;
       transition: transform 0.4s var(--ease-out);
     }
-
-    .hero-owl:hover {
-      transform: scale(1.06);
-    }
-
+    .hero-owl:hover { transform: scale(1.06); }
     .hero h1 {
       font-size: clamp(32px, 4.2vw, 48px);
       font-weight: 700;
@@ -319,15 +208,8 @@
       color: #ffffff;
       margin-bottom: 14px;
     }
+    .hero p { font-size: clamp(14px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; color: #e0e0e0; }
 
-    .hero p {
-      font-size: clamp(14px, 1.35vw, 17px);
-      font-weight: 500;
-      line-height: 1.4;
-      color: #e0e0e0;
-    }
-
-    /* Area messaggi chat */
     .messages {
       display: none;
       flex-direction: column;
@@ -337,20 +219,9 @@
       margin-bottom: auto;
       padding: 12px 0;
     }
-
-    .messages.active {
-      display: flex;
-    }
-
-    .msg {
-      display: flex;
-      gap: 10px;
-      animation: fadeUp 0.35s var(--ease-out) both;
-    }
-
-    .msg.user {
-      justify-content: flex-end;
-    }
+    .messages.active { display: flex; }
+    .msg { display: flex; gap: 10px; animation: fadeUp 0.35s var(--ease-out) both; }
+    .msg.user { justify-content: flex-end; }
 
     .bubble {
       max-width: 80%;
@@ -369,25 +240,10 @@
       border-bottom-right-radius: 4px;
     }
 
-    .msg.ai .bubble {
-      background: transparent;
-      color: #e8e8e8;
-      padding-left: 0;
-    }
+    .msg.ai .bubble { background: transparent; color: #e8e8e8; padding-left: 0; }
 
-    /* Barra prompt in basso */
-    .composer {
-      width: 100%;
-      max-width: 640px;
-      margin: 0 auto 4px;
-      animation: fadeUp 0.75s var(--ease-out) 0.1s both;
-    }
-
-    .prompt-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
+    .composer { width: 100%; max-width: 640px; margin: 0 auto 4px; animation: fadeUp 0.75s var(--ease-out) 0.1s both; }
+    .prompt-row { display: flex; align-items: center; gap: 8px; }
 
     .prompt-input-wrap {
       flex: 1;
@@ -428,10 +284,7 @@
       font-weight: 500;
     }
 
-    .prompt-input-wrap input::placeholder {
-      color: #606060;
-      font-weight: 600;
-    }
+    .prompt-input-wrap input::placeholder { color: #606060; font-weight: 600; }
 
     .send-btn {
       width: 34px;
@@ -447,14 +300,8 @@
       transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
     }
 
-    .send-btn.active {
-      background: #ffffff;
-      color: #111111;
-    }
-
-    .send-btn:active {
-      transform: scale(0.93);
-    }
+    .send-btn.active { background: #ffffff; color: #111111; }
+    .send-btn:active { transform: scale(0.93); }
 
     .prompt-right-tools {
       height: 46px;
@@ -478,21 +325,9 @@
       cursor: pointer;
     }
 
-    .tool-divider {
-      width: 1px;
-      height: 22px;
-      background: #3d3d3d;
-      margin: 0 2px;
-    }
+    .tool-divider { width: 1px; height: 22px; background: #3d3d3d; margin: 0 2px; }
 
-    /* Riga inferiore (modello + mode + disclaimer GEK) */
-    .bottom-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 9px;
-      flex-wrap: wrap;
-    }
+    .bottom-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; }
 
     .meta-pill {
       height: 22px;
@@ -508,10 +343,7 @@
       cursor: pointer;
     }
 
-    .meta-pill strong {
-      font-weight: 700;
-    }
-
+    .meta-pill strong { font-weight: 700; }
     .meta-pill select {
       background: transparent;
       border: none;
@@ -524,26 +356,10 @@
       -webkit-appearance: none;
     }
 
-    .meta-pill select option {
-      background: #191919;
-      color: #fff;
-    }
+    .meta-pill select option { background: #191919; color: #fff; }
+    .green-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green-dot); }
+    .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #888888; margin-left: auto; }
 
-    .green-dot {
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background-color: var(--green-dot);
-    }
-
-    .gek-disclaimer {
-      font-size: 10.5px;
-      font-weight: 500;
-      color: #888888;
-      margin-left: auto;
-    }
-
-    /* Banner Cookie identico al concept */
     .cookie-card {
       position: fixed;
       right: 14px;
@@ -558,25 +374,9 @@
       transition: opacity 0.25s ease, transform 0.25s ease;
     }
 
-    .cookie-card.hide {
-      opacity: 0;
-      transform: translateY(10px);
-      pointer-events: none;
-    }
-
-    .cookie-card p {
-      font-size: 11px;
-      font-weight: 500;
-      line-height: 1.38;
-      color: #dcdcdc;
-      margin-bottom: 14px;
-    }
-
-    .cookie-btns {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 12px;
-    }
+    .cookie-card.hide { opacity: 0; transform: translateY(10px); pointer-events: none; }
+    .cookie-card p { font-size: 11px; font-weight: 500; line-height: 1.38; color: #dcdcdc; margin-bottom: 14px; }
+    .cookie-btns { display: flex; gap: 8px; margin-bottom: 12px; }
 
     .cookie-btn {
       flex: 1;
@@ -591,27 +391,11 @@
       transition: background 0.15s ease, transform 0.12s ease;
     }
 
-    .cookie-btn:hover {
-      background-color: #e2e2e2;
-    }
+    .cookie-btn:hover { background-color: #e2e2e2; }
+    .cookie-btn:active { transform: scale(0.96); }
+    .cookie-links { display: flex; justify-content: space-between; font-size: 10px; font-weight: 500; }
+    .cookie-links a { color: #b8b8b8; text-decoration: underline; }
 
-    .cookie-btn:active {
-      transform: scale(0.96);
-    }
-
-    .cookie-links {
-      display: flex;
-      justify-content: space-between;
-      font-size: 10px;
-      font-weight: 500;
-    }
-
-    .cookie-links a {
-      color: #b8b8b8;
-      text-decoration: underline;
-    }
-
-    /* Modale Log-in */
     .modal-bg {
       position: fixed;
       inset: 0;
@@ -625,11 +409,7 @@
       transition: opacity 0.2s ease;
     }
 
-    .modal-bg.open {
-      opacity: 1;
-      pointer-events: auto;
-    }
-
+    .modal-bg.open { opacity: 1; pointer-events: auto; }
     .modal-box {
       width: 100%;
       max-width: 340px;
@@ -640,18 +420,8 @@
       text-align: center;
     }
 
-    .modal-box h2 {
-      font-size: 18px;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .modal-box p {
-      font-size: 12px;
-      color: #9e9e9e;
-      margin-bottom: 16px;
-    }
-
+    .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
+    .modal-box p { font-size: 12px; color: #9e9e9e; margin-bottom: 16px; }
     .modal-box input {
       width: 100%;
       height: 38px;
@@ -677,7 +447,6 @@
       cursor: pointer;
     }
 
-    /* Mobile */
     @media (max-width: 900px) {
       .sidebar {
         position: fixed;
@@ -688,27 +457,15 @@
         transform: translateX(-100%);
         transition: transform 0.3s var(--ease-out);
       }
-      .sidebar.open {
-        transform: translateX(0);
-      }
-      .mobile-toggle {
-        display: inline-flex;
-      }
-      .gek-disclaimer {
-        width: 100%;
-        margin-left: 0;
-      }
-      .cookie-card {
-        left: 14px;
-        right: 14px;
-        width: auto;
-      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-toggle { display: inline-flex; }
+      .gek-disclaimer { width: 100%; margin-left: 0; }
+      .cookie-card { left: 14px; right: 14px; width: auto; }
     }
   </style>
 </head>
 <body>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" id="sidebar">
     <div class="side-card">
       <a href="#" class="brand" onclick="resetChat(event)">
@@ -753,7 +510,6 @@
     </div>
   </aside>
 
-  <!-- MAIN -->
   <main class="main">
     <div class="topbar">
       <button class="mobile-toggle" onclick="document.getElementById('sidebar').classList.toggle('open')">☰</button>
@@ -773,7 +529,6 @@
       <div class="messages" id="messages"></div>
     </div>
 
-    <!-- PROMPT BAR -->
     <div class="composer">
       <div class="prompt-row">
         <form class="prompt-input-wrap" id="promptForm">
@@ -822,7 +577,6 @@
     </div>
   </main>
 
-  <!-- COOKIE BANNER -->
   <div class="cookie-card" id="cookieCard">
     <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
     <div class="cookie-btns">
@@ -835,7 +589,6 @@
     </div>
   </div>
 
-  <!-- MODALE LOG-IN -->
   <div class="modal-bg" id="loginModal" onclick="if(event.target===this) closeLogin()">
     <div class="modal-box">
       <h2>Log-In</h2>
@@ -910,10 +663,19 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ prompt: text, mode }),
         });
-        const data = await res.json();
+
+        const raw = await res.text();
+        let data = {};
+        try { data = JSON.parse(raw); } catch (_) {}
+
         if (!res.ok) {
-          throw new Error(data?.error?.message || data?.error || `HTTP ${res.status}`);
+          const msg =
+            typeof data?.error === 'string'
+              ? data.error
+              : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
+          throw new Error(msg);
         }
+
         aBubble.textContent = data.reply || 'Nessuna risposta.';
       } catch (err) {
         aBubble.textContent = `Errore: ${err.message}`;
@@ -936,13 +698,8 @@
       setTimeout(() => (card.style.display = 'none'), 250);
     }
 
-    function openLogin() {
-      document.getElementById('loginModal').classList.add('open');
-    }
-
-    function closeLogin() {
-      document.getElementById('loginModal').classList.remove('open');
-    }
+    function openLogin() { document.getElementById('loginModal').classList.add('open'); }
+    function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
   </script>
 </body>
 </html>

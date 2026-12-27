@@ -3017,7 +3017,7 @@
           a.appendChild(el('span', '', it.title));
           list.appendChild(a);
         });
-        box.append(list, el('small', '', card.type === 'wiki' ? 'Fonte: Wikipedia' : 'Fonte: Google News'));
+        box.append(list, el('small', '', card.type === 'wiki' ? 'Fonte: Wikipedia' : `Fonte: ${card.source || 'Google News'}`));
       }
       return box;
     }

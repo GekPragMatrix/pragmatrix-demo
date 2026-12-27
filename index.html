@@ -43,6 +43,30 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    /* SCROLLBAR A TEMA PRAGMATRIX */
+    * {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255, 255, 255, 0.22) transparent;
+    }
+    *::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    *::-webkit-scrollbar-track {
+      background: rgba(12, 13, 16, 0.35);
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.28) 0%, rgba(160, 166, 178, 0.2) 100%);
+      border: 2px solid transparent;
+      background-clip: content-box;
+      border-radius: 999px;
+    }
+    *::-webkit-scrollbar-thumb:hover {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(200, 206, 218, 0.32) 100%);
+      background-clip: content-box;
+    }
+
     body {
       background:
         radial-gradient(ellipse 62% 44% at 55% 36%, rgba(255, 255, 255, 0.075), transparent 72%),
@@ -312,7 +336,7 @@
       min-width: 0;
     }
 
-    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; }
+    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; flex-shrink: 0; }
     .mobile-toggle {
       display: none;
       margin-right: auto;
@@ -343,22 +367,37 @@
 
     .center-area {
       flex: 1;
+      min-height: 0;
+      width: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: center;
+      justify-content: flex-start;
       overflow-y: auto;
-      padding-bottom: 42px;
+      padding: 12px 6px 28px;
       scroll-behavior: smooth;
     }
 
-    .hero { text-align: center; max-width: 780px; animation: floatIn 0.72s var(--ease-spring) both; }
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: auto;
+      animation: floatIn 0.72s var(--ease-spring) both;
+    }
     .hero.hidden { display: none; }
     .hero-owl { width: 68px; height: 68px; object-fit: contain; margin: 0 auto 14px; display: block; animation: owlBreath 4.2s ease-in-out infinite; }
     .hero h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #ffffff; margin-bottom: 14px; }
     .hero p { font-size: clamp(14px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; color: #e2e5ea; }
 
-    .messages { display: none; flex-direction: column; gap: 16px; width: 100%; max-width: 680px; margin-bottom: auto; padding: 12px 0; }
+    .messages {
+      display: none;
+      flex-direction: column;
+      gap: 16px;
+      width: 100%;
+      max-width: 760px;
+      padding: 6px 0 12px;
+      flex-shrink: 0;
+    }
     .messages.active { display: flex; }
 
     .msg { display: flex; gap: 10px; align-items: flex-start; animation: msgIn 0.36s var(--ease-spring) both; }
@@ -383,21 +422,71 @@
 
     .ai-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 
-    .bubble { max-width: 82%; padding: 11px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.5; font-weight: 500; white-space: pre-wrap; word-break: break-word; }
+    .bubble { max-width: 82%; padding: 11px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.55; font-weight: 500; word-break: break-word; }
     .msg.user .bubble {
       background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(14,15,18,0.85) 100%);
       border: 1px solid var(--border-input);
       color: #ffffff;
       border-bottom-right-radius: 4px;
       box-shadow: var(--glass-pill);
+      white-space: pre-wrap;
     }
     .msg.ai .bubble { max-width: 100%; background: transparent; color: #eceef2; padding: 2px 0; }
+    .msg.ai .bubble .md-text { white-space: pre-wrap; }
     .msg.ai .bubble code {
       background: rgba(255, 255, 255, 0.1);
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 6px;
       padding: 1px 5px;
       font-size: 12.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    /* SCATOLA CODICE A TEMA */
+    .code-box {
+      margin: 10px 0;
+      border-radius: 16px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: linear-gradient(170deg, rgba(28, 30, 36, 0.96) 0%, rgba(12, 13, 16, 0.98) 100%);
+      box-shadow: var(--glass-card);
+      overflow: hidden;
+    }
+    .code-box-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      font-weight: 700;
+      color: #cfd4de;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+    .code-copy-btn {
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08);
+      color: #f5f5f5;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.16s var(--ease-bounce);
+    }
+    .code-copy-btn:hover { background: rgba(255, 255, 255, 0.18); transform: scale(1.04); }
+    .code-box pre {
+      margin: 0;
+      padding: 12px 14px;
+      max-height: 360px;
+      overflow: auto;
+      font-size: 12px;
+      line-height: 1.5;
+      color: #e6eaf2;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      white-space: pre;
     }
 
     .msg-attachment, .gen-img {
@@ -465,7 +554,7 @@
     .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
     .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
 
-    .composer { width: 100%; max-width: 640px; margin: 0 auto 4px; position: relative; animation: floatIn 0.78s var(--ease-spring) 0.1s both; z-index: 30; }
+    .composer { width: 100%; max-width: 640px; margin: 0 auto 4px; position: relative; animation: floatIn 0.78s var(--ease-spring) 0.1s both; z-index: 30; flex-shrink: 0; }
     .attach-strip { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
     .attach-strip.has-files { display: flex; }
     .attach-chip { height: 26px; padding: 0 10px; border-radius: 999px; background: rgba(20,22,26,0.78); border: 1px solid rgba(255,255,255,0.16); color: #e6e6e6; font-size: 11px; font-weight: 600; display: inline-flex; align-items: center; gap: 6px; animation: msgIn 0.24s var(--ease-bounce) both; }
@@ -950,14 +1039,75 @@
     let chats = [];
     let activeChatId = null;
 
-    function formatMarkdown(text) {
-      return String(text || '')
+    function escapeHtml(str) {
+      return String(str || '')
         .replace(/&/g, '&amp;')
         .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    function formatInlineMarkdown(text) {
+      return escapeHtml(text)
         .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
         .replace(/\*(.+?)\*/g, '<em>$1</em>')
         .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
+    function renderFormattedReply(container, text) {
+      const src = String(text || '');
+      const fenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
+      let lastIndex = 0;
+      let match;
+
+      while ((match = fenceRegex.exec(src)) !== null) {
+        if (match.index > lastIndex) {
+          const textPart = document.createElement('div');
+          textPart.className = 'md-text';
+          textPart.innerHTML = formatInlineMarkdown(src.slice(lastIndex, match.index));
+          container.appendChild(textPart);
+        }
+
+        const lang = (match[1] || 'code').trim();
+        const codeContent = match[2].replace(/\n$/, '');
+
+        const box = document.createElement('div');
+        box.className = 'code-box';
+
+        const head = document.createElement('div');
+        head.className = 'code-box-head';
+
+        const langSpan = document.createElement('span');
+        langSpan.textContent = lang;
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'code-copy-btn';
+        copyBtn.textContent = 'Copia';
+        copyBtn.onclick = async () => {
+          try { await navigator.clipboard?.writeText(codeContent); } catch (_) {}
+          copyBtn.textContent = 'Copiato';
+          setTimeout(() => { copyBtn.textContent = 'Copia'; }, 1500);
+        };
+
+        head.append(langSpan, copyBtn);
+
+        const pre = document.createElement('pre');
+        const codeEl = document.createElement('code');
+        codeEl.textContent = codeContent;
+        pre.appendChild(codeEl);
+
+        box.append(head, pre);
+        container.appendChild(box);
+
+        lastIndex = fenceRegex.lastIndex;
+      }
+
+      if (lastIndex < src.length) {
+        const textPart = document.createElement('div');
+        textPart.className = 'md-text';
+        textPart.innerHTML = formatInlineMarkdown(src.slice(lastIndex));
+        container.appendChild(textPart);
+      }
     }
 
     function updateSendState() {
@@ -1350,9 +1500,7 @@
       aBubble.className = 'bubble';
 
       if (entry.reply) {
-        const p = document.createElement('div');
-        p.innerHTML = formatMarkdown(entry.reply);
-        aBubble.appendChild(p);
+        renderFormattedReply(aBubble, entry.reply);
       }
 
       let mediaObj = null;

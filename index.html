@@ -3,7 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>PragMatrix AI</title>
+  <title>PragMatrix AI — Sintesi multi-fonte e workflow con Pragma 1.6</title>
+  <meta name="description" content="PragMatrix AI (Pragma 1.6) di Gek AI Technologies: sintesi multi-fonte, output strutturati, immagini e workflow automatizzati." />
+  <meta property="og:title" content="PragMatrix AI" />
+  <meta property="og:description" content="Sintesi multi-fonte, output strutturati e workflow automatizzati su Pragma 1.6." />
+  <meta property="og:type" content="website" />
   <link rel="icon" type="image/png" sizes="32x32" href="pragmatrix-logo-bianco.png" />
   <link rel="shortcut icon" href="pragmatrix-logo-bianco.png" />
   <link rel="apple-touch-icon" href="pragmatrix-logo-bianco.png" />
@@ -2291,6 +2295,30 @@
       return pairs.slice(-10);
     }
 
+    function buildRuntimeContext() {
+      const now = new Date();
+      const locale = I18N[getActiveLanguage()]?.htmlLang || 'it-IT';
+      const dateFormatted = new Intl.DateTimeFormat(locale, {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric',
+        hour: '2-digit',
+        minute: '2-digit',
+        timeZoneName: 'short'
+      }).format(now);
+
+      return [
+        '[CONTESTO DI SISTEMA - OBBLIGATORIO]',
+        `Data e ora attuale reale del dispositivo: ${dateFormatted} (ISO: ${now.toISOString()}).`,
+        'Regola anti-allucinazione: usa SOLO i fatti presenti in questa conversazione o nei dati forniti.',
+        'Non inventare MAI chat passate, progetti precedenti (es. calcolatrici, codici, file) o attività non menzionate qui.',
+        'Per domande su data/giorno/ora usa SEMPRE la data reale qui sopra.',
+        'Se non sai una cosa o non hai accesso a dati live esterni, dillo chiaramente senza inventare.',
+        '[/CONTESTO DI SISTEMA]'
+      ].join('\n') + '\n\n';
+    }
+
     function buildUserProfileContext() {
       const u = currentUser;
       const supa = window.pmCurrentUser;
@@ -2345,17 +2373,19 @@
       const shouldInjectIdentity = isFirstTurn || isIdentityQuestion(text);
       const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]\n` : '';
+      const runtimeCtx = buildRuntimeContext();
       const userCtx = buildUserProfileContext();
       const history = buildRecentHistory(chat, entry);
       const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]\n${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n` : '';
-      const finalPrompt = `${guardPrefix}${userCtx}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
+      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
+      const clientNow = new Date().toISOString();
 
       try {
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, attachments: imgFiles, userId: currentUser?.id || null }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};

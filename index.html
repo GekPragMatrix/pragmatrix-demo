@@ -35,7 +35,7 @@
         inset 0 1px 0 rgba(255, 255, 255, 0.28);
     }
 
-    * {
+    *, *::before, *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -307,8 +307,25 @@
     }
     .messages.active { display: flex; }
 
-    .msg { display: flex; gap: 10px; animation: msgIn 0.36s var(--ease-spring) both; }
+    .msg { display: flex; gap: 10px; align-items: flex-start; animation: msgIn 0.36s var(--ease-spring) both; }
     .msg.user { justify-content: flex-end; }
+
+    .ai-avatar {
+      width: 30px;
+      height: 30px;
+      border-radius: 10px;
+      background: linear-gradient(160deg, rgba(255,255,255,0.14) 0%, rgba(16,17,20,0.88) 100%);
+      border: 1px solid rgba(255,255,255,0.16);
+      box-shadow: var(--glass-pill);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .ai-avatar img { width: 18px; height: 18px; object-fit: contain; }
+
+    .ai-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 
     .bubble {
       max-width: 82%;
@@ -329,7 +346,7 @@
       border-bottom-right-radius: 4px;
       box-shadow: var(--glass-pill);
     }
-    .msg.ai .bubble { background: transparent; color: #eceef2; padding-left: 0; }
+    .msg.ai .bubble { max-width: 100%; background: transparent; color: #eceef2; padding: 2px 0; }
 
     .msg-attachment, .gen-img {
       display: block;
@@ -340,6 +357,56 @@
       box-shadow: var(--glass-card);
       animation: msgIn 0.42s var(--ease-spring) both;
     }
+
+    .gen-svg-wrap {
+      max-width: min(100%, 440px);
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: #101114;
+      margin-top: 6px;
+      box-shadow: var(--glass-card);
+    }
+    .gen-svg-wrap svg { display: block; width: 100%; height: auto; }
+
+    .msg-actions { position: relative; display: flex; align-items: center; gap: 4px; opacity: 0.85; transition: opacity 0.2s ease; }
+    .msg.ai:hover .msg-actions { opacity: 1; }
+    .act-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: #b4b8c2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease, transform 0.16s var(--ease-spring);
+    }
+    .act-btn:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.14); color: #fff; transform: translateY(-1px); }
+    .act-btn.active { color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); }
+    .act-status { font-size: 10.5px; color: #9da2ad; margin-left: 4px; }
+
+    .act-menu {
+      position: absolute;
+      left: 0;
+      bottom: calc(100% + 6px);
+      min-width: 168px;
+      background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.92) 100%);
+      backdrop-filter: blur(18px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 14px;
+      padding: 5px;
+      display: none;
+      flex-direction: column;
+      gap: 3px;
+      box-shadow: var(--glass-card);
+      z-index: 35;
+    }
+    .act-menu.open { display: flex; }
+    .act-menu button { height: 28px; border-radius: 999px; border: none; background: transparent; color: #e8eaef; font-size: 11px; font-weight: 600; text-align: left; padding: 0 10px; cursor: pointer; }
+    .act-menu button:hover { background: rgba(255,255,255,0.1); }
 
     .typing-dots { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
     .typing-dots i {
@@ -856,20 +923,14 @@
       sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0);
     }
     input.addEventListener('input', updateSendState);
-
     function openFilePicker() { fileInput.click(); }
 
     fileInput.addEventListener('change', async () => {
       const files = Array.from(fileInput.files || []);
       for (const file of files) {
         const isImg = file.type.startsWith('image/');
-        let dataUrl = '';
-        let textPreview = '';
-        if (isImg) {
-          dataUrl = await readAsDataUrl(file);
-        } else if (file.size < 250000) {
-          textPreview = await file.text().catch(() => '');
-        }
+        const dataUrl = isImg ? await readAsDataUrl(file) : '';
+        const textPreview = !isImg && file.size < 250000 ? await file.text().catch(() => '') : '';
         attachments.push({ name: file.name, type: file.type, isImg, dataUrl, textPreview });
       }
       fileInput.value = '';
@@ -892,7 +953,7 @@
       attachments.forEach((f, idx) => {
         const chip = document.createElement('div');
         chip.className = 'attach-chip';
-        chip.innerHTML = `<span>${f.name}</span><button type="button" aria-label="Remove">×</button>`;
+        chip.innerHTML = `<span>${f.name}</span><button type="button">×</button>`;
         chip.querySelector('button').onclick = () => {
           attachments.splice(idx, 1);
           renderAttachments();
@@ -904,26 +965,15 @@
 
     function toggleVoice() {
       const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-      if (!SpeechRecognition) {
-        alert('Dettatura vocale non supportata su questo browser.');
-        return;
-      }
-      if (recognition) {
-        recognition.stop();
-        recognition = null;
-        voiceBtn.classList.remove('recording');
-        return;
-      }
+      if (!SpeechRecognition) return alert('Dettatura vocale non supportata su questo browser.');
+      if (recognition) { recognition.stop(); recognition = null; voiceBtn.classList.remove('recording'); return; }
       recognition = new SpeechRecognition();
       recognition.lang = navigator.language || 'it-IT';
       recognition.interimResults = false;
       voiceBtn.classList.add('recording');
       recognition.onresult = (e) => {
-        const transcript = e.results?.[0]?.[0]?.transcript || '';
-        if (transcript) {
-          input.value = (input.value + ' ' + transcript).trim();
-          updateSendState();
-        }
+        const t = e.results?.[0]?.[0]?.transcript || '';
+        if (t) { input.value = (input.value + ' ' + t).trim(); updateSendState(); }
       };
       recognition.onend = () => { voiceBtn.classList.remove('recording'); recognition = null; };
       recognition.onerror = () => { voiceBtn.classList.remove('recording'); recognition = null; };
@@ -939,23 +989,16 @@
     }
 
     function toggleSubMenu(id) {
-      document.querySelectorAll('.sub-menu').forEach((el) => {
-        if (el.id !== id) el.classList.remove('open');
-      });
+      document.querySelectorAll('.sub-menu').forEach((el) => { if (el.id !== id) el.classList.remove('open'); });
       document.getElementById(id).classList.toggle('open');
     }
 
-    function setMode(mode) {
-      document.getElementById('modeType').value = mode;
-      syncModeButtons();
-      toggleSidebar(false);
-    }
-
+    function setMode(mode) { document.getElementById('modeType').value = mode; syncModeButtons(); toggleSidebar(false); }
     function syncModeButtons() {
-      const current = document.getElementById('modeType').value;
-      document.getElementById('subEnhanced').classList.toggle('active', current === 'Enhanced Chat');
-      document.getElementById('subDeep').classList.toggle('active', current === 'Deep Synthesis');
-      document.getElementById('subWorkflow').classList.toggle('active', current === 'Workflow Exec');
+      const c = document.getElementById('modeType').value;
+      document.getElementById('subEnhanced').classList.toggle('active', c === 'Enhanced Chat');
+      document.getElementById('subDeep').classList.toggle('active', c === 'Deep Synthesis');
+      document.getElementById('subWorkflow').classList.toggle('active', c === 'Workflow Exec');
     }
 
     function togglePopover() { popover.classList.toggle('open'); }
@@ -963,6 +1006,9 @@
 
     document.addEventListener('click', (e) => {
       if (!e.target.closest('.composer')) closePopover();
+      if (!e.target.closest('.msg-actions')) {
+        document.querySelectorAll('.act-menu.open').forEach((m) => m.classList.remove('open'));
+      }
     });
 
     function wantsImageGeneration(text) {
@@ -990,49 +1036,143 @@
       sendMsg(text, wantsImageGeneration(text) ? 'image' : 'chat', []);
     }
 
-    async function sendMsg(text, type = 'chat', files = []) {
+    function buildActionBar(getCopyText, getMediaUrl, onRegenerate) {
+      const bar = document.createElement('div');
+      bar.className = 'msg-actions';
+
+      const likeBtn = document.createElement('button');
+      likeBtn.type = 'button';
+      likeBtn.className = 'act-btn';
+      likeBtn.title = 'Like';
+      likeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/></svg>';
+
+      const dislikeBtn = document.createElement('button');
+      dislikeBtn.type = 'button';
+      dislikeBtn.className = 'act-btn';
+      dislikeBtn.title = 'Dislike';
+      dislikeBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 14V2"/><path d="M9 18.12 10 14H4.17a2 2 0 0 1-1.92-2.56l2.33-8A2 2 0 0 1 6.5 2H20a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2.76a2 2 0 0 0-1.79 1.11L12 22a3.13 3.13 0 0 1-3-3.88Z"/></svg>';
+
+      const regenBtn = document.createElement('button');
+      regenBtn.type = 'button';
+      regenBtn.className = 'act-btn';
+      regenBtn.title = 'Regenerate';
+      regenBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>';
+
+      const copyBtn = document.createElement('button');
+      copyBtn.type = 'button';
+      copyBtn.className = 'act-btn';
+      copyBtn.title = 'Copy';
+      copyBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>';
+
+      const moreBtn = document.createElement('button');
+      moreBtn.type = 'button';
+      moreBtn.className = 'act-btn';
+      moreBtn.title = 'More';
+      moreBtn.innerHTML = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+
+      const status = document.createElement('span');
+      status.className = 'act-status';
+
+      const menu = document.createElement('div');
+      menu.className = 'act-menu';
+
+      const dlBtn = document.createElement('button');
+      dlBtn.type = 'button';
+      dlBtn.textContent = 'Scarica immagine/SVG';
+      dlBtn.onclick = () => {
+        const media = getMediaUrl();
+        if (!media) { status.textContent = 'Nessun media'; return; }
+        const a = document.createElement('a');
+        a.href = media.url;
+        a.download = media.filename;
+        a.click();
+        menu.classList.remove('open');
+      };
+
+      const copyAllBtn = document.createElement('button');
+      copyAllBtn.type = 'button';
+      copyAllBtn.textContent = 'Copia testo';
+      copyAllBtn.onclick = async () => {
+        await navigator.clipboard?.writeText(getCopyText() || '').catch(() => {});
+        status.textContent = 'Copiato';
+        menu.classList.remove('open');
+      };
+
+      menu.append(dlBtn, copyAllBtn);
+
+      likeBtn.onclick = () => { likeBtn.classList.toggle('active'); dislikeBtn.classList.remove('active'); };
+      dislikeBtn.onclick = () => { dislikeBtn.classList.toggle('active'); likeBtn.classList.remove('active'); };
+      regenBtn.onclick = () => onRegenerate();
+      copyBtn.onclick = async () => {
+        await navigator.clipboard?.writeText(getCopyText() || '').catch(() => {});
+        status.textContent = 'Copied';
+        setTimeout(() => { status.textContent = ''; }, 1500);
+      };
+      moreBtn.onclick = (e) => {
+        e.stopPropagation();
+        document.querySelectorAll('.act-menu.open').forEach((m) => { if (m !== menu) m.classList.remove('open'); });
+        menu.classList.toggle('open');
+      };
+
+      bar.append(likeBtn, dislikeBtn, regenBtn, copyBtn, moreBtn, status, menu);
+      return bar;
+    }
+
+    async function sendMsg(text, type = 'chat', files = [], isRegen = false) {
       const mode = document.getElementById('modeType').value;
       const tier = document.getElementById('modelTier').value;
 
-      input.value = '';
-      attachments = [];
-      renderAttachments();
-      updateSendState();
-      hero.classList.add('hidden');
-      messages.classList.add('active');
+      if (!isRegen) {
+        input.value = '';
+        attachments = [];
+        renderAttachments();
+        updateSendState();
+        hero.classList.add('hidden');
+        messages.classList.add('active');
 
-      loginPromptBox.style.display = 'none';
-      chatHistory.style.display = 'flex';
-      const item = document.createElement('div');
-      item.className = 'history-item';
-      item.textContent = text;
-      chatHistory.prepend(item);
+        loginPromptBox.style.display = 'none';
+        chatHistory.style.display = 'flex';
+        const item = document.createElement('div');
+        item.className = 'history-item';
+        item.textContent = text;
+        chatHistory.prepend(item);
 
-      const u = document.createElement('div');
-      u.className = 'msg user';
-      const uBubble = document.createElement('div');
-      uBubble.className = 'bubble';
-      files.forEach((f) => {
-        if (f.isImg && f.dataUrl) {
-          const im = document.createElement('img');
-          im.className = 'msg-attachment';
-          im.src = f.dataUrl;
-          im.alt = f.name;
-          uBubble.appendChild(im);
-        }
-      });
-      const textNode = document.createElement('div');
-      textNode.textContent = text;
-      uBubble.appendChild(textNode);
-      u.appendChild(uBubble);
-      messages.appendChild(u);
+        const u = document.createElement('div');
+        u.className = 'msg user';
+        const uBubble = document.createElement('div');
+        uBubble.className = 'bubble';
+        files.forEach((f) => {
+          if (f.isImg && f.dataUrl) {
+            const im = document.createElement('img');
+            im.className = 'msg-attachment';
+            im.src = f.dataUrl;
+            im.alt = f.name;
+            uBubble.appendChild(im);
+          }
+        });
+        const textNode = document.createElement('div');
+        textNode.textContent = text;
+        uBubble.appendChild(textNode);
+        u.appendChild(uBubble);
+        messages.appendChild(u);
+      }
 
       const a = document.createElement('div');
       a.className = 'msg ai';
+
+      const avatar = document.createElement('div');
+      avatar.className = 'ai-avatar';
+      avatar.innerHTML = '<img src="pragmatrix-logo-bianco.png" alt="Pragma" />';
+
+      const col = document.createElement('div');
+      col.className = 'ai-col';
+
       const aBubble = document.createElement('div');
       aBubble.className = 'bubble';
-      aBubble.innerHTML = `<span class="typing-dots"><i></i><i></i><i></i></span>`;
-      a.appendChild(aBubble);
+      aBubble.innerHTML = '<span class="typing-dots"><i></i><i></i><i></i></span>';
+
+      col.appendChild(aBubble);
+      a.append(avatar, col);
       messages.appendChild(a);
       scrollArea.scrollTop = scrollArea.scrollHeight;
 
@@ -1040,10 +1180,12 @@
         .filter((f) => !f.isImg && f.textPreview)
         .map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`)
         .join('\n\n');
-
       const guardPrefix = isCompanyOrCeoQuestion(text) ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const finalPrompt = `${guardPrefix}${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
+
+      let lastReply = '';
+      let lastMedia = null;
 
       try {
         const res = await fetch(WORKER_URL, {
@@ -1057,32 +1199,53 @@
         try { data = JSON.parse(raw); } catch (_) {}
 
         if (!res.ok) {
-          const msg =
-            typeof data?.error === 'string'
-              ? data.error
-              : data?.error?.message || JSON.stringify(data?.error || data || raw) || `HTTP ${res.status}`;
-          throw new Error(msg);
+          const errMsg =
+            (typeof data?.error === 'string' && data.error) ||
+            data?.error?.message ||
+            (raw && !raw.trim().startsWith('<') ? raw.trim() : '') ||
+            `HTTP ${res.status}`;
+          throw new Error(errMsg);
         }
 
-        if (type === 'image' && (data.image || data.imageUrl)) {
-          aBubble.innerHTML = '';
-          if (data.reply) {
-            const p = document.createElement('div');
-            p.textContent = data.reply;
-            aBubble.appendChild(p);
-          }
+        aBubble.innerHTML = '';
+        lastReply = data.reply || '';
+
+        if (lastReply) {
+          const p = document.createElement('div');
+          p.textContent = lastReply;
+          aBubble.appendChild(p);
+        }
+
+        if (data.image || data.imageUrl) {
+          const src = data.imageUrl || `data:${data.mimeType || 'image/png'};base64,${data.image}`;
           const img = document.createElement('img');
           img.className = 'gen-img';
           img.alt = text;
-          img.src = data.imageUrl || `data:${data.mimeType || 'image/png'};base64,${data.image}`;
+          img.src = src;
           aBubble.appendChild(img);
-        } else {
-          aBubble.textContent = data.reply || 'Nessuna risposta.';
+          lastMedia = { url: src, filename: 'pragma-image.png' };
+        } else if (data.svg && /<svg[\s\S]*<\/svg>/i.test(data.svg)) {
+          const wrap = document.createElement('div');
+          wrap.className = 'gen-svg-wrap';
+          wrap.innerHTML = data.svg;
+          aBubble.appendChild(wrap);
+          const blob = new Blob([data.svg], { type: 'image/svg+xml' });
+          lastMedia = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' };
+        } else if (!lastReply) {
+          aBubble.textContent = 'Nessuna risposta.';
         }
       } catch (err) {
-        aBubble.textContent = `Errore: ${err.message}`;
+        const msg = err?.message || 'Errore di rete';
+        lastReply = `Errore: ${msg}`;
+        aBubble.textContent = lastReply;
       }
 
+      const actions = buildActionBar(
+        () => lastReply,
+        () => lastMedia,
+        () => sendMsg(text, type, files, true)
+      );
+      col.appendChild(actions);
       scrollArea.scrollTop = scrollArea.scrollHeight;
     }
 
@@ -1102,7 +1265,6 @@
 
     function openLogin() { document.getElementById('loginModal').classList.add('open'); }
     function closeLogin() { document.getElementById('loginModal').classList.remove('open'); }
-
     syncModeButtons();
   </script>
 </body>

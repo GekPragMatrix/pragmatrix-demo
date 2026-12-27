@@ -417,7 +417,20 @@
     .tool-btn.recording { color: #38d97c; background: rgba(56,217,124,0.16); }
     .tool-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.14); margin: 0 2px; }
 
-    .mini-popover { position: absolute; right: 0; bottom: calc(100% + 10px); width: 196px; background: linear-gradient(170deg, rgba(255,255,255,0.11) 0%, rgba(15,16,20,0.94) 100%); backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.18); border-radius: 18px; padding: 6px; display: none; flex-direction: column; gap: 4px; box-shadow: var(--glass-card); z-index: 60; }
+    .mini-popover {
+      position: fixed;
+      width: 196px;
+      background: linear-gradient(170deg, rgba(255,255,255,0.11) 0%, rgba(15,16,20,0.96) 100%);
+      backdrop-filter: blur(22px);
+      border: 1px solid rgba(255,255,255,0.18);
+      border-radius: 18px;
+      padding: 6px;
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      box-shadow: var(--glass-card);
+      z-index: 90;
+    }
     .mini-popover.open { display: flex; }
     .mini-popover button { height: 30px; border-radius: 999px; border: none; background: transparent; color: #e8eaef; font-size: 11.5px; font-weight: 600; padding: 0 12px; text-align: left; cursor: pointer; }
     .mini-popover button:hover { background: rgba(255,255,255,0.09); }
@@ -446,18 +459,16 @@
     .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #8c9099; margin-left: auto; }
 
     .pragma-popover {
-      position: absolute;
-      left: 0;
-      bottom: calc(100% + 12px);
+      position: fixed;
       width: 230px;
-      background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(18,19,23,0.94) 48%, rgba(11,12,15,0.98) 100%);
+      background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(18,19,23,0.95) 48%, rgba(11,12,15,0.99) 100%);
       backdrop-filter: blur(24px) saturate(155%);
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 20px;
       padding: 10px;
       box-shadow: var(--glass-card);
       display: none;
-      z-index: 65;
+      z-index: 90;
     }
     .pragma-popover.open { display: block; }
     .pragma-popover-title { font-size: 11px; font-weight: 700; color: #aeb3bd; padding: 2px 6px 8px; }
@@ -483,18 +494,16 @@
     .tier-option small { font-size: 10px; opacity: 0.78; font-weight: 500; }
 
     .mode-popover {
-      position: absolute;
-      left: 0;
-      bottom: calc(100% + 12px);
+      position: fixed;
       width: min(530px, calc(100vw - 36px));
-      background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(20,21,25,0.94) 45%, rgba(12,13,16,0.98) 100%);
+      background: linear-gradient(165deg, rgba(255,255,255,0.13) 0%, rgba(20,21,25,0.95) 45%, rgba(12,13,16,0.99) 100%);
       backdrop-filter: blur(26px) saturate(160%);
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 26px;
       padding: 18px;
       box-shadow: 0 28px 64px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255,255,255,0.22);
       display: none;
-      z-index: 65;
+      z-index: 90;
     }
     .mode-popover.open { display: block; }
     .mode-head { font-size: 19px; font-weight: 700; color: #f5f6f8; margin-bottom: 14px; }
@@ -572,7 +581,7 @@
     .cookie-links { display: flex; justify-content: space-between; font-size: 10px; }
     .cookie-links a { color: #c4c8d0; text-decoration: underline; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 80; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 100; }
     .modal-bg.open { display: flex; }
     .modal-box { width: min(92vw, 340px); background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.94) 100%); border: 1px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 24px; text-align: center; box-shadow: var(--glass-card); }
     .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
@@ -757,19 +766,19 @@
             <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="21"/></svg>
           </button>
           <div class="tool-divider"></div>
-          <button type="button" class="tool-btn" aria-label="More" onclick="togglePopover(event, 'miniPopover')">
+          <button type="button" class="tool-btn" id="moreToolsBtn" aria-label="More">
             <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><circle cx="6" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="18" cy="12" r="2"/></svg>
           </button>
         </div>
       </div>
 
       <div class="bottom-meta">
-        <button type="button" class="meta-trigger" id="pragmaTrigger" onclick="togglePopover(event, 'pragmaPopover')">
+        <button type="button" class="meta-trigger" id="pragmaTrigger">
           <strong>Pragma 1.6</strong>
           <span class="val" id="pragmaTierLabel">Medium</span>
         </button>
 
-        <button type="button" class="meta-trigger" id="modeTrigger" onclick="togglePopover(event, 'modePopover')">
+        <button type="button" class="meta-trigger" id="modeTrigger">
           <strong>Mode</strong>
           <span class="val" id="modeLabel">Enhanced Chat</span>
           <span class="green-dot"></span>
@@ -805,7 +814,7 @@
   <script>
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
     const COMPANY_IDENTITY_GUARD =
-      "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies.";
+      "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies. Presentati come Pragma SOLO se è il primo messaggio della conversazione o se ti viene chiesto esplicitamente; nei turni successivi NON ripetere mai 'sono Pragma' o formule di presentazione.";
 
     const input = document.getElementById('promptInput');
     const fileInput = document.getElementById('fileInput');
@@ -908,14 +917,44 @@
       });
     }
 
-    function togglePopover(event, targetId) {
-      if (event) event.stopPropagation();
-      const target = document.getElementById(targetId);
-      if (!target) return;
-      const willOpen = !target.classList.contains('open');
-      closeAllPopovers();
-      if (willOpen) target.classList.add('open');
+    function positionPopoverAbove(trigger, popover) {
+      popover.classList.add('open');
+      const rect = trigger.getBoundingClientRect();
+      const popRect = popover.getBoundingClientRect();
+      const left = Math.max(12, Math.min(rect.left, window.innerWidth - popRect.width - 12));
+      const bottom = Math.max(12, window.innerHeight - rect.top + 10);
+      popover.style.left = left + 'px';
+      popover.style.bottom = bottom + 'px';
+      popover.style.top = 'auto';
     }
+
+    function bindPopoverTriggers() {
+      const map = [
+        ['pragmaTrigger', 'pragmaPopover'],
+        ['modeTrigger', 'modePopover'],
+        ['moreToolsBtn', 'miniPopover'],
+      ];
+
+      map.forEach(([triggerId, popoverId]) => {
+        const trigger = document.getElementById(triggerId);
+        const popover = document.getElementById(popoverId);
+        if (!trigger || !popover) return;
+
+        trigger.addEventListener('click', (e) => {
+          e.preventDefault();
+          e.stopPropagation();
+          const willOpen = !popover.classList.contains('open');
+          closeAllPopovers();
+          if (willOpen) positionPopoverAbove(trigger, popover);
+        });
+      });
+
+      document.addEventListener('click', (e) => {
+        if (e.target.closest('.pragma-popover, .mode-popover, .mini-popover, .meta-trigger, .tool-btn')) return;
+        closeAllPopovers();
+      });
+    }
+    bindPopoverTriggers();
 
     function setTier(tier) {
       currentTier = tier;
@@ -947,7 +986,6 @@
     }
 
     document.addEventListener('click', (e) => {
-      if (!e.target.closest('#composerBox')) closeAllPopovers();
       if (!e.target.closest('.msg-actions')) {
         document.querySelectorAll('.act-menu.open').forEach((m) => m.classList.remove('open'));
       }
@@ -964,8 +1002,8 @@
         || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(t);
     }
 
-    function isCompanyOrCeoQuestion(text) {
-      return /\b(ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text);
+    function isIdentityQuestion(text) {
+      return /\b(chi sei|come ti chiami|che modello sei|ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text);
     }
 
     function ensureActiveChat(firstTitle) {
@@ -1226,9 +1264,20 @@
       if (!targetNode) messages.appendChild(a);
     }
 
+    function buildRecentHistory(chat, excludeEntry) {
+      const pairs = [];
+      for (const e of chat.entries) {
+        if (e === excludeEntry) continue;
+        if (e.text) pairs.push({ role: 'user', content: e.text.slice(0, 800) });
+        if (e.reply) pairs.push({ role: 'assistant', content: e.reply.slice(0, 1200) });
+      }
+      return pairs.slice(-10);
+    }
+
     async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null) {
       const mode = currentMode;
       const tier = currentTier;
+      const isFirstTurn = !activeChatId || !(chats.find((c) => c.id === activeChatId)?.entries.length);
       const chat = ensureActiveChat(text);
 
       hero.classList.add('hidden');
@@ -1266,8 +1315,10 @@
         .filter((f) => !f.isImg && f.textPreview)
         .map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`)
         .join('\n\n');
-      const guardPrefix = isCompanyOrCeoQuestion(text) ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
+      const shouldInjectIdentity = isFirstTurn || isIdentityQuestion(text);
+      const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]\n` : '';
+      const history = buildRecentHistory(chat, entry);
       const finalPrompt = `${guardPrefix}${modeHint}${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
 
@@ -1275,7 +1326,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, mode, tier, type, attachments: imgFiles }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, attachments: imgFiles }),
         });
 
         const raw = await res.text();

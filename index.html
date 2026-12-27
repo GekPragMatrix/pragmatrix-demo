@@ -797,6 +797,15 @@
     .card a:hover img{transform:scale(1.04)}.news a{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
     .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
     #chatSearch{display:none;width:100%;margin-bottom:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
+
+    [data-ico]{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+    svg.ic{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    .wx-icon svg.ic{width:60px;height:60px;stroke-width:1.5}.wx-day svg.ic{width:28px;height:28px}
+    #miniPopover{max-height:85dvh;overflow-y:auto}#miniPopover button{display:flex;align-items:center;justify-content:flex-start;gap:12px;flex-shrink:0}
+    .quiz{margin-top:10px;display:flex;flex-direction:column;gap:14px;white-space:normal}
+    .quiz-q{padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:var(--lg-fill)}
+    .quiz-q button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
+    .quiz-q button.ok{background:rgba(56,217,124,.35);border-color:#38d97c}.quiz-q button.ko{background:rgba(239,68,68,.35);border-color:#ef4444}
   </style>
 </head>
 <body>
@@ -805,9 +814,15 @@
 
   <div class="menu-stage" id="menuStage">
     <div class="mini-popover" id="miniPopover">
-      <button type="button" data-i18n="attachFile" onclick="openFilePicker(); closeAllPopovers();">Allega file / doc</button>
-      <button type="button" data-i18n="voiceDictation" onclick="toggleVoice(); closeAllPopovers();">Dettatura vocale</button>
-      <button type="button" data-i18n="newChat" onclick="startNewChat(); closeAllPopovers();">Nuova chat</button>
+      <button type="button" onclick="openFilePicker(); closeAllPopovers();"><span data-ico="clip"></span><span data-i18n="attachFile">Allega file / doc</span></button>
+      <button type="button" onclick="toggleVoice(); closeAllPopovers();"><span data-ico="mic"></span><span data-i18n="voiceDictation">Dettatura vocale</span></button>
+      <button type="button" onclick="startNewChat(); closeAllPopovers();"><span data-ico="chat"></span><span data-i18n="newChat">Nuova chat</span></button>
+      <button type="button" onclick="closeAllPopovers(); startQuiz()"><span data-ico="quiz"></span>Quiz</button>
+      <button type="button" onclick="closeAllPopovers(); starter('Aiutami con i compiti. Spiegami passo per passo: ')"><span data-ico="users"></span>Studenti</button>
+      <button type="button" onclick="closeAllPopovers(); starter('Crea riassunto, concetti chiave e domande di ripasso su: ')"><span data-ico="book"></span>Studio</button>
+      <button type="button" onclick="closeAllPopovers(); starter('Crea un esperimento interattivo in HTML per capire: ')"><span data-ico="flask"></span>Laboratorio</button>
+      <button type="button" onclick="closeAllPopovers(); openConverter()"><span data-ico="swap"></span>Converter File</button>
+      <button type="button" onclick="closeAllPopovers(); starter('Proponimi 5 idee nuove e originali per: ')"><span data-ico="spark"></span>Crea novità</button>
     </div>
 
     <div class="pragma-popover" id="pragmaPopover">
@@ -887,7 +902,7 @@
           <span data-i18n="newChat">New Chat</span>
         </button>
 
-        <button type="button" class="pill-btn" onclick="startLive()">🎙️ <span>Live con Pragma</span></button>
+        <button type="button" class="pill-btn" onclick="startLive()"><span data-ico="mic"></span><span>Live con Pragma</span></button>
         <button type="button" class="pill-btn" onclick="quickSend(t('mediaPrompt'), 'image')">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
           <span data-i18n="aiMedia">AI Picture and Videos</span>
@@ -975,12 +990,12 @@
         <h1 id="heroTitle" class="swap-in">Less noise. Clearer calls.</h1>
         <p id="heroSubtitle" data-i18n="heroSubtitle">Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
         <div class="chips">
-          <button type="button" class="meta-trigger" onclick="quickSend('Che tempo fa oggi a Roma?')">⛅ Meteo</button>
-          <button type="button" class="meta-trigger" onclick="quickSend('Ultime notizie Italia')">📰 Notizie</button>
-          <button type="button" class="meta-trigger" onclick="quickSend('Parlami di Leonardo da Vinci')">🖼️ Scopri</button>
-          <button type="button" class="meta-trigger" onclick="startLive()">🎙️ Live</button>
-          <button type="button" class="meta-trigger" onclick="quickSend('Fammi un quiz di 3 domande, una alla volta')">🧠 Quiz</button>
-          <button type="button" class="meta-trigger" onclick="quickSend('Aiutami a organizzare la mia giornata')">🗓️ Organizza</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Che tempo fa oggi a Roma?')"><span data-ico="cloudsun"></span>Meteo</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Ultime notizie Italia')"><span data-ico="news"></span>Notizie</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Parlami di Leonardo da Vinci')"><span data-ico="image"></span>Scopri</button>
+          <button type="button" class="meta-trigger" onclick="startLive()"><span data-ico="mic"></span>Live</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Fammi un quiz di 3 domande, una alla volta')"><span data-ico="quiz"></span>Quiz</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Aiutami a organizzare la mia giornata')"><span data-ico="calendar"></span>Organizza</button>
         </div>
       </div>
 
@@ -1024,6 +1039,8 @@
           <span class="val" id="modeLabel">Enhanced Chat</span>
           <span class="green-dot"></span>
         </button>
+
+        <button type="button" class="meta-trigger" id="geoBtn"><span data-ico="pin"></span><span id="geoLabel">Attiva posizione</span></button>
 
         <span class="gek-disclaimer" data-i18n="disclaimer">Gek AI Technologies · Pragma 1.6</span>
       </div>
@@ -1246,6 +1263,17 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="convModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head"><h2>Converter File</h2><button type="button" class="modal-close" aria-label="Chiudi" onclick="document.getElementById('convModal').classList.remove('open')">×</button></div>
+      <p>Immagini in PNG, JPG o WebP; CSV in JSON e viceversa. Il file resta sul tuo dispositivo.</p>
+      <input type="file" id="convFile" accept="image/png,image/jpeg,image/webp,image/gif,.csv,.json" style="height:auto;padding:8px">
+      <select id="convTo"><option value="png">PNG</option><option value="jpeg">JPG</option><option value="webp">WebP</option><option value="json">CSV → JSON</option><option value="csv">JSON → CSV</option></select>
+      <div class="modal-actions"><button type="button" class="submit" onclick="convertFile()">Converti e scarica</button></div>
+      <p id="convMsg" aria-live="polite"></p>
+    </div>
+  </div>
+
   <div class="live" id="live" role="dialog" aria-label="Chiamata con Pragma">
     <strong id="liveState" aria-live="polite"></strong>
     <button type="button" class="orb" id="orb" aria-label="Interrompi e parla"></button>
@@ -1253,6 +1281,34 @@
     <button type="button" class="login-top" id="liveEnd">Chiudi chiamata</button>
   </div>
   <script>
+    const ICONS = {
+      clip: '<path d="m21 11-9 9a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.9-2.9L14 6.500"/>',
+      mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+      chat: '<path d="M21 15a2 2 0 0 1-2 2H8l-5 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+      quiz: '<circle cx="12" cy="12" r="9"/><path d="M9.500 9a2.500 2.500 0 1 1 3.500 2.300c-.700.300-1 .900-1 1.700M12 17h.010"/>',
+      users: '<path d="m22 9-10-5L2 9l10 5zM6 11v5c3 3 9 3 12 0v-5M22 9v6"/>',
+      book: '<path d="M4 5a3 3 0 0 1 3-2h13v15H7a3 3 0 0 0-3 3zM4 5v16h16"/>',
+      flask: '<path d="M9 3h6M10 3v6l-6 10a1.500 1.500 0 0 0 1.300 2h13.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7 15h10"/>',
+      swap: '<path d="M4 7h14l-3-3M20 17H6l3 3"/>',
+      spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 17v4M17 19h4"/>',
+      pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2"/>',
+      sound: '<path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
+      stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
+      news: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 8h10M7 12h10M7 16h6"/>',
+      image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.500"/><path d="m4 18 6-5 4 3 3-3 3 3"/>',
+      calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>',
+      sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+      cloud: '<path d="M7 18a4 4 0 0 1 0-8 6 6 0 0 1 11.500 1.500A3.300 3.300 0 0 1 18 18z"/>',
+      cloudsun: '<path d="M8 3v2M3 8h2M4.500 4.500 6 6M11.500 7A4 4 0 0 0 5 10M9 20a3.500 3.500 0 0 1 0-7 5 5 0 0 1 9.500 1.500A3 3 0 0 1 18 20z"/>',
+      fog: '<path d="M4 8h16M3 12h13M7 16h14M5 20h10"/>',
+      rain: '<path d="M7 15a4 4 0 0 1 0-8 6 6 0 0 1 11.500 1.500A3.300 3.300 0 0 1 18 15M8 18l-1 3M13 18l-1 3M18 18l-1 3"/>',
+      snow: '<path d="M7 14a4 4 0 0 1 0-8 6 6 0 0 1 11.500 1.500A3.300 3.300 0 0 1 18 14M8 18h.010M12 20h.010M16 18h.010"/>',
+      storm: '<path d="M7 15a4 4 0 0 1 0-8 6 6 0 0 1 11.500 1.500A3.300 3.300 0 0 1 18 15M13 13l-3 5h4l-3 4"/>'
+    };
+    const ico = (name) => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${ICONS[name] || ''}</svg>`;
+    document.querySelectorAll('[data-ico]').forEach((n) => { n.innerHTML = ico(n.dataset.ico); });
+    let userCity = '';
+    try { userCity = localStorage.getItem('pragmatrix_city') || ''; } catch (_) {}
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
     const STORAGE_KEY = "pragmatrix_accounts_v1";
     const COMPANY_IDENTITY_GUARD =
@@ -2660,6 +2716,10 @@
         }
         const lang = (match[1] || 'code').trim();
         const codeContent = match[2].replace(/\n$/, '');
+        if (lang === 'quiz') {
+          const quiz = renderQuiz(codeContent);
+          if (quiz) { container.appendChild(quiz); lastIndex = fenceRegex.lastIndex; continue; }
+        }
         const box = document.createElement('div');
         box.className = 'code-box';
         const head = document.createElement('div');
@@ -2967,16 +3027,16 @@
       regenBtn.onclick = () => onRegenerate();
       copyBtn.onclick = async () => { try { await navigator.clipboard?.writeText(getCopyText() || ''); } catch (_) {} status.textContent = 'Copied'; setTimeout(() => { status.textContent = ''; }, 1500); };
       moreBtn.onclick = (e) => { e.stopPropagation(); document.querySelectorAll('.act-menu.open').forEach((m) => { if (m !== menu) m.classList.remove('open'); }); menu.classList.toggle('open'); };
-      const speakBtn = document.createElement('button'); speakBtn.type = 'button'; speakBtn.className = 'act-btn'; speakBtn.title = 'Ascolta'; speakBtn.setAttribute('aria-label', 'Ascolta la risposta'); speakBtn.textContent = '🔊';
+      const speakBtn = document.createElement('button'); speakBtn.type = 'button'; speakBtn.className = 'act-btn'; speakBtn.title = 'Ascolta'; speakBtn.setAttribute('aria-label', 'Ascolta la risposta'); speakBtn.innerHTML = ico('sound');
       speakBtn.onclick = () => {
         const playing = speakBtn.classList.contains('active');
         speechSynthesis.cancel();
-        document.querySelectorAll('[aria-label="Ascolta la risposta"]').forEach((b) => { b.classList.remove('active'); b.textContent = '🔊'; });
+        document.querySelectorAll('[aria-label="Ascolta la risposta"]').forEach((b) => { b.classList.remove('active'); b.innerHTML = ico('sound'); });
         if (playing) return;
         const u = new SpeechSynthesisUtterance((getCopyText() || '').replace(/```[\s\S]*?```|https?:\S+|[*#`_]/g, ''));
         u.lang = I18N[getActiveLanguage()].htmlLang;
-        u.onend = u.onerror = () => { speakBtn.classList.remove('active'); speakBtn.textContent = '🔊'; };
-        speakBtn.classList.add('active'); speakBtn.textContent = '⏹';
+        u.onend = u.onerror = () => { speakBtn.classList.remove('active'); speakBtn.innerHTML = ico('sound'); };
+        speakBtn.classList.add('active'); speakBtn.innerHTML = ico('stop');
         speechSynthesis.speak(u);
       };
       bar.append(speakBtn, likeBtn, dislikeBtn, regenBtn, copyBtn, moreBtn, status, menu);
@@ -2991,7 +3051,8 @@
       u.appendChild(uBubble); messages.appendChild(u);
     }
 
-    const WMO = (c) => c === 0 ? ['☀️', 'Sereno'] : c <= 2 ? ['⛅', 'Poco nuvoloso'] : c === 3 ? ['☁️', 'Nuvoloso'] : c <= 48 ? ['🌫️', 'Nebbia'] : c <= 67 ? ['🌧️', 'Pioggia'] : c <= 77 ? ['❄️', 'Neve'] : c <= 82 ? ['🌦️', 'Rovesci'] : c <= 86 ? ['🌨️', 'Rovesci di neve'] : ['⛈️', 'Temporale'];
+    const WMO = (c) => c === 0 ? ['sun', 'Sereno'] : c <= 2 ? ['cloudsun', 'Poco nuvoloso'] : c === 3 ? ['cloud', 'Nuvoloso'] : c <= 48 ? ['fog', 'Nebbia'] : c <= 67 ? ['rain', 'Pioggia'] : c <= 77 ? ['snow', 'Neve'] : c <= 82 ? ['rain', 'Rovesci'] : c <= 86 ? ['snow', 'Rovesci di neve'] : ['storm', 'Temporale'];
+    function wxIcon(cls, tag, code) { const n = document.createElement(tag); if (cls) n.className = cls; n.innerHTML = ico(WMO(code)[0]); return n; }
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
     function renderCard(card) {
       const box = el('div', 'card');
@@ -2999,11 +3060,11 @@
         const [icon, desc] = WMO(card.now.weather_code);
         const now = el('div', 'wx-now'), info = el('div');
         info.append(el('strong', '', card.city), el('div', '', `${desc} · percepita ${Math.round(card.now.apparent_temperature)}° · vento ${Math.round(card.now.wind_speed_10m)} km/h`));
-        now.append(el('span', 'wx-icon', icon), el('span', 'wx-temp', `${Math.round(card.now.temperature_2m)}°`), info);
+        now.append(wxIcon('wx-icon', 'span', card.now.weather_code), el('span', 'wx-temp', `${Math.round(card.now.temperature_2m)}°`), info);
         const days = el('div', 'wx-days'), d = card.days;
         d.time.forEach((t, i) => {
           const day = el('div', 'wx-day');
-          day.append(el('span', '', new Date(t + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short' })), el('b', '', WMO(d.weather_code[i])[0]), el('strong', '', `${Math.round(d.temperature_2m_max[i])}°`), el('span', '', `${Math.round(d.temperature_2m_min[i])}°`), el('span', '', `💧${d.precipitation_probability_max[i] ?? 0}%`));
+          day.append(el('span', '', new Date(t + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short' })), wxIcon('', 'b', d.weather_code[i]), el('strong', '', `${Math.round(d.temperature_2m_max[i])}°`), el('span', '', `${Math.round(d.temperature_2m_min[i])}°`), el('span', '', `pioggia ${d.precipitation_probability_max[i] ?? 0}%`));
           days.appendChild(day);
         });
         box.append(now, days, el('small', '', 'Dati: Open-Meteo'));
@@ -3063,6 +3124,7 @@
       }).format(now);
 
       return [
+        'Se l’utente chiede un quiz, rispondi con una frase e un blocco ```quiz contenente solo JSON: [{"q":"domanda","options":["a","b","c","d"],"answer":0,"why":"spiegazione breve"}]. answer è l’indice (da 0) della risposta giusta. Non scrivere le soluzioni fuori dal blocco.',
         '[STILE DI RISPOSTA]',
         'Parla come una persona cordiale e competente: calda, diretta, naturale, dando del tu.',
         'Rispondi subito alla domanda, senza preamboli, frasi robotiche o ripetizioni della richiesta.',
@@ -3154,7 +3216,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, city: userCity, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};
@@ -3227,7 +3289,7 @@
       const prompt = `${buildRuntimeContext()}${buildUserProfileContext()}[WIDGET ATTIVI] ${widgets.map((w) => w.type).join(', ')}\n${history.map((m) => `${m.role}: ${m.content}`).join('\n')}\nuser: ${text}`;
       let reply, card = null;
       try {
-        const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, live: true, type: 'chat' }) });
+        const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, userText: text, city: userCity, live: true, type: 'chat' }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         reply = applyPragmaWidgetCommands(data.reply);
@@ -3250,6 +3312,94 @@
     lens.style.cursor = 'pointer';
     lens.onclick = () => { searchBox.style.display = searchBox.style.display === 'block' ? 'none' : 'block'; searchBox.value = ''; renderChatHistory(); searchBox.focus(); };
     searchBox.oninput = () => chatHistory.querySelectorAll('.history-item').forEach((item) => { item.style.display = item.textContent.toLowerCase().includes(searchBox.value.toLowerCase()) ? '' : 'none'; });
+
+    function starter(text) { input.value = text; updateSendState(); input.focus(); }
+    function startQuiz() { starter('Fammi un quiz a risposta multipla di 5 domande su: '); }
+    function renderQuiz(json) {
+      let data;
+      try { data = JSON.parse(json); if (!Array.isArray(data) || !data.every((x) => Array.isArray(x.options))) return null; } catch (_) { return null; }
+      const box = document.createElement('div'); box.className = 'quiz';
+      let done = 0, score = 0;
+      const total = document.createElement('strong');
+      data.forEach((item, n) => {
+        const card = document.createElement('div'); card.className = 'quiz-q';
+        const title = document.createElement('strong'); title.textContent = `${n + 1}. ${item.q}`; card.appendChild(title);
+        const why = document.createElement('div');
+        const buttons = item.options.map((option, i) => {
+          const b = document.createElement('button'); b.type = 'button'; b.textContent = option;
+          b.onclick = () => {
+            buttons.forEach((x) => { x.disabled = true; });
+            const right = i === Number(item.answer);
+            buttons[item.answer]?.classList.add('ok'); if (!right) b.classList.add('ko');
+            why.textContent = `${right ? 'Giusto.' : 'Sbagliato.'} ${item.why || ''}`;
+            score += right; done++;
+            if (done === data.length) total.textContent = `Punteggio: ${score} su ${data.length}`;
+          };
+          card.appendChild(b); return b;
+        });
+        card.appendChild(why); box.appendChild(card);
+      });
+      box.appendChild(total); return box;
+    }
+
+    function openConverter() { document.getElementById('convMsg').textContent = ''; document.getElementById('convModal').classList.add('open'); }
+    function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+    function parseCsv(text) {
+      const sep = text.split('\n')[0].includes(';') ? ';' : ',';
+      const rows = [[]]; let cell = '', quoted = false;
+      for (let i = 0; i < text.length; i++) {
+        const c = text[i];
+        if (quoted) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c; }
+        else if (c === '"') quoted = true;
+        else if (c === sep) { rows.at(-1).push(cell); cell = ''; }
+        else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
+        else if (c !== '\r') cell += c;
+      }
+      rows.at(-1).push(cell);
+      const [head, ...body] = rows.filter((r) => r.some((v) => v !== ''));
+      return body.map((r) => Object.fromEntries(head.map((k, i) => [k, r[i] ?? ''])));
+    }
+    async function convertFile() {
+      const file = document.getElementById('convFile').files[0], to = document.getElementById('convTo').value, msg = document.getElementById('convMsg');
+      if (!file) { msg.textContent = 'Scegli prima un file.'; return; }
+      const name = file.name.replace(/\.[^.]+$/, '');
+      try {
+        if (to === 'json') saveBlob(new Blob([JSON.stringify(parseCsv(await file.text()), null, 2)], { type: 'application/json' }), name + '.json');
+        else if (to === 'csv') {
+          const data = [].concat(JSON.parse(await file.text()));
+          const keys = [...new Set(data.flatMap((o) => Object.keys(o)))];
+          const q = (v) => `"${String(v && typeof v === 'object' ? JSON.stringify(v) : v ?? '').replace(/"/g, '""')}"`;
+          saveBlob(new Blob([[keys.map(q), ...data.map((o) => keys.map((k) => q(o[k])))].map((r) => r.join(',')).join('\n')], { type: 'text/csv' }), name + '.csv');
+        } else {
+          const bitmap = await createImageBitmap(file);
+          const canvas = document.createElement('canvas'); canvas.width = bitmap.width; canvas.height = bitmap.height;
+          const ctx = canvas.getContext('2d');
+          if (to === 'jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
+          ctx.drawImage(bitmap, 0, 0);
+          const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/' + to, 0.92));
+          saveBlob(blob, `${name}.${to === 'jpeg' ? 'jpg' : to}`);
+        }
+        msg.textContent = 'Fatto, file scaricato.';
+      } catch (_) { msg.textContent = 'Conversione non riuscita: controlla che il file sia del tipo scelto.'; }
+    }
+
+    function showCity() { document.getElementById('geoLabel').textContent = userCity ? `Risultati per ${userCity}` : 'Attiva posizione'; }
+    document.getElementById('geoBtn').onclick = () => {
+      const label = document.getElementById('geoLabel');
+      if (!navigator.geolocation) { label.textContent = 'Posizione non supportata'; return; }
+      label.textContent = 'Cerco la posizione';
+      navigator.geolocation.getCurrentPosition(async ({ coords }) => {
+        try {
+          const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=it`);
+          const d = await r.json();
+          userCity = d.locality || d.city || '';
+          if (!userCity) throw new Error();
+          try { localStorage.setItem('pragmatrix_city', userCity); } catch (_) {}
+          showCity();
+        } catch (_) { label.textContent = 'Posizione non trovata, riprova'; }
+      }, () => { label.textContent = 'Permesso negato, riprova'; }, { timeout: 10000 });
+    };
+    showCity();
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

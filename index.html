@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -58,15 +58,11 @@
       background-clip: content-box;
       border-radius: 999px;
     }
-    *::-webkit-scrollbar-thumb:hover {
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(200, 206, 218, 0.32) 100%);
-      background-clip: content-box;
-    }
 
     body {
       background:
-        radial-gradient(ellipse 62% 44% at 55% 36%, rgba(255, 255, 255, 0.075), transparent 72%),
-        radial-gradient(ellipse 40% 35% at 14% 82%, rgba(255, 255, 255, 0.04), transparent 70%),
+        radial-gradient(ellipse 62% 44% at 55% 36%, rgba(255, 255, 255, 0.08), transparent 72%),
+        radial-gradient(ellipse 40% 35% at 14% 82%, rgba(255, 255, 255, 0.045), transparent 70%),
         var(--bg-main);
       color: var(--text-white);
       height: 100dvh;
@@ -81,15 +77,25 @@
     }
     @keyframes owlBreath {
       0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6)); }
-      50% { transform: translateY(-4px) scale(1.02); filter: drop-shadow(0 20px 34px rgba(0, 0, 0, 0.72)); }
+      50% { transform: translateY(-5px) scale(1.03); filter: drop-shadow(0 22px 36px rgba(0, 0, 0, 0.74)); }
+    }
+    @keyframes wingFlap {
+      0%, 100% { transform: scaleX(1) scaleY(1) translateY(0); }
+      25% { transform: scaleX(1.22) scaleY(0.76) translateY(-2px); }
+      50% { transform: scaleX(0.84) scaleY(1.14) translateY(1px); }
+      75% { transform: scaleX(1.18) scaleY(0.82) translateY(-2px); }
+    }
+    @keyframes heroPhraseSwapIn {
+      0% { opacity: 0; transform: translateY(12px) scale(0.97); filter: blur(6px); }
+      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    }
+    @keyframes heroPhraseSwapOut {
+      0% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      100% { opacity: 0; transform: translateY(-10px) scale(0.98); filter: blur(5px); }
     }
     @keyframes msgIn {
       0% { opacity: 0; transform: translateY(12px) scale(0.985); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes dotPulse {
-      0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
-      40% { transform: scale(1.15); opacity: 1; }
     }
     @keyframes stagePopIn {
       0% { opacity: 0; transform: translateY(18px) scale(0.92); }
@@ -123,7 +129,6 @@
       inset: 0;
       background: rgba(6, 7, 10, 0.52);
       backdrop-filter: blur(10px) saturate(130%);
-      -webkit-backdrop-filter: blur(10px) saturate(130%);
       z-index: 90;
       animation: backdropFade 0.2s var(--ease-spring) both;
     }
@@ -172,7 +177,9 @@
       text-decoration: none;
       color: var(--text-white);
       margin-bottom: 16px;
+      transition: transform 0.25s var(--ease-spring);
     }
+    .brand:hover { transform: scale(1.03); }
     .brand img { width: 22px; height: 22px; object-fit: contain; }
     .brand-text { font-size: 19px; letter-spacing: -0.02em; }
     .brand-text strong { font-weight: 800; }
@@ -195,10 +202,10 @@
       gap: 8px;
       cursor: pointer;
       box-shadow: var(--glass-pill);
-      transition: transform 0.22s var(--ease-spring), box-shadow 0.22s var(--ease-spring), border-color 0.2s ease;
+      transition: transform 0.24s var(--ease-bounce), box-shadow 0.22s var(--ease-spring), border-color 0.2s ease;
     }
-    .pill-btn:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-2px); box-shadow: var(--glass-pill-hover); }
-    .pill-btn:active { transform: scale(0.97); }
+    .pill-btn:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-2px) scale(1.01); box-shadow: var(--glass-pill-hover); }
+    .pill-btn:active { transform: scale(0.96); }
     .pill-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .sub-menu {
@@ -221,7 +228,7 @@
       cursor: pointer;
       transition: transform 0.18s var(--ease-spring), border-color 0.18s ease;
     }
-    .sub-pill-btn:hover { transform: translateX(2px); border-color: rgba(255, 255, 255, 0.3); }
+    .sub-pill-btn:hover { transform: translateX(3px); border-color: rgba(255, 255, 255, 0.3); }
     .sub-pill-btn.active { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
 
     .chat-card { flex: 1; padding: 18px 14px; display: flex; flex-direction: column; min-height: 0; }
@@ -251,14 +258,10 @@
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid rgba(255, 255, 255, 0.12);
+      animation: msgIn 0.28s var(--ease-spring) both;
     }
     .profile-side-box.active { display: flex; }
-    .profile-side-top {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      cursor: pointer;
-    }
+    .profile-side-top { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .profile-avatar-badge {
       width: 34px;
       height: 34px;
@@ -289,9 +292,9 @@
       font-size: 10.5px;
       font-weight: 600;
       cursor: pointer;
-      transition: background 0.16s ease;
+      transition: background 0.16s ease, transform 0.16s var(--ease-spring);
     }
-    .profile-mini-btn:hover { background: rgba(255,255,255,0.14); }
+    .profile-mini-btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
 
     .chat-history { display: none; flex-direction: column; gap: 5px; overflow-y: auto; padding-right: 2px; flex: 1; min-height: 0; }
     .history-item {
@@ -348,16 +351,8 @@
       transform: translateY(-50%) translateX(0) scale(1);
     }
     .history-action-btn {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      border: none;
-      background: transparent;
-      color: #d6dae2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
+      width: 24px; height: 24px; border-radius: 7px; border: none; background: transparent;
+      color: #d6dae2; display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     }
     .history-action-btn:hover { background: rgba(255, 255, 255, 0.14); color: #fff; }
     .history-action-btn.delete:hover { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
@@ -405,7 +400,7 @@
       position: absolute;
       top: calc(100% + 8px);
       right: 0;
-      width: 224px;
+      width: 234px;
       background: linear-gradient(170deg, rgba(34, 36, 43, 0.98) 0%, rgba(14, 15, 19, 0.99) 100%);
       border: 1px solid rgba(255,255,255,0.2);
       border-radius: 18px;
@@ -418,24 +413,12 @@
       animation: msgIn 0.2s var(--ease-spring) both;
     }
     .profile-dropdown.open { display: flex; }
-    .profile-drop-header {
-      padding: 8px 10px;
-      border-bottom: 1px solid rgba(255,255,255,0.1);
-      margin-bottom: 4px;
-    }
+    .profile-drop-header { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 4px; }
     .profile-drop-header strong { display: block; font-size: 12.5px; color: #fff; }
     .profile-drop-header span { display: block; font-size: 10.5px; color: #9fa5b2; }
     .profile-drop-btn {
-      height: 34px;
-      border-radius: 11px;
-      border: none;
-      background: transparent;
-      color: #e8eaef;
-      font-size: 12px;
-      font-weight: 600;
-      padding: 0 10px;
-      text-align: left;
-      cursor: pointer;
+      height: 34px; border-radius: 11px; border: none; background: transparent;
+      color: #e8eaef; font-size: 12px; font-weight: 600; padding: 0 10px; text-align: left; cursor: pointer;
     }
     .profile-drop-btn:hover { background: rgba(255,255,255,0.1); }
     .profile-drop-btn.danger { color: #fca5a5; }
@@ -455,8 +438,24 @@
 
     .hero { text-align: center; max-width: 780px; margin: auto; animation: floatIn 0.72s var(--ease-spring) both; }
     .hero.hidden { display: none; }
-    .hero-owl { width: 68px; height: 68px; object-fit: contain; margin: 0 auto 14px; display: block; animation: owlBreath 4.2s ease-in-out infinite; }
-    .hero h1 { font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1; color: #ffffff; margin-bottom: 14px; }
+    .hero-owl {
+      width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; display: block;
+      animation: owlBreath 4.2s ease-in-out infinite;
+      transition: transform 0.35s var(--ease-bounce);
+    }
+    .hero-owl:hover { transform: scale(1.1) rotate(-4deg); }
+    .hero h1 {
+      font-size: clamp(32px, 4.2vw, 48px);
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      line-height: 1.1;
+      color: #ffffff;
+      margin-bottom: 14px;
+      min-height: 1.15em;
+      transition: opacity 0.25s ease;
+    }
+    .hero h1.swap-out { animation: heroPhraseSwapOut 0.26s var(--ease-spring) forwards; }
+    .hero h1.swap-in { animation: heroPhraseSwapIn 0.46s var(--ease-spring) forwards; }
     .hero p { font-size: clamp(14px, 1.35vw, 17px); font-weight: 500; line-height: 1.4; color: #e2e5ea; }
 
     .messages { display: none; flex-direction: column; gap: 16px; width: 100%; max-width: 760px; padding: 6px 0 12px; flex-shrink: 0; }
@@ -466,101 +465,77 @@
     .msg.user { justify-content: flex-end; }
 
     .ai-avatar {
-      width: 30px;
-      height: 30px;
-      border-radius: 10px;
+      width: 30px; height: 30px; border-radius: 10px;
       background: linear-gradient(160deg, rgba(255,255,255,0.14) 0%, rgba(16,17,20,0.88) 100%);
-      border: 1px solid rgba(255,255,255,0.16);
-      box-shadow: var(--glass-pill);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
+      border: 1px solid rgba(255,255,255,0.16); box-shadow: var(--glass-pill);
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
     }
     .ai-avatar img { width: 18px; height: 18px; object-fit: contain; }
+    .ai-avatar.flapping img { animation: wingFlap 0.85s ease-in-out infinite; }
     .ai-col { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
 
     .bubble { max-width: 82%; padding: 11px 16px; border-radius: 16px; font-size: 13.5px; line-height: 1.55; font-weight: 500; word-break: break-word; }
     .msg.user .bubble {
       background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(14,15,18,0.85) 100%);
-      border: 1px solid var(--border-input);
-      color: #ffffff;
-      border-bottom-right-radius: 4px;
-      box-shadow: var(--glass-pill);
-      white-space: pre-wrap;
+      border: 1px solid var(--border-input); color: #ffffff; border-bottom-right-radius: 4px;
+      box-shadow: var(--glass-pill); white-space: pre-wrap;
     }
     .msg.ai .bubble { max-width: 100%; background: transparent; color: #eceef2; padding: 2px 0; }
     .msg.ai .bubble .md-text { white-space: pre-wrap; }
     .msg.ai .bubble code {
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 6px;
-      padding: 1px 5px;
-      font-size: 12.5px;
+      background: rgba(255, 255, 255, 0.1); border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px; padding: 1px 5px; font-size: 12.5px;
       font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    .bird-loader {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 10px 4px 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+    .bird-loader img {
+      width: 22px;
+      height: 22px;
+      object-fit: contain;
+      animation: wingFlap 0.72s ease-in-out infinite;
+    }
+    .bird-loader span {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: #c8cdd8;
+      letter-spacing: 0.01em;
     }
 
     .code-box {
-      margin: 10px 0;
-      border-radius: 16px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      margin: 10px 0; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16);
       background: linear-gradient(170deg, rgba(28, 30, 36, 0.96) 0%, rgba(12, 13, 16, 0.98) 100%);
-      box-shadow: var(--glass-card);
-      overflow: hidden;
+      box-shadow: var(--glass-card); overflow: hidden;
     }
     .code-box-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 12px;
-      background: rgba(255, 255, 255, 0.05);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-      font-size: 11px;
-      font-weight: 700;
-      color: #cfd4de;
-      letter-spacing: 0.03em;
-      text-transform: uppercase;
+      display: flex; align-items: center; justify-content: space-between; padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px; font-weight: 700; color: #cfd4de; letter-spacing: 0.03em; text-transform: uppercase;
     }
     .code-copy-btn {
-      height: 24px;
-      padding: 0 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.18);
-      background: rgba(255, 255, 255, 0.08);
-      color: #f5f5f5;
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
+      height: 24px; padding: 0 10px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(255, 255, 255, 0.08); color: #f5f5f5; font-size: 10.5px; font-weight: 600; cursor: pointer;
     }
     .code-box pre {
-      margin: 0;
-      padding: 12px 14px;
-      max-height: 360px;
-      overflow: auto;
-      font-size: 12px;
-      line-height: 1.5;
-      color: #e6eaf2;
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-      white-space: pre;
+      margin: 0; padding: 12px 14px; max-height: 360px; overflow: auto; font-size: 12px; line-height: 1.5;
+      color: #e6eaf2; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; white-space: pre;
     }
 
     .msg-attachment, .gen-img {
-      display: block;
-      max-width: min(100%, 400px);
-      border-radius: 14px;
-      border: 1px solid rgba(255,255,255,0.16);
-      margin-top: 6px;
-      box-shadow: var(--glass-card);
+      display: block; max-width: min(100%, 400px); border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.16); margin-top: 6px; box-shadow: var(--glass-card);
     }
     .gen-svg-wrap {
-      max-width: min(100%, 440px);
-      border-radius: 14px;
-      overflow: hidden;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: #101114;
-      margin-top: 6px;
-      box-shadow: var(--glass-card);
+      max-width: min(100%, 440px); border-radius: 14px; overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.16); background: #101114; margin-top: 6px; box-shadow: var(--glass-card);
     }
     .gen-svg-wrap svg { display: block; width: 100%; height: auto; }
 
@@ -582,11 +557,6 @@
     .act-menu button { height: 28px; border-radius: 999px; border: none; background: transparent; color: #e8eaef; font-size: 11px; font-weight: 600; text-align: left; padding: 0 10px; cursor: pointer; }
     .act-menu button:hover { background: rgba(255,255,255,0.1); }
 
-    .typing-dots { display: inline-flex; gap: 4px; align-items: center; height: 18px; }
-    .typing-dots i { width: 6px; height: 6px; border-radius: 50%; background: #c8ccd4; display: block; animation: dotPulse 1.1s infinite ease-in-out; }
-    .typing-dots i:nth-child(2) { animation-delay: 0.16s; }
-    .typing-dots i:nth-child(3) { animation-delay: 0.32s; }
-
     .composer { width: 100%; max-width: 640px; margin: 0 auto 4px; position: relative; animation: floatIn 0.78s var(--ease-spring) 0.1s both; z-index: 30; flex-shrink: 0; }
     .attach-strip { display: none; gap: 6px; flex-wrap: wrap; margin-bottom: 7px; }
     .attach-strip.has-files { display: flex; }
@@ -594,75 +564,139 @@
     .attach-chip button { background: none; border: none; color: #9e9e9e; cursor: pointer; font-size: 13px; }
 
     .prompt-row { display: flex; align-items: center; gap: 8px; }
-    .prompt-input-wrap { flex: 1; height: 46px; background: linear-gradient(170deg, rgba(255, 255, 255, 0.11) 0%, rgba(22, 24, 28, 0.76) 55%, rgba(16, 17, 20, 0.86) 100%); backdrop-filter: blur(20px) saturate(145%); border: 1px solid var(--border-input); border-radius: 14px; display: flex; align-items: center; padding: 0 8px 0 12px; gap: 10px; min-width: 0; box-shadow: var(--glass-card); }
+    .prompt-input-wrap {
+      flex: 1; height: 46px;
+      background: linear-gradient(170deg, rgba(255, 255, 255, 0.11) 0%, rgba(22, 24, 28, 0.76) 55%, rgba(16, 17, 20, 0.86) 100%);
+      backdrop-filter: blur(20px) saturate(145%); border: 1px solid var(--border-input); border-radius: 14px;
+      display: flex; align-items: center; padding: 0 8px 0 12px; gap: 10px; min-width: 0; box-shadow: var(--glass-card);
+      transition: border-color 0.2s ease, box-shadow 0.25s var(--ease-spring);
+    }
+    .prompt-input-wrap:focus-within { border-color: rgba(255,255,255,0.32); box-shadow: var(--glass-pill-hover); }
     .plus-btn { background: none; border: none; color: #e6e8ec; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 5px; border-radius: 8px; }
     .prompt-input-wrap input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #ffffff; font-size: 13.5px; font-weight: 500; }
     .prompt-input-wrap input::placeholder { color: #737780; font-weight: 600; }
-    .send-btn { width: 34px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(56,58,64,0.8) 100%); color: #16171a; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .send-btn {
+      width: 34px; height: 30px; border-radius: 9px; border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.18) 0%, rgba(56,58,64,0.8) 100%);
+      color: #16171a; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0;
+      transition: transform 0.2s var(--ease-bounce), box-shadow 0.2s ease;
+    }
     .send-btn.active { background: linear-gradient(180deg, #ffffff 0%, #dcdfe6 100%); color: #111111; box-shadow: 0 6px 18px rgba(255,255,255,0.2); }
+    .send-btn:active { transform: scale(0.92); }
 
-    .prompt-right-tools { height: 46px; background: linear-gradient(170deg, rgba(255,255,255,0.11) 0%, rgba(20,22,26,0.82) 100%); backdrop-filter: blur(20px) saturate(145%); border: 1px solid var(--border-input); border-radius: 14px; display: flex; align-items: center; padding: 0 6px; flex-shrink: 0; box-shadow: var(--glass-card); }
+    .prompt-right-tools {
+      height: 46px; background: linear-gradient(170deg, rgba(255,255,255,0.11) 0%, rgba(20,22,26,0.82) 100%);
+      backdrop-filter: blur(20px) saturate(145%); border: 1px solid var(--border-input); border-radius: 14px;
+      display: flex; align-items: center; padding: 0 6px; flex-shrink: 0; box-shadow: var(--glass-card);
+    }
     .tool-btn { background: none; border: none; color: #e6e8ec; width: 32px; height: 30px; border-radius: 9px; display: flex; align-items: center; justify-content: center; cursor: pointer; }
     .tool-btn.recording { color: #38d97c; background: rgba(56,217,124,0.16); }
     .tool-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.14); margin: 0 2px; }
 
-    .mini-popover { pointer-events: auto; position: relative; width: min(280px, 100%); background: linear-gradient(170deg, rgba(34, 36, 43, 0.99) 0%, rgba(15, 16, 20, 1) 100%); border: 1px solid rgba(255,255,255,0.26); border-radius: 22px; padding: 12px; display: none; flex-direction: column; gap: 6px; }
+    .mini-popover {
+      pointer-events: auto; position: relative; width: min(280px, 100%);
+      background: linear-gradient(170deg, rgba(34, 36, 43, 0.99) 0%, rgba(15, 16, 20, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26); border-radius: 22px; padding: 12px; display: none; flex-direction: column; gap: 6px;
+    }
     .mini-popover.open { display: flex; animation: stagePopIn 0.34s var(--ease-spring) both; }
     .mini-popover button { height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #e8eaef; font-size: 12.5px; font-weight: 600; padding: 0 14px; text-align: left; cursor: pointer; }
 
     .bottom-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; position: relative; }
-    .meta-trigger { position: relative; height: 26px; background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.86) 100%); border: 1px solid rgba(255,255,255,0.17); border-radius: 999px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #e8eaef; cursor: pointer; box-shadow: var(--glass-pill); }
+    .meta-trigger {
+      position: relative; height: 26px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.86) 100%);
+      border: 1px solid rgba(255,255,255,0.17); border-radius: 999px; padding: 0 12px;
+      display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; color: #e8eaef; cursor: pointer; box-shadow: var(--glass-pill);
+      transition: transform 0.2s var(--ease-bounce);
+    }
+    .meta-trigger:hover { transform: translateY(-1px); }
     .meta-trigger strong { font-weight: 700; }
     .meta-trigger span.val { color: #dce0e6; font-weight: 500; }
     .green-dot { width: 6px; height: 6px; border-radius: 50%; background-color: var(--green-dot); animation: greenPulse 2.4s ease-in-out infinite; }
     .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #8c9099; margin-left: auto; }
 
-    .pragma-popover { pointer-events: auto; position: relative; width: min(330px, 100%); background: linear-gradient(165deg, rgba(36, 38, 46, 0.99) 0%, rgba(18, 19, 23, 1) 48%, rgba(11, 12, 15, 1) 100%); border: 1px solid rgba(255,255,255,0.26); border-radius: 24px; padding: 16px; display: none; overflow: hidden; }
+    .pragma-popover {
+      pointer-events: auto; position: relative; width: min(330px, 100%);
+      background: linear-gradient(165deg, rgba(36, 38, 46, 0.99) 0%, rgba(18, 19, 23, 1) 48%, rgba(11, 12, 15, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26); border-radius: 24px; padding: 16px; display: none; overflow: hidden;
+    }
     .pragma-popover.open { display: block; animation: stagePopIn 0.36s var(--ease-spring) both; }
     .pragma-popover-title { font-size: 13px; font-weight: 800; color: #f2f4f8; padding: 2px 6px 12px; }
-    .tier-option { width: 100%; padding: 12px 14px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.03); color: #eef0f4; display: flex; flex-direction: column; align-items: flex-start; gap: 3px; cursor: pointer; margin-bottom: 8px; text-align: left; }
+    .tier-option {
+      width: 100%; padding: 12px 14px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.1);
+      background: rgba(255,255,255,0.03); color: #eef0f4; display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+      cursor: pointer; margin-bottom: 8px; text-align: left;
+    }
     .tier-option.active { background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(215,219,227,0.92) 100%); color: #101114; }
     .tier-option strong { font-size: 13px; font-weight: 700; }
     .tier-option small { font-size: 10.5px; opacity: 0.78; font-weight: 500; }
 
-    .mode-popover { pointer-events: auto; position: relative; width: min(560px, 100%); background: linear-gradient(165deg, rgba(38, 40, 48, 0.99) 0%, rgba(20, 21, 25, 1) 45%, rgba(12, 13, 16, 1) 100%); border: 1px solid rgba(255,255,255,0.26); border-radius: 28px; padding: 20px; display: none; overflow: hidden; }
+    .mode-popover {
+      pointer-events: auto; position: relative; width: min(560px, 100%);
+      background: linear-gradient(165deg, rgba(38, 40, 48, 0.99) 0%, rgba(20, 21, 25, 1) 45%, rgba(12, 13, 16, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26); border-radius: 28px; padding: 20px; display: none; overflow: hidden;
+    }
     .mode-popover.open { display: block; animation: stagePopIn 0.38s var(--ease-spring) both; }
     .mode-head { font-size: 20px; font-weight: 700; color: #f5f6f8; margin-bottom: 14px; }
     .mode-body { display: grid; grid-template-columns: 1fr 166px; gap: 14px; align-items: stretch; }
     .mode-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-    .mode-tile { border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(17,18,22,0.88) 100%); color: #eef0f4; padding: 15px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer; }
+    .mode-tile {
+      border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(17,18,22,0.88) 100%);
+      color: #eef0f4; padding: 15px 8px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; cursor: pointer;
+    }
     .mode-tile.active { background: linear-gradient(180deg, #f3f5f9 0%, #c9ced8 100%); color: #111215; }
     .mode-tile span { font-size: 13px; font-weight: 700; }
-    .popular-card { border-radius: 18px; border: 1px solid rgba(255,255,255,0.14); background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(14,15,18,0.88) 100%); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; text-align: left; }
+    .popular-card {
+      border-radius: 18px; border: 1px solid rgba(255,255,255,0.14);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(14,15,18,0.88) 100%);
+      padding: 10px; display: flex; flex-direction: column; justify-content: space-between; cursor: pointer; text-align: left;
+    }
     .popular-label { font-size: 11px; font-weight: 800; color: #f2f3f6; margin-bottom: 6px; display: flex; justify-content: space-between; }
-    .popular-art { flex: 1; min-height: 118px; border-radius: 12px; background: radial-gradient(circle at 22% 28%, rgba(250, 204, 21, 0.45), transparent 45%), radial-gradient(circle at 80% 72%, rgba(96, 165, 250, 0.35), transparent 50%), linear-gradient(145deg, #27233a 0%, #151722 100%); border: 1px solid rgba(255,255,255,0.14); padding: 10px; display: flex; flex-direction: column; justify-content: space-between; }
+    .popular-art {
+      flex: 1; min-height: 118px; border-radius: 12px;
+      background: radial-gradient(circle at 22% 28%, rgba(250, 204, 21, 0.45), transparent 45%),
+        radial-gradient(circle at 80% 72%, rgba(96, 165, 250, 0.35), transparent 50%),
+        linear-gradient(145deg, #27233a 0%, #151722 100%);
+      border: 1px solid rgba(255,255,255,0.14); padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
+    }
     .popular-art strong { font-size: 12px; font-weight: 800; color: #fde047; line-height: 1.15; }
     .popular-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .popular-tags i { font-style: normal; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     .popular-caption { font-size: 12px; font-weight: 600; color: #e2e5ec; margin-top: 8px; }
-    .mode-footer { margin-top: 12px; height: 36px; border-radius: 12px; padding: 0 14px; background: linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%); border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: space-between; font-size: 13px; }
+    .mode-footer {
+      margin-top: 12px; height: 36px; border-radius: 12px; padding: 0 14px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.05) 100%);
+      border: 1px solid rgba(255,255,255,0.16); display: flex; align-items: center; justify-content: space-between; font-size: 13px;
+    }
 
-    .cookie-card { position: fixed; right: 14px; bottom: 14px; width: 242px; background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(20,22,26,0.78) 55%, rgba(13,14,17,0.88) 100%); backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.17); border-radius: 20px; padding: 18px 16px 14px; z-index: 40; box-shadow: var(--glass-card); }
+    .cookie-card {
+      position: fixed; right: 14px; bottom: 14px; width: 242px;
+      background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(20,22,26,0.78) 55%, rgba(13,14,17,0.88) 100%);
+      backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.17); border-radius: 20px; padding: 18px 16px 14px;
+      z-index: 40; box-shadow: var(--glass-card); transition: transform 0.3s var(--ease-spring), opacity 0.25s ease;
+    }
     .cookie-card.hide { display: none; }
     .cookie-card p { font-size: 11px; line-height: 1.38; color: #e2e5ea; margin-bottom: 14px; }
     .cookie-btns { display: flex; gap: 8px; margin-bottom: 12px; }
-    .cookie-btn { flex: 1; height: 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35); background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(198,202,210,0.86) 100%); color: #0e0e0e; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .cookie-btn {
+      flex: 1; height: 30px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.35);
+      background: linear-gradient(180deg, rgba(255,255,255,0.92) 0%, rgba(198,202,210,0.86) 100%);
+      color: #0e0e0e; font-size: 12.5px; font-weight: 700; cursor: pointer;
+    }
     .cookie-links { display: flex; justify-content: space-between; font-size: 10px; }
     .cookie-links a { color: #c4c8d0; text-decoration: underline; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px;
+    }
     .modal-bg.open { display: flex; animation: backdropFade 0.22s var(--ease-spring) both; }
     .modal-box {
-      width: min(94vw, 410px);
-      max-height: 90dvh;
-      overflow-y: auto;
+      width: min(94vw, 420px); max-height: 90dvh; overflow-y: auto;
       background: linear-gradient(165deg, rgba(34,36,44,0.96) 0%, rgba(15,16,20,0.98) 100%);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 24px;
-      padding: 24px;
-      text-align: left;
-      box-shadow: var(--glass-card);
-      animation: msgIn 0.34s var(--ease-bounce) both;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 24px; padding: 24px; text-align: left;
+      box-shadow: var(--glass-card); animation: msgIn 0.34s var(--ease-bounce) both;
     }
     .modal-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
     .modal-box h2 { font-size: 18px; font-weight: 700; }
@@ -671,97 +705,58 @@
 
     .oauth-list { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
     .oauth-btn {
-      width: 100%;
-      height: 40px;
-      border-radius: 12px;
-      border: 1px solid rgba(255,255,255,0.16);
-      background: rgba(255,255,255,0.06);
-      color: #fff;
-      font-size: 12.5px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 9px;
-      cursor: pointer;
+      width: 100%; height: 40px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.06); color: #fff; font-size: 12.5px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 9px; cursor: pointer;
       transition: background 0.16s ease, transform 0.16s var(--ease-spring);
     }
     .oauth-btn:hover { background: rgba(255,255,255,0.13); transform: translateY(-1px); }
 
-    .modal-divider {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-size: 11px;
-      color: #8c92a0;
-      margin: 12px 0;
-    }
+    .modal-divider { display: flex; align-items: center; gap: 10px; font-size: 11px; color: #8c92a0; margin: 12px 0; }
     .modal-divider::before, .modal-divider::after { content: ""; flex: 1; height: 1px; background: rgba(255,255,255,0.12); }
 
     .field-label { display: block; font-size: 11px; font-weight: 600; color: #c8cdd8; margin-bottom: 5px; }
     .modal-box input, .modal-box select {
-      width: 100%;
-      height: 38px;
-      background: rgba(255,255,255,0.06);
-      border: 1px solid rgba(255,255,255,0.15);
-      border-radius: 10px;
-      padding: 0 12px;
-      color: #fff;
-      font-size: 13px;
-      margin-bottom: 12px;
-      outline: none;
+      width: 100%; height: 38px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.15);
+      border-radius: 10px; padding: 0 12px; color: #fff; font-size: 13px; margin-bottom: 12px; outline: none;
     }
     .modal-box select option { background: #18191c; color: #fff; }
 
+    .cookie-choice-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .cookie-choice-btn {
+      height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06); color: #e8eaef; font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .cookie-choice-btn.active { background: #fff; color: #101114; border-color: #fff; }
+
     .stepper-dots { display: flex; gap: 6px; margin-bottom: 14px; }
-    .stepper-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); }
+    .stepper-dot { flex: 1; height: 4px; border-radius: 999px; background: rgba(255,255,255,0.14); transition: background 0.25s ease; }
     .stepper-dot.done { background: #fff; }
 
     .modal-actions { display: flex; gap: 8px; margin-top: 6px; }
     .modal-box button.submit {
-      flex: 1;
-      height: 38px;
-      border-radius: 999px;
-      border: none;
-      background: linear-gradient(180deg, #ffffff 0%, #c8ccd4 100%);
-      color: #0e0e0e;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
+      flex: 1; height: 38px; border-radius: 999px; border: none;
+      background: linear-gradient(180deg, #ffffff 0%, #c8ccd4 100%); color: #0e0e0e; font-size: 13px; font-weight: 700; cursor: pointer;
     }
     .modal-box button.secondary {
-      height: 38px;
-      padding: 0 16px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.18);
-      background: rgba(255,255,255,0.06);
-      color: #e8eaef;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
+      height: 38px; padding: 0 16px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.18);
+      background: rgba(255,255,255,0.06); color: #e8eaef; font-size: 12.5px; font-weight: 600; cursor: pointer;
     }
 
-    .info-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 8px;
-      margin-bottom: 14px;
-    }
+    .info-grid { display: grid; grid-template-columns: 1fr; gap: 8px; margin-bottom: 14px; }
     .info-row {
-      display: flex;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.1);
-      font-size: 12px;
+      display: flex; justify-content: space-between; gap: 12px; padding: 10px 12px;
+      border-radius: 12px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); font-size: 12px;
     }
     .info-row span { color: #9ea4b2; }
     .info-row strong { color: #fff; text-align: right; }
 
     @media (max-width: 900px) {
-      .sidebar { position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 272px); background: rgba(18,19,23,0.92); backdrop-filter: blur(24px); transform: translateX(-104%); padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
+      .sidebar {
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 272px);
+        background: rgba(18,19,23,0.92); backdrop-filter: blur(24px); transform: translateX(-104%);
+        padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
       .sidebar.open { transform: translateX(0); }
       .mobile-toggle { display: inline-flex; }
       .main { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
@@ -777,29 +772,29 @@
 
   <div class="menu-stage" id="menuStage">
     <div class="mini-popover" id="miniPopover">
-      <button type="button" onclick="openFilePicker(); closeAllPopovers();">Allega file / doc</button>
-      <button type="button" onclick="toggleVoice(); closeAllPopovers();">Dettatura vocale</button>
-      <button type="button" onclick="startNewChat(); closeAllPopovers();">Nuova chat</button>
+      <button type="button" data-i18n="attachFile" onclick="openFilePicker(); closeAllPopovers();">Allega file / doc</button>
+      <button type="button" data-i18n="voiceDictation" onclick="toggleVoice(); closeAllPopovers();">Dettatura vocale</button>
+      <button type="button" data-i18n="newChat" onclick="startNewChat(); closeAllPopovers();">Nuova chat</button>
     </div>
 
     <div class="pragma-popover" id="pragmaPopover">
       <div class="pragma-popover-title">Pragma 1.6 · Tier</div>
       <button type="button" class="tier-option active" data-tier="Medium" onclick="setTier('Medium')">
         <strong>Medium</strong>
-        <small>Equilibrio velocità e sintesi</small>
+        <small data-i18n="tierMediumDesc">Equilibrio velocità e sintesi</small>
       </button>
       <button type="button" class="tier-option" data-tier="Pro" onclick="setTier('Pro')">
         <strong>Pro</strong>
-        <small>Analisi più estesa e dettagliata</small>
+        <small data-i18n="tierProDesc">Analisi più estesa e dettagliata</small>
       </button>
       <button type="button" class="tier-option" data-tier="Fast" onclick="setTier('Fast')">
         <strong>Fast</strong>
-        <small>Risposte immediate a bassa latenza</small>
+        <small data-i18n="tierFastDesc">Risposte immediate a bassa latenza</small>
       </button>
     </div>
 
     <div class="mode-popover" id="modePopover">
-      <div class="mode-head">Mode</div>
+      <div class="mode-head" data-i18n="modeTitle">Mode</div>
       <div class="mode-body">
         <div class="mode-grid">
           <button type="button" class="mode-tile" data-mode-key="Music" onclick="selectModeTile('Music', 'Workflow Exec', 'chat')">
@@ -828,7 +823,7 @@
           </button>
         </div>
 
-        <button type="button" class="popular-card" onclick="quickSend('Scrivi una miniserie AI in 3 episodi con personaggi e colpi di scena'); closeAllPopovers();">
+        <button type="button" class="popular-card" onclick="quickSend(t('storyPrompt')); closeAllPopovers();">
           <div class="popular-label"><span>POPULAR</span><span>----</span></div>
           <div class="popular-art">
             <strong>AI STORY<br />GENERATOR</strong>
@@ -836,12 +831,12 @@
               <i>Romance</i><i>Detective</i><i>Adventure</i>
             </div>
           </div>
-          <div class="popular-caption">AI miniseries</div>
+          <div class="popular-caption" data-i18n="aiMiniseries">AI miniseries</div>
         </button>
       </div>
       <div class="mode-footer">
         <strong>Pragma 1.6</strong>
-        <span>Working</span>
+        <span data-i18n="working">Working</span>
       </div>
     </div>
   </div>
@@ -856,26 +851,26 @@
       <div class="menu-list">
         <button type="button" class="pill-btn" onclick="startNewChat()">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4 4h16a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm7 4v2H9v2h2v2h2v-2h2v-2h-2V8h-2z"/></svg>
-          New Chat
+          <span data-i18n="newChat">New Chat</span>
         </button>
 
-        <button type="button" class="pill-btn" onclick="quickSend('Crea un concept visivo o video per PragMatrix', 'image')">
+        <button type="button" class="pill-btn" onclick="quickSend(t('mediaPrompt'), 'image')">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
-          AI Picture and Videos
+          <span data-i18n="aiMedia">AI Picture and Videos</span>
         </button>
 
         <button type="button" class="pill-btn" onclick="toggleSubMenu('pluginsSub')">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 22v-5"/><path d="M9 8V3"/><path d="M15 8V3"/><path d="M18 8v4a6 6 0 0 1-12 0V8z"/></svg>
-          Plugins
+          <span data-i18n="plugins">Plugins</span>
         </button>
         <div class="sub-menu" id="pluginsSub">
           <div class="sub-menu-inner">
-            <button type="button" class="sub-pill-btn" onclick="quickSend('Sintetizza in 3 punti chiave')">Synthesis</button>
-            <button type="button" class="sub-pill-btn" onclick="quickSend('Crea una tabella comparativa strutturata')">Table</button>
+            <button type="button" class="sub-pill-btn" data-i18n="synthesis" onclick="quickSend(t('synthesisPrompt'))">Synthesis</button>
+            <button type="button" class="sub-pill-btn" data-i18n="table" onclick="quickSend(t('tablePrompt'))">Table</button>
           </div>
         </div>
 
-        <button type="button" class="pill-btn" onclick="toggleSubMenu('moreSub')">More Options</button>
+        <button type="button" class="pill-btn" data-i18n="moreOptions" onclick="toggleSubMenu('moreSub')">More Options</button>
         <div class="sub-menu" id="moreSub">
           <div class="sub-menu-inner">
             <button type="button" class="sub-pill-btn active" id="subEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
@@ -888,7 +883,7 @@
 
     <div class="side-card chat-card">
       <div class="chat-header">
-        <span>Chat</span>
+        <span data-i18n="chatTitle">Chat</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </div>
 
@@ -901,14 +896,14 @@
           </div>
         </div>
         <div class="profile-side-actions">
-          <button type="button" class="profile-mini-btn" onclick="openSettingsModal()">Impostazioni</button>
-          <button type="button" class="profile-mini-btn" onclick="openInfoModal()">Informazioni</button>
+          <button type="button" class="profile-mini-btn" data-i18n="settings" onclick="openSettingsModal()">Impostazioni</button>
+          <button type="button" class="profile-mini-btn" data-i18n="info" onclick="openInfoModal()">Informazioni</button>
         </div>
       </div>
 
       <div class="chat-login-prompt" id="loginPromptBox" onclick="openAuthModal('login')">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
-        <p>Log-in to save<br />your Pragma<br />Chats</p>
+        <p data-i18n="loginPrompt">Log-in to save<br />your Pragma<br />Chats</p>
       </div>
 
       <div class="chat-history" id="chatHistory"></div>
@@ -928,17 +923,17 @@
           <strong id="dropName">PragMatrix</strong>
           <span id="dropNick">@utente</span>
         </div>
-        <button type="button" class="profile-drop-btn" onclick="openSettingsModal()">Impostazioni</button>
-        <button type="button" class="profile-drop-btn" onclick="openInfoModal()">Informazioni</button>
-        <button type="button" class="profile-drop-btn danger" onclick="logoutAccount()">Esci</button>
+        <button type="button" class="profile-drop-btn" data-i18n="settings" onclick="openSettingsModal()">Impostazioni</button>
+        <button type="button" class="profile-drop-btn" data-i18n="info" onclick="openInfoModal()">Informazioni</button>
+        <button type="button" class="profile-drop-btn danger" data-i18n="logout" onclick="logoutAccount()">Esci</button>
       </div>
     </div>
 
     <div class="center-area" id="scrollArea">
       <div class="hero" id="hero">
         <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Owl" class="hero-owl" />
-        <h1>Less noise. Clearer calls.</h1>
-        <p>Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
+        <h1 id="heroTitle" class="swap-in">Less noise. Clearer calls.</h1>
+        <p id="heroSubtitle" data-i18n="heroSubtitle">Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
       </div>
 
       <div class="messages" id="messages"></div>
@@ -977,7 +972,7 @@
         </button>
 
         <button type="button" class="meta-trigger" id="modeTrigger">
-          <strong>Mode</strong>
+          <strong data-i18n="modeTitle">Mode</strong>
           <span class="val" id="modeLabel">Enhanced Chat</span>
           <span class="green-dot"></span>
         </button>
@@ -988,18 +983,18 @@
   </main>
 
   <div class="cookie-card" id="cookieCard">
-    <p>Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
+    <p data-i18n="cookieText">Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
     <div class="cookie-btns">
-      <button type="button" class="cookie-btn" onclick="closeCookies()">Accept</button>
-      <button type="button" class="cookie-btn" onclick="closeCookies()">Decline</button>
+      <button type="button" class="cookie-btn" data-i18n="accept" onclick="setCookiePreference('accepted')">Accept</button>
+      <button type="button" class="cookie-btn" data-i18n="decline" onclick="setCookiePreference('declined')">Decline</button>
     </div>
     <div class="cookie-links">
-      <a href="#" onclick="return false;">Cookie Policy</a>
-      <a href="#" onclick="return false;">Terms and conditions</a>
+      <a href="#" data-i18n="cookiePolicy" onclick="return false;">Cookie Policy</a>
+      <a href="#" data-i18n="terms" onclick="return false;">Terms and conditions</a>
     </div>
   </div>
 
-  <!-- MODALE AUTH / REGISTRAZIONE A STEP -->
+  <!-- MODALE AUTH / REGISTRAZIONE / MINI-ONBOARDING GOOGLE -->
   <div class="modal-bg" id="authModal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1008,7 +1003,7 @@
       </div>
 
       <div id="authLoginView">
-        <p>Scegli un provider oppure registrati per salvare le tue chat.</p>
+        <p data-i18n="authSubtitle">Scegli un provider oppure registrati per salvare le tue chat.</p>
         <div class="oauth-list">
           <button type="button" class="oauth-btn" onclick="loginWithProvider('Google')">
             <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
@@ -1017,14 +1012,14 @@
               <path fill="#FBBC05" d="M5.28 14.28A7.2 7.2 0 0 1 4.9 12c0-.79.14-1.56.38-2.28V6.61H1.21A11.98 11.98 0 0 0 0 12c0 1.94.46 3.77 1.21 5.39l4.07-3.11z"/>
               <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.26 0 3.19 2.7 1.21 6.61l4.07 3.11c.95-2.85 3.6-4.97 6.72-4.97z"/>
             </svg>
-            <span>Accedi con Google</span>
+            <span data-i18n="googleLogin">Accedi con Google</span>
           </button>
 
           <button type="button" class="oauth-btn" onclick="loginWithProvider('Apple')">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
               <path d="M16.36 1.64c0 1.18-.44 2.27-1.26 3.12-.86.89-1.95 1.4-3.08 1.31-.03-1.15.48-2.3 1.27-3.11.83-.85 2.01-1.36 3.07-1.32zM20.5 17.24c-.58 1.34-.86 1.94-1.61 3.12-1.05 1.65-2.53 3.71-4.36 3.73-1.63.02-2.05-1.06-4.26-1.05-2.21.01-2.67 1.07-4.3 1.05-1.83-.02-3.23-1.88-4.28-3.53-2.93-4.6-3.24-9.99-1.43-12.86 1.29-2.04 3.33-3.24 5.25-3.24 1.95 0 3.18 1.07 4.79 1.07 1.56 0 2.52-1.07 4.77-1.07 1.71 0 3.52.93 4.81 2.54-4.23 2.32-3.54 8.37.62 9.39z"/>
             </svg>
-            <span>Accedi con Apple</span>
+            <span data-i18n="appleLogin">Accedi con Apple</span>
           </button>
 
           <button type="button" class="oauth-btn" onclick="loginWithProvider('Microsoft')">
@@ -1034,11 +1029,11 @@
               <path fill="#00A4EF" d="M1 13h10v10H1z"/>
               <path fill="#FFB900" d="M13 13h10v10H13z"/>
             </svg>
-            <span>Accedi con Microsoft</span>
+            <span data-i18n="microsoftLogin">Accedi con Microsoft</span>
           </button>
         </div>
-        <div class="modal-divider">oppure</div>
-        <button type="button" class="submit" style="width:100%" onclick="switchAuthView('register')">Registrati</button>
+        <div class="modal-divider" data-i18n="or">oppure</div>
+        <button type="button" class="submit" style="width:100%" data-i18n="register" onclick="switchAuthView('register')">Registrati</button>
       </div>
 
       <div id="authRegisterView" style="display:none">
@@ -1052,23 +1047,23 @@
         </div>
 
         <div id="regStep0">
-          <label class="field-label" for="regName">Nome</label>
+          <label class="field-label" for="regName" data-i18n="nameLabel">Nome</label>
           <input type="text" id="regName" placeholder="Es. Antonio" />
         </div>
         <div id="regStep1" style="display:none">
-          <label class="field-label" for="regNick">Nickname</label>
+          <label class="field-label" for="regNick" data-i18n="nickLabel">Nickname</label>
           <input type="text" id="regNick" placeholder="Es. antonio_pragma" />
         </div>
         <div id="regStep2" style="display:none">
-          <label class="field-label" for="regBirth">Compleanno</label>
+          <label class="field-label" for="regBirth" data-i18n="birthLabel">Compleanno / Età</label>
           <input type="date" id="regBirth" />
         </div>
         <div id="regStep3" style="display:none">
-          <label class="field-label" for="regStatus">Stato</label>
+          <label class="field-label" for="regStatus" data-i18n="statusLabel">Stato</label>
           <input type="text" id="regStatus" placeholder="Es. Costruendo PragMatrix" />
         </div>
         <div id="regStep4" style="display:none">
-          <label class="field-label" for="regLang">Lingua</label>
+          <label class="field-label" for="regLang" data-i18n="langLabel">Lingua</label>
           <select id="regLang">
             <option value="Italiano">Italiano</option>
             <option value="English">English</option>
@@ -1083,6 +1078,38 @@
           <button type="button" class="submit" id="regNextBtn" onclick="regNextStep()">Avanti</button>
         </div>
       </div>
+
+      <div id="authOnboardingView" style="display:none">
+        <p id="onboardDesc" data-i18n="onboardDesc">Mini-configurazione iniziale per il tuo account Google.</p>
+
+        <label class="field-label" for="onbName" data-i18n="nameLabel">Nome</label>
+        <input type="text" id="onbName" placeholder="Il tuo nome" />
+
+        <label class="field-label" for="onbBirth" data-i18n="birthLabel">Compleanno / Età</label>
+        <input type="date" id="onbBirth" />
+
+        <label class="field-label" for="onbStatus" data-i18n="statusLabel">Stato / Info</label>
+        <input type="text" id="onbStatus" placeholder="Es. Designer, Studente, Founder..." />
+
+        <label class="field-label" for="onbLang" data-i18n="langLabel">Lingua dell'interfaccia</label>
+        <select id="onbLang">
+          <option value="Italiano">Italiano</option>
+          <option value="English">English</option>
+          <option value="Español">Español</option>
+          <option value="Français">Français</option>
+          <option value="Deutsch">Deutsch</option>
+        </select>
+
+        <label class="field-label" data-i18n="cookiePrefLabel">Preferenza cookie</label>
+        <div class="cookie-choice-row">
+          <button type="button" class="cookie-choice-btn active" id="onbCookieAccept" data-i18n="accept" onclick="setOnboardingCookie('accepted')">Accept</button>
+          <button type="button" class="cookie-choice-btn" id="onbCookieDecline" data-i18n="decline" onclick="setOnboardingCookie('declined')">Decline</button>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="submit" data-i18n="saveAndContinue" onclick="saveGoogleOnboarding()">Salva e continua</button>
+        </div>
+      </div>
     </div>
   </div>
 
@@ -1090,24 +1117,24 @@
   <div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
     <div class="modal-box">
       <div class="modal-head">
-        <h2>Impostazioni</h2>
+        <h2 data-i18n="settings">Impostazioni</h2>
         <button type="button" class="modal-close" onclick="closeSettingsModal()">×</button>
       </div>
-      <p>Aggiorna i dati del tuo profilo salvato.</p>
+      <p data-i18n="settingsDesc">Aggiorna i dati del tuo profilo salvato.</p>
 
-      <label class="field-label" for="setName">Nome</label>
+      <label class="field-label" for="setName" data-i18n="nameLabel">Nome</label>
       <input type="text" id="setName" />
 
-      <label class="field-label" for="setNick">Nickname</label>
+      <label class="field-label" for="setNick" data-i18n="nickLabel">Nickname</label>
       <input type="text" id="setNick" />
 
-      <label class="field-label" for="setBirth">Compleanno</label>
+      <label class="field-label" for="setBirth" data-i18n="birthLabel">Compleanno / Età</label>
       <input type="date" id="setBirth" />
 
-      <label class="field-label" for="setStatus">Stato</label>
+      <label class="field-label" for="setStatus" data-i18n="statusLabel">Stato</label>
       <input type="text" id="setStatus" />
 
-      <label class="field-label" for="setLang">Lingua</label>
+      <label class="field-label" for="setLang" data-i18n="langLabel">Lingua</label>
       <select id="setLang">
         <option value="Italiano">Italiano</option>
         <option value="English">English</option>
@@ -1116,9 +1143,15 @@
         <option value="Deutsch">Deutsch</option>
       </select>
 
+      <label class="field-label" data-i18n="cookiePrefLabel">Preferenza cookie</label>
+      <div class="cookie-choice-row">
+        <button type="button" class="cookie-choice-btn" id="setCookieAccept" data-i18n="accept" onclick="setSettingsCookie('accepted')">Accept</button>
+        <button type="button" class="cookie-choice-btn" id="setCookieDecline" data-i18n="decline" onclick="setSettingsCookie('declined')">Decline</button>
+      </div>
+
       <div class="modal-actions">
-        <button type="button" class="secondary" onclick="closeSettingsModal()">Annulla</button>
-        <button type="button" class="submit" onclick="saveSettings()">Salva</button>
+        <button type="button" class="secondary" data-i18n="cancel" onclick="closeSettingsModal()">Annulla</button>
+        <button type="button" class="submit" data-i18n="save" onclick="saveSettings()">Salva</button>
       </div>
     </div>
   </div>
@@ -1127,13 +1160,13 @@
   <div class="modal-bg" id="infoModal" onclick="if(event.target===this) closeInfoModal()">
     <div class="modal-box">
       <div class="modal-head">
-        <h2>Informazioni</h2>
+        <h2 data-i18n="info">Informazioni</h2>
         <button type="button" class="modal-close" onclick="closeInfoModal()">×</button>
       </div>
-      <p>Dettagli del tuo account e dello spazio chat.</p>
+      <p data-i18n="infoDesc">Dettagli del tuo account e dello spazio chat.</p>
       <div class="info-grid" id="infoGrid"></div>
       <div class="modal-actions">
-        <button type="button" class="submit" onclick="closeInfoModal()">Chiudi</button>
+        <button type="button" class="submit" data-i18n="close" onclick="closeInfoModal()">Chiudi</button>
       </div>
     </div>
   </div>
@@ -1144,12 +1177,336 @@
     const COMPANY_IDENTITY_GUARD =
       "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies. Presentati come Pragma SOLO se è il primo messaggio della conversazione o se ti viene chiesto esplicitamente; nei turni successivi NON ripetere mai 'sono Pragma' o formule di presentazione.";
 
+    const I18N = {
+      Italiano: {
+        htmlLang: "it",
+        newChat: "New Chat",
+        aiMedia: "AI Picture and Videos",
+        plugins: "Plugins",
+        synthesis: "Synthesis",
+        table: "Table",
+        moreOptions: "More Options",
+        chatTitle: "Chat",
+        loginPrompt: "Accedi per salvare<br />le tue chat<br />Pragma",
+        loginTop: "Log-In",
+        settings: "Impostazioni",
+        info: "Informazioni",
+        logout: "Esci",
+        placeholder: "Chiedi qualsiasi cosa a Pragma...",
+        modeTitle: "Mode",
+        working: "Attivo",
+        aiMiniseries: "Miniserie AI",
+        attachFile: "Allega file / doc",
+        voiceDictation: "Dettatura vocale",
+        tierMediumDesc: "Equilibrio velocità e sintesi",
+        tierProDesc: "Analisi più estesa e dettagliata",
+        tierFastDesc: "Risposte immediate a bassa latenza",
+        heroSubtitle: "Sintesi multi-fonte, output strutturati e<br />workflow automatizzati su Pragma 1.6.",
+        heroPhrases: [
+          "Cosa si fa oggi, {name}?",
+          "Less noise. Clearer calls.",
+          "Pronto a fare ordine, {name}?",
+          "Che idea costruiamo oggi, {name}?"
+        ],
+        thinking: "Pragma sta battendo le ali...",
+        cookieText: "I cookie permettono il corretto funzionamento del sito, aiutano a misurare l'uso e a migliorare l'esperienza.",
+        accept: "Accetta",
+        decline: "Rifiuta",
+        cookiePolicy: "Cookie Policy",
+        terms: "Termini e condizioni",
+        authTitle: "Accedi a PragMatrix",
+        authSubtitle: "Scegli un provider oppure registrati per salvare le tue chat.",
+        googleLogin: "Accedi con Google",
+        appleLogin: "Accedi con Apple",
+        microsoftLogin: "Accedi con Microsoft",
+        or: "oppure",
+        register: "Registrati",
+        nameLabel: "Nome",
+        nickLabel: "Nickname",
+        birthLabel: "Compleanno / Età",
+        statusLabel: "Stato / Info",
+        langLabel: "Lingua",
+        cookiePrefLabel: "Preferenza cookie",
+        onboardTitle: "Completa il tuo profilo",
+        onboardDesc: "Mini-configurazione iniziale per il tuo account Google.",
+        saveAndContinue: "Salva e continua",
+        settingsDesc: "Aggiorna i dati del tuo profilo salvato.",
+        infoDesc: "Dettagli del tuo account e dello spazio chat.",
+        cancel: "Annulla",
+        save: "Salva",
+        close: "Chiudi",
+        storyPrompt: "Scrivi una miniserie AI in 3 episodi con personaggi e colpi di scena",
+        mediaPrompt: "Crea un concept visivo o video per PragMatrix",
+        synthesisPrompt: "Sintetizza in 3 punti chiave",
+        tablePrompt: "Crea una tabella comparativa strutturata",
+        yearsSuffix: "anni",
+        notSet: "Non impostato"
+      },
+      English: {
+        htmlLang: "en",
+        newChat: "New Chat",
+        aiMedia: "AI Picture and Videos",
+        plugins: "Plugins",
+        synthesis: "Synthesis",
+        table: "Table",
+        moreOptions: "More Options",
+        chatTitle: "Chat",
+        loginPrompt: "Log-in to save<br />your Pragma<br />Chats",
+        loginTop: "Log-In",
+        settings: "Settings",
+        info: "Info",
+        logout: "Log out",
+        placeholder: "Ask Pragma anything...",
+        modeTitle: "Mode",
+        working: "Working",
+        aiMiniseries: "AI miniseries",
+        attachFile: "Attach file / doc",
+        voiceDictation: "Voice dictation",
+        tierMediumDesc: "Balance of speed and synthesis",
+        tierProDesc: "Deeper, more detailed analysis",
+        tierFastDesc: "Instant low-latency answers",
+        heroSubtitle: "Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.",
+        heroPhrases: [
+          "What are we doing today, {name}?",
+          "Less noise. Clearer calls.",
+          "Ready to cut the noise, {name}?",
+          "What should we build today, {name}?"
+        ],
+        thinking: "Pragma is flapping its wings...",
+        cookieText: "Cookies enable this site to function correctly, help measure usage, and support marketing activities.",
+        accept: "Accept",
+        decline: "Decline",
+        cookiePolicy: "Cookie Policy",
+        terms: "Terms and conditions",
+        authTitle: "Sign in to PragMatrix",
+        authSubtitle: "Choose a provider or sign up to save your chats.",
+        googleLogin: "Continue with Google",
+        appleLogin: "Continue with Apple",
+        microsoftLogin: "Continue with Microsoft",
+        or: "or",
+        register: "Sign up",
+        nameLabel: "Name",
+        nickLabel: "Nickname",
+        birthLabel: "Birthday / Age",
+        statusLabel: "Status / Info",
+        langLabel: "Language",
+        cookiePrefLabel: "Cookie preference",
+        onboardTitle: "Complete your profile",
+        onboardDesc: "Quick setup for your Google account.",
+        saveAndContinue: "Save and continue",
+        settingsDesc: "Update your saved profile details.",
+        infoDesc: "Account and chat workspace details.",
+        cancel: "Cancel",
+        save: "Save",
+        close: "Close",
+        storyPrompt: "Write a 3-episode AI miniseries with characters and plot twists",
+        mediaPrompt: "Create a visual or video concept for PragMatrix",
+        synthesisPrompt: "Summarize in 3 key points",
+        tablePrompt: "Create a structured comparison table",
+        yearsSuffix: "y/o",
+        notSet: "Not set"
+      },
+      Español: {
+        htmlLang: "es",
+        newChat: "Nuevo chat",
+        aiMedia: "Imágenes y videos IA",
+        plugins: "Plugins",
+        synthesis: "Síntesis",
+        table: "Tabla",
+        moreOptions: "Más opciones",
+        chatTitle: "Chat",
+        loginPrompt: "Inicia sesión para<br />guardar tus chats<br />de Pragma",
+        loginTop: "Iniciar sesión",
+        settings: "Ajustes",
+        info: "Información",
+        logout: "Salir",
+        placeholder: "Pregunta lo que quieras a Pragma...",
+        modeTitle: "Modo",
+        working: "Activo",
+        aiMiniseries: "Miniserie IA",
+        attachFile: "Adjuntar archivo / doc",
+        voiceDictation: "Dictado por voz",
+        tierMediumDesc: "Equilibrio entre velocidad y síntesis",
+        tierProDesc: "Análisis más extenso y detallado",
+        tierFastDesc: "Respuestas inmediatas de baja latencia",
+        heroSubtitle: "Síntesis multifuente, salidas estructuradas y<br />flujos automatizados en Pragma 1.6.",
+        heroPhrases: [
+          "¿Qué hacemos hoy, {name}?",
+          "Less noise. Clearer calls.",
+          "¿Listo para ordenar ideas, {name}?",
+          "¿Qué creamos hoy, {name}?"
+        ],
+        thinking: "Pragma está batiendo alas...",
+        cookieText: "Las cookies permiten que el sitio funcione correctamente y ayudan a medir su uso.",
+        accept: "Aceptar",
+        decline: "Rechazar",
+        cookiePolicy: "Política de cookies",
+        terms: "Términos y condiciones",
+        authTitle: "Inicia sesión en PragMatrix",
+        authSubtitle: "Elige un proveedor o regístrate para guardar tus chats.",
+        googleLogin: "Continuar con Google",
+        appleLogin: "Continuar con Apple",
+        microsoftLogin: "Continuar con Microsoft",
+        or: "o",
+        register: "Registrarse",
+        nameLabel: "Nombre",
+        nickLabel: "Apodo",
+        birthLabel: "Cumpleaños / Edad",
+        statusLabel: "Estado / Info",
+        langLabel: "Idioma",
+        cookiePrefLabel: "Preferencia de cookies",
+        onboardTitle: "Completa tu perfil",
+        onboardDesc: "Mini configuración inicial para tu cuenta de Google.",
+        saveAndContinue: "Guardar y continuar",
+        settingsDesc: "Actualiza los datos de tu perfil.",
+        infoDesc: "Detalles de tu cuenta y espacio de chat.",
+        cancel: "Cancelar",
+        save: "Guardar",
+        close: "Cerrar",
+        storyPrompt: "Escribe una miniserie IA de 3 episodios con giros",
+        mediaPrompt: "Crea un concepto visual o de video para PragMatrix",
+        synthesisPrompt: "Resume en 3 puntos clave",
+        tablePrompt: "Crea una tabla comparativa estructurada",
+        yearsSuffix: "años",
+        notSet: "No definido"
+      },
+      Français: {
+        htmlLang: "fr",
+        newChat: "Nouveau chat",
+        aiMedia: "Images et vidéos IA",
+        plugins: "Plugins",
+        synthesis: "Synthèse",
+        table: "Tableau",
+        moreOptions: "Plus d'options",
+        chatTitle: "Chat",
+        loginPrompt: "Connectez-vous<br />pour sauvegarder<br />vos chats Pragma",
+        loginTop: "Connexion",
+        settings: "Paramètres",
+        info: "Infos",
+        logout: "Déconnexion",
+        placeholder: "Demandez n'importe quoi à Pragma...",
+        modeTitle: "Mode",
+        working: "Actif",
+        aiMiniseries: "Mini-série IA",
+        attachFile: "Joindre un fichier",
+        voiceDictation: "Dictée vocale",
+        tierMediumDesc: "Équilibre entre vitesse et synthèse",
+        tierProDesc: "Analyse plus poussée et détaillée",
+        tierFastDesc: "Réponses rapides à faible latence",
+        heroSubtitle: "Synthèse multi-sources, sorties structurées et<br />workflows automatisés sur Pragma 1.6.",
+        heroPhrases: [
+          "Qu'est-ce qu'on fait aujourd'hui, {name} ?",
+          "Less noise. Clearer calls.",
+          "Prêt à clarifier tout ça, {name} ?",
+          "Quel projet lance-t-on, {name} ?"
+        ],
+        thinking: "Pragma bat des ailes...",
+        cookieText: "Les cookies assurent le bon fonctionnement du site et aident à mesurer l'audience.",
+        accept: "Accepter",
+        decline: "Refuser",
+        cookiePolicy: "Politique de cookies",
+        terms: "Conditions générales",
+        authTitle: "Connexion à PragMatrix",
+        authSubtitle: "Choisissez un fournisseur ou inscrivez-vous.",
+        googleLogin: "Continuer avec Google",
+        appleLogin: "Continuer avec Apple",
+        microsoftLogin: "Continuer avec Microsoft",
+        or: "ou",
+        register: "S'inscrire",
+        nameLabel: "Nom",
+        nickLabel: "Pseudo",
+        birthLabel: "Anniversaire / Âge",
+        statusLabel: "Statut / Info",
+        langLabel: "Langue",
+        cookiePrefLabel: "Préférence cookies",
+        onboardTitle: "Complétez votre profil",
+        onboardDesc: "Mini configuration pour votre compte Google.",
+        saveAndContinue: "Enregistrer et continuer",
+        settingsDesc: "Mettez à jour votre profil.",
+        infoDesc: "Détails du compte et de l'espace chat.",
+        cancel: "Annuler",
+        save: "Enregistrer",
+        close: "Fermer",
+        storyPrompt: "Écris une mini-série IA en 3 épisodes avec rebondissements",
+        mediaPrompt: "Crée un concept visuel ou vidéo pour PragMatrix",
+        synthesisPrompt: "Résume en 3 points clés",
+        tablePrompt: "Crée un tableau comparatif structuré",
+        yearsSuffix: "ans",
+        notSet: "Non défini"
+      },
+      Deutsch: {
+        htmlLang: "de",
+        newChat: "Neuer Chat",
+        aiMedia: "KI-Bilder & Videos",
+        plugins: "Plugins",
+        synthesis: "Synthese",
+        table: "Tabelle",
+        moreOptions: "Mehr Optionen",
+        chatTitle: "Chat",
+        loginPrompt: "Anmelden, um<br />Pragma-Chats<br />zu speichern",
+        loginTop: "Anmelden",
+        settings: "Einstellungen",
+        info: "Infos",
+        logout: "Abmelden",
+        placeholder: "Frag Pragma irgendetwas...",
+        modeTitle: "Modus",
+        working: "Aktiv",
+        aiMiniseries: "KI-Miniserie",
+        attachFile: "Datei anhängen",
+        voiceDictation: "Sprachdiktat",
+        tierMediumDesc: "Balance aus Tempo und Synthese",
+        tierProDesc: "Tiefere, detaillierte Analyse",
+        tierFastDesc: "Sofortige Antworten mit geringer Latenz",
+        heroSubtitle: "Multi-Source-Synthese, strukturierte Outputs und<br />Workflows auf Pragma 1.6.",
+        heroPhrases: [
+          "Was machen wir heute, {name}?",
+          "Less noise. Clearer calls.",
+          "Bereit für Klarheit, {name}?",
+          "Was bauen wir heute, {name}?"
+        ],
+        thinking: "Pragma schlägt mit den Flügeln...",
+        cookieText: "Cookies ermöglichen den Betrieb dieser Website und helfen bei der Messung der Nutzung.",
+        accept: "Akzeptieren",
+        decline: "Ablehnen",
+        cookiePolicy: "Cookie-Richtlinie",
+        terms: "AGB",
+        authTitle: "Bei PragMatrix anmelden",
+        authSubtitle: "Wähle einen Anbieter oder registriere dich.",
+        googleLogin: "Mit Google fortfahren",
+        appleLogin: "Mit Apple fortfahren",
+        microsoftLogin: "Mit Microsoft fortfahren",
+        or: "oder",
+        register: "Registrieren",
+        nameLabel: "Name",
+        nickLabel: "Spitzname",
+        birthLabel: "Geburtstag / Alter",
+        statusLabel: "Status / Info",
+        langLabel: "Sprache",
+        cookiePrefLabel: "Cookie-Einstellung",
+        onboardTitle: "Profil vervollständigen",
+        onboardDesc: "Kurze Einrichtung für dein Google-Konto.",
+        saveAndContinue: "Speichern & weiter",
+        settingsDesc: "Aktualisiere deine Profildaten.",
+        infoDesc: "Details zu Konto und Chat-Bereich.",
+        cancel: "Abbrechen",
+        save: "Speichern",
+        close: "Schließen",
+        storyPrompt: "Schreibe eine 3-teilige KI-Miniserie mit Wendungen",
+        mediaPrompt: "Erstelle ein Bild- oder Videokonzept für PragMatrix",
+        synthesisPrompt: "Fasse in 3 Kernpunkten zusammen",
+        tablePrompt: "Erstelle eine strukturierte Vergleichstabelle",
+        yearsSuffix: "Jahre",
+        notSet: "Nicht festgelegt"
+      }
+    };
+
     const input = document.getElementById('promptInput');
     const fileInput = document.getElementById('fileInput');
     const attachStrip = document.getElementById('attachStrip');
     const sendBtn = document.getElementById('sendBtn');
     const voiceBtn = document.getElementById('voiceBtn');
     const hero = document.getElementById('hero');
+    const heroTitle = document.getElementById('heroTitle');
     const messages = document.getElementById('messages');
     const loginPromptBox = document.getElementById('loginPromptBox');
     const profileSideBox = document.getElementById('profileSideBox');
@@ -1173,6 +1530,77 @@
 
     let regStep = 0;
     let regDraft = { name: '', nickname: '', birthday: '', status: '', language: 'Italiano' };
+    let onboardingCookiePref = 'accepted';
+    let settingsCookiePref = 'accepted';
+    let heroPhraseIndex = 0;
+
+    function getActiveLanguage() {
+      return currentUser?.language || store.globalLanguage || 'Italiano';
+    }
+    function t(key) {
+      const lang = getActiveLanguage();
+      return (I18N[lang] && I18N[lang][key]) || I18N.Italiano[key] || key;
+    }
+    function getUserDisplayName() {
+      const raw = currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || window.pmCurrentUser?.user_metadata?.name || '';
+      if (!raw) return 'PragMatrix';
+      return raw.split(' ')[0];
+    }
+    function calcAge(birthStr) {
+      if (!birthStr) return null;
+      const d = new Date(birthStr);
+      if (Number.isNaN(d.getTime())) return null;
+      const now = new Date();
+      let age = now.getFullYear() - d.getFullYear();
+      const m = now.getMonth() - d.getMonth();
+      if (m < 0 || (m === 0 && now.getDate() < d.getDate())) age--;
+      return age >= 0 && age < 130 ? age : null;
+    }
+
+    function applyTranslations() {
+      const lang = getActiveLanguage();
+      const dict = I18N[lang] || I18N.Italiano;
+      document.documentElement.lang = dict.htmlLang || 'it';
+
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        const key = el.getAttribute('data-i18n');
+        if (dict[key] !== undefined) {
+          if (key === 'loginPrompt' || key === 'heroSubtitle') el.innerHTML = dict[key];
+          else el.textContent = dict[key];
+        }
+      });
+
+      input.placeholder = dict.placeholder;
+      if (!currentUser && !window.pmCurrentUser) {
+        document.getElementById('topAccountLabel').textContent = dict.loginTop;
+      }
+      updateHeroPhrase(false);
+    }
+
+    function updateHeroPhrase(animate = true) {
+      const phrases = t('heroPhrases');
+      if (!Array.isArray(phrases) || !phrases.length) return;
+      const name = getUserDisplayName();
+      const nextText = phrases[heroPhraseIndex % phrases.length].replace(/\{name\}/g, name);
+      if (!animate) {
+        heroTitle.textContent = nextText;
+        return;
+      }
+      heroTitle.classList.remove('swap-in');
+      heroTitle.classList.add('swap-out');
+      setTimeout(() => {
+        heroTitle.textContent = nextText;
+        heroTitle.classList.remove('swap-out');
+        heroTitle.classList.add('swap-in');
+      }, 220);
+    }
+
+    setInterval(() => {
+      if (!hero.classList.contains('hidden')) {
+        heroPhraseIndex++;
+        updateHeroPhrase(true);
+      }
+    }, 5200);
 
     function loadStore() {
       try {
@@ -1180,7 +1608,7 @@
         const parsed = raw ? JSON.parse(raw) : null;
         if (parsed && Array.isArray(parsed.users)) return parsed;
       } catch (_) {}
-      return { users: [], activeUserId: null };
+      return { users: [], activeUserId: null, globalLanguage: 'Italiano', cookiePreference: null };
     }
 
     function saveStore() {
@@ -1189,10 +1617,23 @@
         const idx = store.users.findIndex((u) => u.id === currentUser.id);
         if (idx >= 0) store.users[idx] = currentUser;
         store.activeUserId = currentUser.id;
+        store.globalLanguage = currentUser.language || store.globalLanguage || 'Italiano';
       } else {
         store.activeUserId = null;
       }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+    }
+
+    function syncCookieCard() {
+      const pref = currentUser?.cookiePreference || store.cookiePreference;
+      document.getElementById('cookieCard')?.classList.toggle('hide', !!pref);
+    }
+
+    function setCookiePreference(pref) {
+      store.cookiePreference = pref;
+      if (currentUser) currentUser.cookiePreference = pref;
+      saveStore();
+      syncCookieCard();
     }
 
     function syncAccountUI() {
@@ -1202,35 +1643,84 @@
       profileSideBox.classList.toggle('active', isLogged);
 
       if (isLogged) {
-        const brandLabel = 'PragMatrix';
+        const displayName = currentUser?.name || supaUser?.user_metadata?.full_name || 'PragMatrix';
         const providerLabel = currentUser?.provider || (supaUser?.app_metadata?.provider ? String(supaUser.app_metadata.provider).toUpperCase() : 'Account');
-        const statusText = supaUser?.email
-          ? `${providerLabel} · ${supaUser.email}`
-          : (currentUser?.status || 'Online');
-        const avatarUrl =
-          supaUser?.user_metadata?.avatar_url ||
-          supaUser?.user_metadata?.picture ||
-          '';
+        const age = calcAge(currentUser?.birthday);
+        const agePart = age !== null ? ` · ${age} ${t('yearsSuffix')}` : '';
+        const statusText = (currentUser?.status || supaUser?.email || 'Online') + agePart;
+        const avatarUrl = supaUser?.user_metadata?.avatar_url || supaUser?.user_metadata?.picture || '';
         const avatarEl = document.getElementById('sideAvatar');
 
-        document.getElementById('topAccountLabel').textContent = brandLabel;
-        if (avatarUrl) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(brandLabel)}" />`;
-        } else {
-          avatarEl.textContent = 'P';
-        }
-        document.getElementById('sideName').textContent = brandLabel;
+        document.getElementById('topAccountLabel').textContent = displayName.split(' ')[0];
+        if (avatarUrl) avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" />`;
+        else avatarEl.textContent = (displayName[0] || 'P').toUpperCase();
+        document.getElementById('sideName').textContent = displayName;
         document.getElementById('sideStatus').textContent = statusText;
-        document.getElementById('dropName').textContent = brandLabel;
+        document.getElementById('dropName').textContent = displayName;
         document.getElementById('dropNick').textContent = supaUser?.email || currentUser?.email || `@${currentUser?.nickname || 'pragmatrix'}`;
       } else {
-        document.getElementById('topAccountLabel').textContent = 'Log-In';
+        document.getElementById('topAccountLabel').textContent = t('loginTop');
         profileDropdown.classList.remove('open');
       }
 
+      syncCookieCard();
+      applyTranslations();
       renderChatHistory();
     }
     window.syncAccountUI = syncAccountUI;
+
+    function openGoogleOnboarding(user, supaUser) {
+      document.getElementById('authTitle').textContent = t('onboardTitle');
+      document.getElementById('authLoginView').style.display = 'none';
+      document.getElementById('authRegisterView').style.display = 'none';
+      document.getElementById('authOnboardingView').style.display = 'block';
+
+      document.getElementById('onbName').value = user.name || supaUser?.user_metadata?.full_name || '';
+      document.getElementById('onbBirth').value = user.birthday || '';
+      document.getElementById('onbStatus').value = user.status || '';
+      document.getElementById('onbLang').value = user.language || store.globalLanguage || 'Italiano';
+      onboardingCookiePref = user.cookiePreference || store.cookiePreference || 'accepted';
+      setOnboardingCookie(onboardingCookiePref);
+
+      document.getElementById('authModal').classList.add('open');
+    }
+
+    function setOnboardingCookie(pref) {
+      onboardingCookiePref = pref;
+      document.getElementById('onbCookieAccept').classList.toggle('active', pref === 'accepted');
+      document.getElementById('onbCookieDecline').classList.toggle('active', pref === 'declined');
+    }
+
+    async function saveGoogleOnboarding() {
+      if (!currentUser) return;
+      currentUser.name = document.getElementById('onbName').value.trim() || currentUser.name;
+      currentUser.birthday = document.getElementById('onbBirth').value;
+      currentUser.status = document.getElementById('onbStatus').value.trim() || 'Online';
+      currentUser.language = document.getElementById('onbLang').value || 'Italiano';
+      currentUser.cookiePreference = onboardingCookiePref;
+      currentUser.onboardingCompleted = true;
+      store.cookiePreference = onboardingCookiePref;
+      store.globalLanguage = currentUser.language;
+      saveStore();
+
+      if (window.pmSupabase && window.pmCurrentUser) {
+        try {
+          await window.pmSupabase.auth.updateUser({
+            data: {
+              full_name: currentUser.name,
+              birthday: currentUser.birthday,
+              status: currentUser.status,
+              language: currentUser.language,
+              cookie_preference: onboardingCookiePref,
+              onboarding_completed: true
+            }
+          });
+        } catch (_) {}
+      }
+
+      syncAccountUI();
+      closeAuthModal();
+    }
 
     window.pmApplySupabaseUser = function (user) {
       if (!user) {
@@ -1243,16 +1733,20 @@
       const rawProvider = String(user.app_metadata?.provider || 'oauth').toLowerCase();
       const providerLabel = rawProvider === 'azure' ? 'Microsoft' : rawProvider === 'apple' ? 'Apple' : 'Google';
       const nick = (email ? email.split('@')[0] : `${rawProvider}_user`).replace(/[^a-zA-Z0-9._-]/g, '_');
-      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || email || `Utente ${providerLabel}`;
+      const meta = user.user_metadata || {};
+      const fullName = meta.full_name || meta.name || email || `Utente ${providerLabel}`;
 
       const existing = store.users.find((u) => u.id === `supa_${user.id}` || (email && u.email === email));
       if (existing) {
         currentUser = existing;
         currentUser.provider = providerLabel;
         currentUser.email = email;
-        currentUser.name = fullName;
+        currentUser.name = existing.onboardingCompleted ? existing.name : fullName;
         currentUser.nickname = existing.nickname || nick;
-        currentUser.status = email ? `${providerLabel} · ${email}` : `Connesso con ${providerLabel}`;
+        currentUser.birthday = existing.birthday || meta.birthday || '';
+        currentUser.status = existing.status || meta.status || '';
+        currentUser.language = existing.language || meta.language || store.globalLanguage || 'Italiano';
+        currentUser.cookiePreference = existing.cookiePreference || meta.cookie_preference || store.cookiePreference || null;
       } else {
         currentUser = {
           id: `supa_${user.id}`,
@@ -1260,9 +1754,11 @@
           email,
           name: fullName,
           nickname: nick,
-          birthday: '',
-          status: email ? `${providerLabel} · ${email}` : `Connesso con ${providerLabel}`,
-          language: 'Italiano',
+          birthday: meta.birthday || '',
+          status: meta.status || '',
+          language: meta.language || store.globalLanguage || 'Italiano',
+          cookiePreference: meta.cookie_preference || store.cookiePreference || null,
+          onboardingCompleted: !!meta.onboarding_completed,
           createdAt: new Date().toISOString(),
           chats: [],
         };
@@ -1272,6 +1768,10 @@
       activeChatId = chats[0]?.id || activeChatId;
       saveStore();
       syncAccountUI();
+
+      if (!currentUser.onboardingCompleted) {
+        openGoogleOnboarding(currentUser, user);
+      }
     };
 
     function handleTopAccountClick() {
@@ -1296,37 +1796,35 @@
 
     function switchAuthView(mode) {
       const isReg = mode === 'register';
-      document.getElementById('authTitle').textContent = isReg ? 'Registrati' : 'Accedi a PragMatrix';
+      document.getElementById('authTitle').textContent = isReg ? t('register') : t('authTitle');
       document.getElementById('authLoginView').style.display = isReg ? 'none' : 'block';
       document.getElementById('authRegisterView').style.display = isReg ? 'block' : 'none';
+      document.getElementById('authOnboardingView').style.display = 'none';
       if (isReg) {
         regStep = 0;
-        regDraft = { name: '', nickname: '', birthday: '', status: '', language: 'Italiano' };
+        regDraft = { name: '', nickname: '', birthday: '', status: '', language: getActiveLanguage() };
         document.getElementById('regName').value = '';
         document.getElementById('regNick').value = '';
         document.getElementById('regBirth').value = '';
         document.getElementById('regStatus').value = '';
-        document.getElementById('regLang').value = 'Italiano';
+        document.getElementById('regLang').value = regDraft.language;
         renderRegStep();
       }
     }
 
     function renderRegStep() {
-      const titles = ['Nome', 'Nickname', 'Compleanno', 'Stato', 'Lingua'];
-      document.getElementById('regStepDesc').textContent = `Passo ${regStep + 1} di 5 · ${titles[regStep]}`;
+      const titles = [t('nameLabel'), t('nickLabel'), t('birthLabel'), t('statusLabel'), t('langLabel')];
+      document.getElementById('regStepDesc').textContent = `${regStep + 1} / 5 · ${titles[regStep]}`;
       for (let i = 0; i < 5; i++) {
         document.getElementById(`regStep${i}`).style.display = i === regStep ? 'block' : 'none';
         document.getElementById(`dot${i}`).classList.toggle('done', i <= regStep);
       }
-      document.getElementById('regBackBtn').textContent = regStep === 0 ? 'Login' : 'Indietro';
-      document.getElementById('regNextBtn').textContent = regStep === 4 ? 'Completa registrazione' : 'Avanti';
+      document.getElementById('regBackBtn').textContent = regStep === 0 ? t('loginTop') : '←';
+      document.getElementById('regNextBtn').textContent = regStep === 4 ? t('saveAndContinue') : '→';
     }
 
     function regPrevStep() {
-      if (regStep === 0) {
-        switchAuthView('login');
-        return;
-      }
+      if (regStep === 0) { switchAuthView('login'); return; }
       regStep--;
       renderRegStep();
     }
@@ -1343,7 +1841,7 @@
       } else if (regStep === 2) {
         regDraft.birthday = document.getElementById('regBirth').value;
       } else if (regStep === 3) {
-        regDraft.status = document.getElementById('regStatus').value.trim() || 'Disponibile';
+        regDraft.status = document.getElementById('regStatus').value.trim() || 'Online';
       } else if (regStep === 4) {
         regDraft.language = document.getElementById('regLang').value;
         completeRegistration();
@@ -1362,6 +1860,8 @@
         birthday: regDraft.birthday,
         status: regDraft.status,
         language: regDraft.language,
+        cookiePreference: store.cookiePreference || 'accepted',
+        onboardingCompleted: true,
         createdAt: new Date().toISOString(),
         chats: [],
       };
@@ -1376,22 +1876,18 @@
     }
 
     function loginWithProvider(provider) {
-      const oauthMap = {
-        Google: 'google',
-        Apple: 'apple',
-        Microsoft: 'azure',
-      };
+      const oauthMap = { Google: 'google', Apple: 'apple', Microsoft: 'azure' };
       const supaProvider = oauthMap[provider];
       if (supaProvider && typeof window.pmSignInOAuth === 'function') {
         closeAuthModal();
         window.pmSignInOAuth(supaProvider);
         return;
       }
+      const slug = provider.toLowerCase();
       const existing = store.users.find((u) => u.provider === provider);
       if (existing) {
         currentUser = existing;
       } else {
-        const slug = provider.toLowerCase();
         currentUser = {
           id: `oauth_${slug}`,
           provider,
@@ -1399,7 +1895,9 @@
           nickname: `${slug}_user`,
           birthday: '',
           status: `Connesso con ${provider}`,
-          language: 'Italiano',
+          language: getActiveLanguage(),
+          cookiePreference: store.cookiePreference || null,
+          onboardingCompleted: false,
           createdAt: new Date().toISOString(),
           chats: [],
         };
@@ -1409,9 +1907,11 @@
       activeChatId = chats[0]?.id || null;
       saveStore();
       syncAccountUI();
-      if (activeChatId) switchChat(activeChatId);
-      else startNewChat();
-      closeAuthModal();
+      if (!currentUser.onboardingCompleted) {
+        openGoogleOnboarding(currentUser, null);
+      } else {
+        closeAuthModal();
+      }
     }
 
     async function logoutAccount() {
@@ -1430,14 +1930,22 @@
       startNewChat();
     }
 
+    function setSettingsCookie(pref) {
+      settingsCookiePref = pref;
+      document.getElementById('setCookieAccept').classList.toggle('active', pref === 'accepted');
+      document.getElementById('setCookieDecline').classList.toggle('active', pref === 'declined');
+    }
+
     function openSettingsModal() {
       if (!currentUser && !window.pmCurrentUser) return openAuthModal('login');
       profileDropdown.classList.remove('open');
-      document.getElementById('setName').value = currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '';
+      document.getElementById('setName').value = currentUser?.name || '';
       document.getElementById('setNick').value = currentUser?.nickname || '';
       document.getElementById('setBirth').value = currentUser?.birthday || '';
       document.getElementById('setStatus').value = currentUser?.status || '';
       document.getElementById('setLang').value = currentUser?.language || 'Italiano';
+      settingsCookiePref = currentUser?.cookiePreference || store.cookiePreference || 'accepted';
+      setSettingsCookie(settingsCookiePref);
       document.getElementById('settingsModal').classList.add('open');
     }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('open'); }
@@ -1447,8 +1955,12 @@
       currentUser.name = document.getElementById('setName').value.trim() || currentUser.name;
       currentUser.nickname = document.getElementById('setNick').value.trim().replace(/^@+/, '') || currentUser.nickname;
       currentUser.birthday = document.getElementById('setBirth').value;
-      currentUser.status = document.getElementById('setStatus').value.trim() || 'Disponibile';
+      currentUser.status = document.getElementById('setStatus').value.trim() || 'Online';
       currentUser.language = document.getElementById('setLang').value;
+      currentUser.cookiePreference = settingsCookiePref;
+      currentUser.onboardingCompleted = true;
+      store.cookiePreference = settingsCookiePref;
+      store.globalLanguage = currentUser.language;
       saveStore();
       syncAccountUI();
       closeSettingsModal();
@@ -1459,17 +1971,18 @@
       profileDropdown.classList.remove('open');
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
+      const age = calcAge(currentUser?.birthday);
       const rows = [
-        ['Nome', 'PragMatrix'],
-        ['Account', currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '-'],
+        [t('nameLabel'), currentUser?.name || '-'],
         ['Email', supaEmail || currentUser?.email || '-'],
-        ['Nickname', `@${currentUser?.nickname || '-'}`],
+        [t('nickLabel'), `@${currentUser?.nickname || '-'}`],
         ['Provider', supaEmail ? `${currentUser?.provider || 'OAuth'} (Supabase)` : (currentUser?.provider || 'Account')],
-        ['Compleanno', currentUser?.birthday || 'Non impostato'],
-        ['Stato', currentUser?.status || '-'],
-        ['Lingua', currentUser?.language || 'Italiano'],
-        ['Chat salvate', String(chats.length)],
-        ['Modello', `Pragma 1.6 (${currentTier})`],
+        [t('birthLabel'), currentUser?.birthday ? `${currentUser.birthday} (${age ?? '?'} ${t('yearsSuffix')})` : t('notSet')],
+        [t('statusLabel'), currentUser?.status || '-'],
+        [t('langLabel'), currentUser?.language || 'Italiano'],
+        [t('cookiePrefLabel'), currentUser?.cookiePreference || store.cookiePreference || t('notSet')],
+        [t('chatTitle'), String(chats.length)],
+        ['Model', `Pragma 1.6 (${currentTier})`],
       ];
       grid.innerHTML = rows.map(([k, v]) => `<div class="info-row"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('');
       document.getElementById('infoModal').classList.add('open');
@@ -1503,10 +2016,8 @@
         box.className = 'code-box';
         const head = document.createElement('div');
         head.className = 'code-box-head';
-        const langSpan = document.createElement('span');
-        langSpan.textContent = lang;
-        const copyBtn = document.createElement('button');
-        copyBtn.type = 'button'; copyBtn.className = 'code-copy-btn'; copyBtn.textContent = 'Copia';
+        const langSpan = document.createElement('span'); langSpan.textContent = lang;
+        const copyBtn = document.createElement('button'); copyBtn.type = 'button'; copyBtn.className = 'code-copy-btn'; copyBtn.textContent = 'Copia';
         copyBtn.onclick = async () => {
           try { await navigator.clipboard?.writeText(codeContent); } catch (_) {}
           copyBtn.textContent = 'Copiato';
@@ -1514,11 +2025,8 @@
         };
         head.append(langSpan, copyBtn);
         const pre = document.createElement('pre');
-        const codeEl = document.createElement('code');
-        codeEl.textContent = codeContent;
-        pre.appendChild(codeEl);
-        box.append(head, pre);
-        container.appendChild(box);
+        const codeEl = document.createElement('code'); codeEl.textContent = codeContent;
+        pre.appendChild(codeEl); box.append(head, pre); container.appendChild(box);
         lastIndex = fenceRegex.lastIndex;
       }
       if (lastIndex < src.length) {
@@ -1573,7 +2081,7 @@
       if (!SpeechRecognition) return alert('Dettatura vocale non supportata su questo browser.');
       if (recognition) { recognition.stop(); recognition = null; voiceBtn.classList.remove('recording'); return; }
       recognition = new SpeechRecognition();
-      recognition.lang = navigator.language || 'it-IT';
+      recognition.lang = I18N[getActiveLanguage()]?.htmlLang || 'it-IT';
       recognition.interimResults = false;
       voiceBtn.classList.add('recording');
       recognition.onresult = (e) => {
@@ -1684,26 +2192,15 @@
         const item = document.createElement('div');
         item.className = 'history-item' + (chat.id === activeChatId ? ' active' : '');
         item.onclick = () => switchChat(chat.id);
-        const titleEl = document.createElement('span');
-        titleEl.className = 'history-title';
-        titleEl.textContent = chat.title;
-        const hoverMenu = document.createElement('div');
-        hoverMenu.className = 'history-hover-menu';
-        hoverMenu.onclick = (e) => e.stopPropagation();
-
-        const renameBtn = document.createElement('button');
-        renameBtn.type = 'button'; renameBtn.className = 'history-action-btn'; renameBtn.title = 'Rinomina chat';
+        const titleEl = document.createElement('span'); titleEl.className = 'history-title'; titleEl.textContent = chat.title;
+        const hoverMenu = document.createElement('div'); hoverMenu.className = 'history-hover-menu'; hoverMenu.onclick = (e) => e.stopPropagation();
+        const renameBtn = document.createElement('button'); renameBtn.type = 'button'; renameBtn.className = 'history-action-btn';
         renameBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>';
         renameBtn.onclick = () => renameChat(chat.id, item);
-
-        const deleteBtn = document.createElement('button');
-        deleteBtn.type = 'button'; deleteBtn.className = 'history-action-btn delete'; deleteBtn.title = 'Elimina chat';
+        const deleteBtn = document.createElement('button'); deleteBtn.type = 'button'; deleteBtn.className = 'history-action-btn delete';
         deleteBtn.innerHTML = '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/></svg>';
         deleteBtn.onclick = () => deleteChat(chat.id);
-
-        hoverMenu.append(renameBtn, deleteBtn);
-        item.append(titleEl, hoverMenu);
-        chatHistory.appendChild(item);
+        hoverMenu.append(renameBtn, deleteBtn); item.append(titleEl, hoverMenu); chatHistory.appendChild(item);
       });
     }
 
@@ -1713,44 +2210,32 @@
       itemEl.classList.add('menu-open');
       const nextTitle = prompt('Nuovo nome della chat:', chat.title);
       itemEl.classList.remove('menu-open');
-      if (nextTitle !== null && nextTitle.trim()) {
-        chat.title = nextTitle.trim().slice(0, 60);
-        saveStore();
-        renderChatHistory();
-      }
+      if (nextTitle !== null && nextTitle.trim()) { chat.title = nextTitle.trim().slice(0, 60); saveStore(); renderChatHistory(); }
     }
 
     function deleteChat(chatId) {
       chats = chats.filter((c) => c.id !== chatId);
       if (activeChatId === chatId) activeChatId = chats[0]?.id || null;
-      saveStore();
-      renderChatHistory();
+      saveStore(); renderChatHistory();
       if (activeChatId) switchChat(activeChatId);
-      else { messages.innerHTML = ''; messages.classList.remove('active'); hero.classList.remove('hidden'); }
+      else { messages.innerHTML = ''; messages.classList.remove('active'); hero.classList.remove('hidden'); updateHeroPhrase(true); }
     }
 
     function switchChat(chatId) {
       const chat = chats.find((c) => c.id === chatId);
       if (!chat) return;
-      activeChatId = chat.id;
-      saveStore();
-      renderChatHistory();
-      hero.classList.add('hidden');
-      messages.classList.add('active');
-      messages.innerHTML = '';
+      activeChatId = chat.id; saveStore(); renderChatHistory();
+      hero.classList.add('hidden'); messages.classList.add('active'); messages.innerHTML = '';
       chat.entries.forEach((entry) => { appendUserBubble(entry.text, entry.files || []); appendAiMessage(entry); });
-      toggleSidebar(false);
-      scrollArea.scrollTop = scrollArea.scrollHeight;
+      toggleSidebar(false); scrollArea.scrollTop = scrollArea.scrollHeight;
     }
 
     function startNewChat(e) {
       if (e) e.preventDefault();
-      activeChatId = null;
-      messages.innerHTML = '';
-      messages.classList.remove('active');
-      hero.classList.remove('hidden');
-      renderChatHistory();
-      toggleSidebar(false);
+      activeChatId = null; messages.innerHTML = ''; messages.classList.remove('active'); hero.classList.remove('hidden');
+      heroPhraseIndex = (heroPhraseIndex + 1) % 4;
+      updateHeroPhrase(true);
+      renderChatHistory(); toggleSidebar(false);
     }
 
     function handleFormSubmit(e) {
@@ -1830,14 +2315,30 @@
       return pairs.slice(-10);
     }
 
+    function buildUserProfileContext() {
+      const u = currentUser;
+      const supa = window.pmCurrentUser;
+      if (!u && !supa) return '';
+      const name = u?.name || supa?.user_metadata?.full_name || '';
+      const age = calcAge(u?.birthday);
+      const lang = getActiveLanguage();
+      const status = u?.status || '';
+      const parts = [];
+      if (name) parts.push(`Nome: ${name}`);
+      if (u?.nickname) parts.push(`Nickname: @${u.nickname}`);
+      if (age !== null) parts.push(`Età: ${age}`);
+      if (status) parts.push(`Stato: ${status}`);
+      parts.push(`Lingua preferita: ${lang} (rispondi sempre in questa lingua)`);
+      return `[PROFILO UTENTE]\n${parts.join(' | ')}\n[/PROFILO UTENTE]\n\n`;
+    }
+
     async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null) {
       const mode = currentMode;
       const tier = currentTier;
       const isFirstTurn = !activeChatId || !(chats.find((c) => c.id === activeChatId)?.entries.length);
       const chat = ensureActiveChat(text);
 
-      hero.classList.add('hidden');
-      messages.classList.add('active');
+      hero.classList.add('hidden'); messages.classList.add('active');
 
       let entry = existingEntry;
       let aiNode = existingNode;
@@ -1846,11 +2347,19 @@
         input.value = ''; attachments = []; renderAttachments(); updateSendState();
         appendUserBubble(text, files);
         entry = { text, type, files, reply: '', imageSrc: '', svg: '' };
-        chat.entries.push(entry);
-        saveStore();
+        chat.entries.push(entry); saveStore();
       }
 
-      const loaderHtml = `<div class="ai-avatar"><img src="pragmatrix-logo-bianco.png" alt="Pragma" /></div><div class="ai-col"><div class="bubble"><span class="typing-dots"><i></i><i></i><i></i></span></div></div>`;
+      const loaderHtml = `
+        <div class="ai-avatar flapping"><img src="pragmatrix-logo-bianco.png" alt="Pragma" /></div>
+        <div class="ai-col">
+          <div class="bubble">
+            <div class="bird-loader">
+              <img src="pragmatrix-logo-bianco.png" alt="Flapping" />
+              <span>${escapeHtml(t('thinking'))}</span>
+            </div>
+          </div>
+        </div>`;
       if (!aiNode) { aiNode = document.createElement('div'); aiNode.className = 'msg ai'; aiNode.innerHTML = loaderHtml; messages.appendChild(aiNode); }
       else { aiNode.innerHTML = loaderHtml; }
 
@@ -1860,10 +2369,10 @@
       const shouldInjectIdentity = isFirstTurn || isIdentityQuestion(text);
       const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]\n` : '';
-      const langHint = currentUser?.language ? `[Lingua utente: ${currentUser.language}]\n` : '';
+      const userCtx = buildUserProfileContext();
       const history = buildRecentHistory(chat, entry);
       const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]\n${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n` : '';
-      const finalPrompt = `${guardPrefix}${langHint}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
+      const finalPrompt = `${guardPrefix}${userCtx}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
 
       try {
@@ -1884,16 +2393,13 @@
         entry.svg = data.svg || '';
       } catch (err) {
         entry.reply = `Errore: ${err?.message || 'Errore di rete'}`;
-        entry.imageSrc = '';
-        entry.svg = '';
+        entry.imageSrc = ''; entry.svg = '';
       }
 
       saveStore();
       appendAiMessage(entry, aiNode);
       scrollArea.scrollTop = scrollArea.scrollHeight;
     }
-
-    function closeCookies() { document.getElementById('cookieCard')?.classList.add('hide'); }
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

@@ -818,6 +818,21 @@
     :root[data-accent="viola"] body::before{background:radial-gradient(circle,rgba(160,90,255,.55),transparent 65%)}:root[data-accent="viola"] body::after{background:radial-gradient(circle,rgba(255,90,180,.35),transparent 65%)}
     :root[data-accent="verde"] body::before{background:radial-gradient(circle,rgba(30,180,120,.5),transparent 65%)}:root[data-accent="verde"] body::after{background:radial-gradient(circle,rgba(160,220,80,.25),transparent 65%)}
     :root[data-accent="nero"] body{background:#08090b}:root[data-accent="nero"] body::before,:root[data-accent="nero"] body::after{display:none}
+    body::before{animation:drift 9s ease-in-out infinite alternate}body::after{animation:drift 12s ease-in-out -4s infinite alternate-reverse}
+    html::after{content:"";position:fixed;z-index:0;left:20vw;top:30vh;width:55vmax;height:55vmax;border-radius:50%;pointer-events:none;mix-blend-mode:screen;background:radial-gradient(circle,rgba(170,100,255,.16),transparent 65%);animation:wander 14s ease-in-out infinite alternate}
+    @keyframes wander{33%{transform:translate3d(-30vw,-20vh,0) scale(1.3)}66%{transform:translate3d(20vw,-35vh,0) scale(.8)}100%{transform:translate3d(-15vw,15vh,0) scale(1.15)}}
+    .spark{stroke-dasharray:1;animation:draw 1.4s ease-out}@keyframes draw{from{stroke-dashoffset:1}}
+    .bird-loader span{font-variant-numeric:tabular-nums}
+    @media (max-width:1120px){
+      body::before,body::after{filter:none}
+      .side-card,.prompt-input-wrap,.prompt-right-tools,.card,.msg.user .bubble{-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+      .bottom-meta{flex-wrap:nowrap;overflow-x:auto;gap:6px;scrollbar-width:none}.meta-trigger{flex-shrink:0;white-space:nowrap}
+      #geoLabel,.gek-disclaimer{display:none}#geoBtn{padding:0 9px}
+      .add-widget-fab{display:none}
+      .widget-panel.open~.add-widget-fab{display:block;top:auto;left:auto;right:16px;bottom:calc(14px + env(safe-area-inset-bottom))}
+      .prompt-input-wrap input{font-size:16px}
+      .mobile-toggle~.mobile-toggle{margin-right:0}
+    }
   </style>
 </head>
 <body>
@@ -877,6 +892,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 4v10a2 2 0 0 1-2 2H8v-2h10V8h2z"/></svg>
             <span data-i18n="tileSlides">Slides</span>
           </button>
+          <button type="button" class="mode-tile" data-mode-key="Trading" onclick="selectModeTile('Trading', 'Deep Synthesis', 'chat')"><span data-ico="chart"></span><span>Trading</span></button>
           <button type="button" class="mode-tile active" data-mode-key="Chat" onclick="selectModeTile('Chat', 'Enhanced Chat', 'chat')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h8a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-3l-3.5 3v-3H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/></svg>
             <span data-i18n="tileChat">Chat</span>
@@ -979,6 +995,7 @@
   <main class="main">
     <div class="topbar">
       <button type="button" class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
+      <button type="button" class="mobile-toggle" aria-label="Apri widget" onclick="openWidgets()"><span data-ico="widgets"></span></button>
       <button type="button" class="login-top install-app-btn" id="installAppBtn" onclick="installPwaApp()">Installa App</button>
       <button type="button" class="login-top" id="topAccountBtn" onclick="handleTopAccountClick()">
         <span id="topAccountLabel">Log-In</span>
@@ -1327,6 +1344,8 @@
       flask: '<path d="M9 3h6M10 3v6l-6 10a1.500 1.500 0 0 0 1.300 2h13.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7 15h10"/>',
       swap: '<path d="M4 7h14l-3-3M20 17H6l3 3"/>',
       spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 17v4M17 19h4"/>',
+      chart: '<path d="M4 4v16h16M7 15l4-5 3 3 5-7"/>',
+      widgets: '<rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/>',
       user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
       clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
       keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.010M10 10h.010M14 10h.010M18 10h.010M7 14h10"/>',
@@ -1378,6 +1397,7 @@
         tileImage: "Immagini",
         tileSlides: "Slide",
         tileChat: "Chat",
+        tileTrading: "Trading",
         popular: "POPOLARE",
         storyArtTitle: "GENERATORE<br />STORIE IA",
         tagRomance: "Romance",
@@ -3102,7 +3122,29 @@
     function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
     function renderCard(card) {
       const box = el('div', 'card');
-      if (card.type === 'meteo') {
+      if (card.type === 'market') {
+        const draw = (c) => {
+          const min = Math.min(...c.points), max = Math.max(...c.points), color = c.change >= 0 ? '#38d97c' : '#f87171';
+          const line = c.points.map((v, i) => `${(i / Math.max(1, c.points.length - 1)) * 300},${90 - ((v - min) / (max - min || 1)) * 80}`).join(' ');
+          const head = el('div', 'wx-now'), change = el('strong', '', `${c.change >= 0 ? '+' : ''}${c.change.toFixed(2)}%`);
+          change.style.color = color;
+          head.append(el('span', 'wx-temp', c.price.toLocaleString('it-IT', { maximumFractionDigits: 2 })), el('span', '', c.currency), change);
+          const chart = el('div');
+          chart.innerHTML = `<svg viewBox="0 0 300 100" width="100%" role="img" aria-label="Andamento ultimo mese"><polyline class="spark" pathLength="1" fill="none" stroke="${color}" stroke-width="2.5" stroke-linejoin="round" points="${line}"/></svg>`;
+          box.replaceChildren(el('strong', '', c.name), head, chart, el('div', '', `Ultimo mese: min ${min.toFixed(2)} · max ${max.toFixed(2)}`), el('small', '', `Yahoo Finance · ${new Date(c.time * 1000).toLocaleString('it-IT')} · possibili ritardi · non è una consulenza`));
+        };
+        draw(card);
+        let seen = false;
+        const timer = setInterval(async () => {
+          if (box.isConnected) seen = true; else { if (seen) clearInterval(timer); return; }
+          if (document.hidden) return;
+          try {
+            const r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt: 'quote', quote: card.symbol }) });
+            const d = await r.json();
+            if (d.card) { Object.assign(card, d.card); draw(card); }
+          } catch (_) {}
+        }, 60000);
+      } else if (card.type === 'meteo') {
         const [icon, desc] = WMO(card.now.weather_code);
         const now = el('div', 'wx-now'), info = el('div');
         info.append(el('strong', '', card.city), el('div', '', `${desc} · percepita ${Math.round(card.now.apparent_temperature)}° · vento ${Math.round(card.now.wind_speed_10m)} km/h`));
@@ -3142,6 +3184,7 @@
       else if (entry.svg && /<svg[\s\S]*<\/svg>/i.test(entry.svg)) { const wrap = document.createElement('div'); wrap.className = 'gen-svg-wrap'; const pic = new Image(); pic.alt = entry.text; pic.style.cssText = 'display:block;width:100%'; pic.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(entry.svg); wrap.appendChild(pic); aBubble.appendChild(wrap); const blob = new Blob([entry.svg], { type: 'image/svg+xml' }); mediaObj = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' }; }
       else if (!entry.reply) aBubble.textContent = 'Nessuna risposta.';
       const actions = buildActionBar(() => entry.reply || '', () => mediaObj, () => sendMsg(entry.text, entry.type, entry.files || [], true, entry, a, wantsWebSearch(entry.text)));
+      if (entry.seconds) { const s = document.createElement('span'); s.className = 'act-status'; s.textContent = `${entry.seconds.toLocaleString('it-IT')} s`; actions.appendChild(s); }
       col.append(aBubble, actions); a.append(avatar, col);
       if (!targetNode) messages.appendChild(a);
     }
@@ -3210,7 +3253,7 @@
       const tier = currentTier;
       const isFirstTurn = !activeChatId || !(chats.find((c) => c.id === activeChatId)?.entries.length);
       const chat = ensureActiveChat(text);
-      const doWebSearch = type === 'chat' && (forceWebSearch || wantsWebSearch(text));
+      const doWebSearch = type === 'chat';
 
       hero.classList.add('hidden'); messages.classList.add('active');
 
@@ -3241,6 +3284,13 @@
 
       scrollArea.scrollTop = scrollArea.scrollHeight;
 
+      const started = performance.now();
+      const phases = type === 'image' ? ['Preparo l’immagine', 'Disegno'] : type === 'video' ? ['Preparo il video', 'Genero i fotogrammi'] : [currentModeTile === 'Trading' ? 'Leggo il mercato' : 'Cerco sul web', 'Confronto i risultati', 'Scrivo la risposta'];
+      const label = aiNode.querySelector('.bird-loader span');
+      const tick = () => { const s = (performance.now() - started) / 1000; label.textContent = `${phases[Math.min(Math.floor(s / 1.6), phases.length - 1)]} · ${s.toFixed(1)} s`; };
+      tick();
+      const ticker = setInterval(tick, 100);
+
       let webContext = '';
       if (false) {
         const snippets = await fetchClientWebFallback(text);
@@ -3263,7 +3313,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, city: userCity, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, trading: currentModeTile === 'Trading', city: userCity, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};
@@ -3285,6 +3335,8 @@
       }
 
       pmSending--;
+      clearInterval(ticker);
+      entry.seconds = Math.round((performance.now() - started) / 100) / 10;
       saveStore();
       appendAiMessage(entry, aiNode);
       scrollArea.scrollTop = scrollArea.scrollHeight;
@@ -3535,6 +3587,23 @@
       else if (e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); startNewChat(); }
       else if (e.key.toLowerCase() === 'k') { e.preventDefault(); toggleSidebar(true); lens.onclick(); }
     });
+
+    function openWidgets() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('widgetPanel').classList.add('open');
+      document.getElementById('backdrop').classList.add('open');
+    }
+    // Voce: sceglie la piu naturale installata sul dispositivo
+    const speakNative = speechSynthesis.speak.bind(speechSynthesis);
+    speechSynthesis.getVoices();
+    speechSynthesis.speak = (u) => {
+      const lang = (u.lang || 'it').slice(0, 2);
+      const score = (v) => (/natural|neural/i.test(v.name) ? 8 : 0) + (/premium|enhanced|migliorata/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/isabella|elsa|diego|alice|federica/i.test(v.name) ? 2 : 0);
+      const best = speechSynthesis.getVoices().filter((v) => v.lang.startsWith(lang)).sort((a, b) => score(b) - score(a))[0];
+      if (best) u.voice = best;
+      u.rate = 1.03;
+      speakNative(u);
+    };
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

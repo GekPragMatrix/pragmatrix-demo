@@ -772,7 +772,7 @@
     :focus-visible{outline:2px solid #a9c4ff;outline-offset:2px}
     @media (max-width:1120px){
       .sidebar{background:rgba(11,16,32,.7)}
-      .add-widget-fab{top:calc(56px + env(safe-area-inset-top));bottom:auto;right:14px;height:30px;font-size:11px}
+      .add-widget-fab{top:calc(14px + env(safe-area-inset-top));bottom:auto;left:64px;right:auto;height:30px;font-size:11px}
     }
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 
@@ -784,6 +784,19 @@
     @keyframes talk{to{scale:1.16}}
     .live p{max-width:560px;min-height:3em;max-height:30vh;overflow:auto;line-height:1.6}
     .frame{width:100%;height:380px;border:0;background:#fff}
+
+    .card{margin-top:12px;border-radius:24px;padding:16px;border:1px solid rgba(255,255,255,.2);background:var(--lg-fill),rgba(20,30,64,.55);box-shadow:var(--lg-shadow);animation:rise .6s var(--spring) both;white-space:normal}
+    .wx-now{display:flex;align-items:center;gap:16px}.wx-icon{font-size:56px;animation:wx 3s ease-in-out infinite alternate}
+    @keyframes wx{to{transform:translateY(-8px) scale(1.06)}}
+    .wx-temp{font-size:46px;font-weight:700;white-space:nowrap;flex-shrink:0}
+    .wx-days{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(70px,1fr);gap:8px;overflow-x:auto;margin-top:14px}
+    .wx-day{display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 4px;border-radius:999px;background:rgba(255,255,255,.08);font-size:12px}
+    .wx-day b{font-size:24px}
+    .gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}
+    .card a{color:#dbe6ff;text-decoration:none;display:block}.card img{width:100%;height:170px;object-fit:cover;border-radius:16px;margin-bottom:6px;transition:transform .4s var(--spring)}
+    .card a:hover img{transform:scale(1.04)}.news a{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+    .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+    #chatSearch{display:none;width:100%;margin-bottom:8px;padding:8px 12px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff}
   </style>
 </head>
 <body>
@@ -931,6 +944,7 @@
         <p data-i18n="loginPrompt">Log-in to save<br />your Pragma<br />Chats</p>
       </div>
 
+      <input type="search" id="chatSearch" placeholder="Cerca nelle chat" aria-label="Cerca nelle chat">
       <div class="chat-history" id="chatHistory"></div>
     </div>
   </aside>
@@ -960,6 +974,14 @@
         <img src="pragmatrix-logo-bianco.png" alt="PragMatrix Owl" class="hero-owl" />
         <h1 id="heroTitle" class="swap-in">Less noise. Clearer calls.</h1>
         <p id="heroSubtitle" data-i18n="heroSubtitle">Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.</p>
+        <div class="chips">
+          <button type="button" class="meta-trigger" onclick="quickSend('Che tempo fa oggi a Roma?')">⛅ Meteo</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Ultime notizie Italia')">📰 Notizie</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Parlami di Leonardo da Vinci')">🖼️ Scopri</button>
+          <button type="button" class="meta-trigger" onclick="startLive()">🎙️ Live</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Fammi un quiz di 3 domande, una alla volta')">🧠 Quiz</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Aiutami a organizzare la mia giornata')">🗓️ Organizza</button>
+        </div>
       </div>
 
       <div class="messages" id="messages"></div>
@@ -2945,7 +2967,19 @@
       regenBtn.onclick = () => onRegenerate();
       copyBtn.onclick = async () => { try { await navigator.clipboard?.writeText(getCopyText() || ''); } catch (_) {} status.textContent = 'Copied'; setTimeout(() => { status.textContent = ''; }, 1500); };
       moreBtn.onclick = (e) => { e.stopPropagation(); document.querySelectorAll('.act-menu.open').forEach((m) => { if (m !== menu) m.classList.remove('open'); }); menu.classList.toggle('open'); };
-      bar.append(likeBtn, dislikeBtn, regenBtn, copyBtn, moreBtn, status, menu);
+      const speakBtn = document.createElement('button'); speakBtn.type = 'button'; speakBtn.className = 'act-btn'; speakBtn.title = 'Ascolta'; speakBtn.setAttribute('aria-label', 'Ascolta la risposta'); speakBtn.textContent = '🔊';
+      speakBtn.onclick = () => {
+        const playing = speakBtn.classList.contains('active');
+        speechSynthesis.cancel();
+        document.querySelectorAll('[aria-label="Ascolta la risposta"]').forEach((b) => { b.classList.remove('active'); b.textContent = '🔊'; });
+        if (playing) return;
+        const u = new SpeechSynthesisUtterance((getCopyText() || '').replace(/```[\s\S]*?```|https?:\S+|[*#`_]/g, ''));
+        u.lang = I18N[getActiveLanguage()].htmlLang;
+        u.onend = u.onerror = () => { speakBtn.classList.remove('active'); speakBtn.textContent = '🔊'; };
+        speakBtn.classList.add('active'); speakBtn.textContent = '⏹';
+        speechSynthesis.speak(u);
+      };
+      bar.append(speakBtn, likeBtn, dislikeBtn, regenBtn, copyBtn, moreBtn, status, menu);
       return bar;
     }
 
@@ -2957,12 +2991,44 @@
       u.appendChild(uBubble); messages.appendChild(u);
     }
 
+    const WMO = (c) => c === 0 ? ['☀️', 'Sereno'] : c <= 2 ? ['⛅', 'Poco nuvoloso'] : c === 3 ? ['☁️', 'Nuvoloso'] : c <= 48 ? ['🌫️', 'Nebbia'] : c <= 67 ? ['🌧️', 'Pioggia'] : c <= 77 ? ['❄️', 'Neve'] : c <= 82 ? ['🌦️', 'Rovesci'] : c <= 86 ? ['🌨️', 'Rovesci di neve'] : ['⛈️', 'Temporale'];
+    function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined) n.textContent = text; return n; }
+    function renderCard(card) {
+      const box = el('div', 'card');
+      if (card.type === 'meteo') {
+        const [icon, desc] = WMO(card.now.weather_code);
+        const now = el('div', 'wx-now'), info = el('div');
+        info.append(el('strong', '', card.city), el('div', '', `${desc} · percepita ${Math.round(card.now.apparent_temperature)}° · vento ${Math.round(card.now.wind_speed_10m)} km/h`));
+        now.append(el('span', 'wx-icon', icon), el('span', 'wx-temp', `${Math.round(card.now.temperature_2m)}°`), info);
+        const days = el('div', 'wx-days'), d = card.days;
+        d.time.forEach((t, i) => {
+          const day = el('div', 'wx-day');
+          day.append(el('span', '', new Date(t + 'T12:00').toLocaleDateString('it-IT', { weekday: 'short' })), el('b', '', WMO(d.weather_code[i])[0]), el('strong', '', `${Math.round(d.temperature_2m_max[i])}°`), el('span', '', `${Math.round(d.temperature_2m_min[i])}°`), el('span', '', `💧${d.precipitation_probability_max[i] ?? 0}%`));
+          days.appendChild(day);
+        });
+        box.append(now, days, el('small', '', 'Dati: Open-Meteo'));
+      } else {
+        const list = el('div', card.type === 'wiki' ? 'gallery' : 'news');
+        card.items.forEach((it) => {
+          const a = el('a');
+          if (/^https:\/\//.test(it.url)) a.href = it.url;
+          a.target = '_blank'; a.rel = 'noopener noreferrer';
+          if (it.img) { const im = el('img'); im.src = it.img; im.alt = it.title; a.appendChild(im); }
+          a.appendChild(el('span', '', it.title));
+          list.appendChild(a);
+        });
+        box.append(list, el('small', '', card.type === 'wiki' ? 'Fonte: Wikipedia' : 'Fonte: Google News'));
+      }
+      return box;
+    }
+
     function appendAiMessage(entry, targetNode = null) {
       const a = targetNode || document.createElement('div'); a.className = 'msg ai'; a.innerHTML = '';
       const avatar = document.createElement('div'); avatar.className = 'ai-avatar'; avatar.innerHTML = '<img src="pragmatrix-logo-bianco.png" alt="Pragma" />';
       const col = document.createElement('div'); col.className = 'ai-col';
       const aBubble = document.createElement('div'); aBubble.className = 'bubble';
       if (entry.reply) renderFormattedReply(aBubble, entry.reply);
+      if (entry.card) aBubble.appendChild(renderCard(entry.card));
       let mediaObj = null;
       if (entry.videoSrc) { const v = document.createElement('video'); v.className = 'gen-img'; v.controls = true; v.playsInline = true; v.src = entry.videoSrc; aBubble.appendChild(v); mediaObj = { url: entry.videoSrc, filename: 'pragma-video.mp4' }; }
       if (entry.imageSrc) { const img = document.createElement('img'); img.className = 'gen-img'; img.alt = entry.text; img.src = entry.imageSrc; aBubble.appendChild(img); mediaObj = { url: entry.imageSrc, filename: 'pragma-image.png' }; }
@@ -3100,6 +3166,7 @@
         entry.reply = applyPragmaWidgetCommands(data.reply || '');
         entry.imageSrc = data.imageUrl || (data.image ? `data:${data.mimeType || 'image/png'};base64,${data.image}` : '');
         entry.svg = data.svg || '';
+        entry.card = data.card || null;
         entry.videoSrc = data.video ? `data:${data.mimeType || 'video/mp4'};base64,${data.video}` : '';
         if (data.sources?.length) entry.reply += '\n\nFonti:\n' + data.sources.map((x) => `${x.title}: ${x.uri}`).join('\n');
       } catch (err) {
@@ -3158,15 +3225,16 @@
       const chat = ensureActiveChat(text);
       const history = buildRecentHistory(chat);
       const prompt = `${buildRuntimeContext()}${buildUserProfileContext()}[WIDGET ATTIVI] ${widgets.map((w) => w.type).join(', ')}\n${history.map((m) => `${m.role}: ${m.content}`).join('\n')}\nuser: ${text}`;
-      let reply;
+      let reply, card = null;
       try {
         const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, live: true, type: 'chat' }) });
         const data = await res.json();
         if (!res.ok) throw new Error(data.error);
         reply = applyPragmaWidgetCommands(data.reply);
+        card = data.card || null;
       } catch (err) { console.error(err); reply = 'Non riesco a collegarmi, riprova tra poco.'; }
       if (run !== liveRun || !liveOn) return;
-      chat.entries.push({ text, type: 'chat', files: [], reply, imageSrc: '', svg: '' }); saveStore();
+      chat.entries.push({ text, type: 'chat', files: [], reply, card, imageSrc: '', svg: '' }); saveStore();
       document.getElementById('liveText').textContent = reply;
       const u = new SpeechSynthesisUtterance(reply.replace(/```[\s\S]*?```|https?:\S+|[*#`_]/g, ''));
       u.lang = I18N[getActiveLanguage()].htmlLang;
@@ -3176,6 +3244,12 @@
     }
     document.getElementById('orb').onclick = listen;
     document.getElementById('liveEnd').onclick = endLive;
+
+    const searchBox = document.getElementById('chatSearch');
+    const lens = document.querySelector('.chat-header svg');
+    lens.style.cursor = 'pointer';
+    lens.onclick = () => { searchBox.style.display = searchBox.style.display === 'block' ? 'none' : 'block'; searchBox.value = ''; renderChatHistory(); searchBox.focus(); };
+    searchBox.oninput = () => chatHistory.querySelectorAll('.history-item').forEach((item) => { item.style.display = item.textContent.toLowerCase().includes(searchBox.value.toLowerCase()) ? '' : 'none'; });
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

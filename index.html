@@ -136,7 +136,7 @@
 
     .drawer-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(10px); z-index: 18; opacity: 0; transition: opacity 0.25s var(--ease-spring);
+      backdrop-filter: blur(10px); z-index: 42; opacity: 0; transition: opacity 0.25s var(--ease-spring);
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
@@ -154,7 +154,7 @@
 
     .sidebar {
       width: 248px; padding: 12px 10px 12px 12px; display: flex; flex-direction: column; gap: 14px;
-      flex-shrink: 0; z-index: 20; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
+      flex-shrink: 0; z-index: 48; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
@@ -201,9 +201,9 @@
     .sub-pill-btn.active { border-color: rgba(255, 255, 255, 0.55); color: #fff; }
 
     .chat-card { flex: 1; padding: 18px 14px; display: flex; flex-direction: column; min-height: 0; }
-    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 2px; }
-    .chat-header span { font-size: 18px; font-weight: 700; color: #757982; }
-    .chat-header svg { width: 17px; height: 17px; color: #757982; }
+    .chat-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; padding: 0 2px; gap: 6px; }
+    .chat-header span.chat-title-lbl { font-size: 18px; font-weight: 700; color: #757982; }
+    .chat-header svg { width: 17px; height: 17px; color: #757982; flex-shrink: 0; }
 
     .chat-login-prompt {
       display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px; border-radius: 16px;
@@ -362,8 +362,12 @@
       display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px;
       border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
     }
+    .bird-loader.searching {
+      background: rgba(56, 217, 124, 0.09); border-color: rgba(56, 217, 124, 0.34);
+    }
     .bird-loader img { width: 22px; height: 22px; object-fit: contain; animation: wingFlap 0.72s ease-in-out infinite; }
     .bird-loader span { font-size: 11.5px; font-weight: 600; color: #c8cdd8; letter-spacing: 0.01em; }
+    .bird-loader.searching span { color: #9ef0be; }
 
     .code-box {
       margin: 10px 0; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16);
@@ -516,7 +520,7 @@
       border: 1px solid rgba(255,255,255,0.14); padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .popular-art strong { font-size: 12px; font-weight: 800; color: #fde047; line-height: 1.15; }
-    .popular-tags { display: flex; flex-wrap: gap: 4px; }
+    .popular-tags { display: flex; flex-wrap: wrap; gap: 4px; }
     .popular-tags i { font-style: normal; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     .popular-caption { font-size: 12px; font-weight: 600; color: #e2e5ec; margin-top: 8px; }
     .mode-footer {
@@ -526,7 +530,7 @@
     }
 
     .cookie-card {
-      position: fixed; right: 14px; bottom: 14px; width: 242px;
+      position: fixed; left: 14px; bottom: 14px; width: 242px;
       background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(20,22,26,0.78) 55%, rgba(13,14,17,0.88) 100%);
       backdrop-filter: blur(22px); border: 1px solid rgba(255,255,255,0.17); border-radius: 20px; padding: 18px 16px 14px;
       z-index: 40; box-shadow: var(--glass-card); transition: transform 0.3s var(--ease-spring), opacity 0.25s ease;
@@ -693,7 +697,21 @@
     .install-app-btn.visible { display: inline-flex; }
     .sync-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(56,217,124,0.16); color: #38d97c; border: 1px solid rgba(56,217,124,0.35); }
 
+    /* Mobile & tablet: sidebar nascosta (swipe dx) e widget nascosto (swipe sx) */
     @media (max-width: 1120px) {
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 286px);
+        background: rgba(18,19,23,0.96);
+        backdrop-filter: blur(24px);
+        transform: translateX(-106%);
+        padding-top: calc(12px + env(safe-area-inset-top));
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      .sidebar.open { transform: translateX(0); }
       .widget-panel {
         position: fixed;
         top: 0;
@@ -703,28 +721,19 @@
         padding: calc(12px + env(safe-area-inset-top)) 12px calc(64px + env(safe-area-inset-bottom)) 12px;
         background: rgba(18,19,23,0.96);
         backdrop-filter: blur(24px);
-        transform: translateX(104%);
+        transform: translateX(106%);
       }
       .widget-panel.open { transform: translateX(0); }
-    }
-
-    @media (max-width: 900px) {
-      .sidebar {
-        position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 272px);
-        background: rgba(18,19,23,0.92); backdrop-filter: blur(24px); transform: translateX(-104%);
-        padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom));
-      }
-      .sidebar.open { transform: translateX(0); }
       .mobile-toggle { display: inline-flex; }
       .main { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
       .mode-body { grid-template-columns: 1fr; }
       .gek-disclaimer { width: 100%; margin-left: 0; }
-      .cookie-card { left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
+      .cookie-card { left: 14px; right: 14px; bottom: calc(62px + env(safe-area-inset-bottom)); width: auto; }
     }
   </style>
 </head>
 <body>
-  <div class="drawer-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
+  <div class="drawer-backdrop" id="backdrop" onclick="closeDrawers()"></div>
   <div class="menu-backdrop" id="menuBackdrop" onclick="closeAllPopovers()"></div>
 
   <div class="menu-stage" id="menuStage">
@@ -842,7 +851,7 @@
 
     <div class="side-card chat-card">
       <div class="chat-header">
-        <span data-i18n="chatTitle">Chat</span>
+        <span class="chat-title-lbl" data-i18n="chatTitle">Chat</span>
         <span class="sync-badge" id="syncBadge">Locale</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </div>
@@ -946,26 +955,26 @@
   <aside class="widget-panel" id="widgetPanel" aria-label="Widget">
     <div class="widget-card-shell">
       <div class="widget-head">
-        <h2>Widget</h2>
+        <h2 data-i18n="widgetTitle">Widget</h2>
         <small id="widgetCountLabel">0 attivi</small>
       </div>
       <div class="widget-list" id="widgetList"></div>
     </div>
   </aside>
 
-  <button type="button" class="add-widget-fab" id="addWidgetBtn" onclick="openWidgetCatalog()">
+  <button type="button" class="add-widget-fab" id="addWidgetBtn" data-i18n="widgetAddBtn" onclick="openWidgetCatalog()">
     + Aggiungi Widget
   </button>
 
   <div class="modal-bg" id="widgetCatalogModal" onclick="if(event.target===this) closeWidgetCatalog()">
     <div class="modal-box">
       <div class="modal-head">
-        <h2>Aggiungi Widget</h2>
+        <h2 data-i18n="widgetCatalogTitle">Aggiungi Widget</h2>
         <button type="button" class="modal-close" onclick="closeWidgetCatalog()">×</button>
       </div>
       <div class="widget-catalog-grid" id="widgetCatalogGrid"></div>
       <div class="modal-actions">
-        <button type="button" class="submit" onclick="closeWidgetCatalog()">Chiudi</button>
+        <button type="button" class="submit" data-i18n="close" onclick="closeWidgetCatalog()">Chiudi</button>
       </div>
     </div>
   </div>
@@ -1212,6 +1221,7 @@
           "Da dove partiamo, {name}?"
         ],
         thinking: "Pragma sta battendo le ali...",
+        searchingWeb: "Ricerca sul web in corso",
         disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "I cookie permettono il corretto funzionamento del sito, aiutano a misurare l'uso e a migliorare l'esperienza.",
         accept: "Accetta",
@@ -1244,7 +1254,42 @@
         synthesisPrompt: "Sintetizza in 3 punti chiave",
         tablePrompt: "Crea una tabella comparativa strutturata",
         yearsSuffix: "anni",
-        notSet: "Non impostato"
+        notSet: "Non impostato",
+        widgetTitle: "Widget",
+        widgetAddBtn: "+ Aggiungi Widget",
+        widgetCatalogTitle: "Aggiungi Widget",
+        widgetActiveCount: "{n} attivi",
+        widgetUpdated: "Widget aggiornati.",
+        wClockTitle: "Orologio live",
+        wClockDesc: "Ora e data del dispositivo",
+        wNoteTitle: "Nota rapida",
+        wNoteDesc: "Appunti sincronizzati",
+        wPomodoroTitle: "Timer Focus",
+        wPomodoroDesc: "Conto alla rovescia 25m",
+        wCounterTitle: "Contatore",
+        wCounterDesc: "Incrementa / azzera",
+        wTodoTitle: "Checklist",
+        wTodoDesc: "Task veloci",
+        wCalcTitle: "Calcolatrice",
+        wCalcDesc: "Espressioni rapide",
+        wConverterTitle: "Convertitore",
+        wConverterDesc: "km ↔ mi, °C ↔ °F",
+        wQuoteTitle: "Focus Call",
+        wQuoteDesc: "Frase sintesi del giorno",
+        wQuoteDefault: "Sintetizza prima, esegui dopo.",
+        wStatusTitle: "Stato Pragma",
+        wStatusDesc: "Tier, modalità e sync",
+        wWorldclockTitle: "UTC / NY / Tokyo",
+        wWorldclockDesc: "Fusi orari principali",
+        startBtn: "Avvia",
+        pauseBtn: "Pausa",
+        resetBtn: "Reset",
+        todoPlaceholder: "+ Task e Invio",
+        calcPlaceholder: "Es. (120*3)/4",
+        calcError: "Errore",
+        installApp: "Installa App",
+        syncLocal: "Locale",
+        syncCloud: "Sync"
       },
       English: {
         htmlLang: "en",
@@ -1292,6 +1337,7 @@
           "Where do we start, {name}?"
         ],
         thinking: "Pragma is flapping its wings...",
+        searchingWeb: "Searching the web",
         disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Cookies enable this site to function correctly, help measure usage, and support marketing activities.",
         accept: "Accept",
@@ -1324,7 +1370,42 @@
         synthesisPrompt: "Summarize in 3 key points",
         tablePrompt: "Create a structured comparison table",
         yearsSuffix: "y/o",
-        notSet: "Not set"
+        notSet: "Not set",
+        widgetTitle: "Widgets",
+        widgetAddBtn: "+ Add Widget",
+        widgetCatalogTitle: "Add Widget",
+        widgetActiveCount: "{n} active",
+        widgetUpdated: "Widgets updated.",
+        wClockTitle: "Live clock",
+        wClockDesc: "Device time and date",
+        wNoteTitle: "Quick note",
+        wNoteDesc: "Synced notes",
+        wPomodoroTitle: "Focus timer",
+        wPomodoroDesc: "25m countdown",
+        wCounterTitle: "Counter",
+        wCounterDesc: "Increment / reset",
+        wTodoTitle: "Checklist",
+        wTodoDesc: "Quick tasks",
+        wCalcTitle: "Calculator",
+        wCalcDesc: "Quick expressions",
+        wConverterTitle: "Converter",
+        wConverterDesc: "km ↔ mi, °C ↔ °F",
+        wQuoteTitle: "Focus Call",
+        wQuoteDesc: "Daily synthesis quote",
+        wQuoteDefault: "Synthesize first, execute next.",
+        wStatusTitle: "Pragma status",
+        wStatusDesc: "Tier, mode & sync",
+        wWorldclockTitle: "UTC / NY / Tokyo",
+        wWorldclockDesc: "Main time zones",
+        startBtn: "Start",
+        pauseBtn: "Pause",
+        resetBtn: "Reset",
+        todoPlaceholder: "+ Task & Enter",
+        calcPlaceholder: "e.g. (120*3)/4",
+        calcError: "Error",
+        installApp: "Install App",
+        syncLocal: "Local",
+        syncCloud: "Sync"
       },
       Español: {
         htmlLang: "es",
@@ -1372,6 +1453,7 @@
           "¿Por dónde empezamos, {name}?"
         ],
         thinking: "Pragma está batiendo alas...",
+        searchingWeb: "Buscando en la web",
         disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Las cookies permiten que el sitio funcione correctamente y ayudan a medir su uso.",
         accept: "Aceptar",
@@ -1404,7 +1486,42 @@
         synthesisPrompt: "Resume en 3 puntos clave",
         tablePrompt: "Crea una tabla comparativa estructurada",
         yearsSuffix: "años",
-        notSet: "No definido"
+        notSet: "No definido",
+        widgetTitle: "Widgets",
+        widgetAddBtn: "+ Añadir Widget",
+        widgetCatalogTitle: "Añadir Widget",
+        widgetActiveCount: "{n} activos",
+        widgetUpdated: "Widgets actualizados.",
+        wClockTitle: "Reloj en vivo",
+        wClockDesc: "Hora y fecha del dispositivo",
+        wNoteTitle: "Nota rápida",
+        wNoteDesc: "Notas sincronizadas",
+        wPomodoroTitle: "Temporizador Focus",
+        wPomodoroDesc: "Cuenta atrás 25m",
+        wCounterTitle: "Contador",
+        wCounterDesc: "Incrementar / reiniciar",
+        wTodoTitle: "Checklist",
+        wTodoDesc: "Tareas rápidas",
+        wCalcTitle: "Calculadora",
+        wCalcDesc: "Expresiones rápidas",
+        wConverterTitle: "Convertidor",
+        wConverterDesc: "km ↔ mi, °C ↔ °F",
+        wQuoteTitle: "Focus Call",
+        wQuoteDesc: "Frase del día",
+        wQuoteDefault: "Sintetiza primero, ejecuta después.",
+        wStatusTitle: "Estado Pragma",
+        wStatusDesc: "Tier, modo y sync",
+        wWorldclockTitle: "UTC / NY / Tokio",
+        wWorldclockDesc: "Zonas horarias principales",
+        startBtn: "Iniciar",
+        pauseBtn: "Pausa",
+        resetBtn: "Reiniciar",
+        todoPlaceholder: "+ Tarea y Enter",
+        calcPlaceholder: "Ej. (120*3)/4",
+        calcError: "Error",
+        installApp: "Instalar App",
+        syncLocal: "Local",
+        syncCloud: "Sync"
       },
       Français: {
         htmlLang: "fr",
@@ -1452,6 +1569,7 @@
           "Par où commence-t-on, {name} ?"
         ],
         thinking: "Pragma bat des ailes...",
+        searchingWeb: "Recherche sur le web en cours",
         disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Les cookies assurent le bon fonctionnement du site et aident à mesurer l'audience.",
         accept: "Accepter",
@@ -1484,7 +1602,42 @@
         synthesisPrompt: "Résume en 3 points clés",
         tablePrompt: "Crée un tableau comparatif structuré",
         yearsSuffix: "ans",
-        notSet: "Non défini"
+        notSet: "Non défini",
+        widgetTitle: "Widgets",
+        widgetAddBtn: "+ Ajouter Widget",
+        widgetCatalogTitle: "Ajouter Widget",
+        widgetActiveCount: "{n} actifs",
+        widgetUpdated: "Widgets mis à jour.",
+        wClockTitle: "Horloge live",
+        wClockDesc: "Heure et date de l'appareil",
+        wNoteTitle: "Note rapide",
+        wNoteDesc: "Notes synchronisées",
+        wPomodoroTitle: "Minuteur Focus",
+        wPomodoroDesc: "Compte à rebours 25m",
+        wCounterTitle: "Compteur",
+        wCounterDesc: "Incrémenter / réinitialiser",
+        wTodoTitle: "Checklist",
+        wTodoDesc: "Tâches rapides",
+        wCalcTitle: "Calculatrice",
+        wCalcDesc: "Expressions rapides",
+        wConverterTitle: "Convertisseur",
+        wConverterDesc: "km ↔ mi, °C ↔ °F",
+        wQuoteTitle: "Focus Call",
+        wQuoteDesc: "Citation du jour",
+        wQuoteDefault: "Synthétiser d'abord, exécuter ensuite.",
+        wStatusTitle: "État Pragma",
+        wStatusDesc: "Tier, mode et sync",
+        wWorldclockTitle: "UTC / NY / Tokyo",
+        wWorldclockDesc: "Fuseaux horaires principaux",
+        startBtn: "Démarrer",
+        pauseBtn: "Pause",
+        resetBtn: "Réinitialiser",
+        todoPlaceholder: "+ Tâche et Entrée",
+        calcPlaceholder: "Ex. (120*3)/4",
+        calcError: "Erreur",
+        installApp: "Installer l'App",
+        syncLocal: "Local",
+        syncCloud: "Sync"
       },
       Deutsch: {
         htmlLang: "de",
@@ -1532,6 +1685,7 @@
           "Wo starten wir, {name}?"
         ],
         thinking: "Pragma schlägt mit den Flügeln...",
+        searchingWeb: "Websuche läuft",
         disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Cookies ermöglichen den Betrieb dieser Website und helfen bei der Messung der Nutzung.",
         accept: "Akzeptieren",
@@ -1564,7 +1718,42 @@
         synthesisPrompt: "Fasse in 3 Kernpunkten zusammen",
         tablePrompt: "Erstelle eine strukturierte Vergleichstabelle",
         yearsSuffix: "Jahre",
-        notSet: "Nicht festgelegt"
+        notSet: "Nicht festgelegt",
+        widgetTitle: "Widgets",
+        widgetAddBtn: "+ Widget hinzufügen",
+        widgetCatalogTitle: "Widget hinzufügen",
+        widgetActiveCount: "{n} aktiv",
+        widgetUpdated: "Widgets aktualisiert.",
+        wClockTitle: "Live-Uhr",
+        wClockDesc: "Gerätezeit und Datum",
+        wNoteTitle: "Schnellnotiz",
+        wNoteDesc: "Synchronisierte Notizen",
+        wPomodoroTitle: "Fokus-Timer",
+        wPomodoroDesc: "25m Countdown",
+        wCounterTitle: "Zähler",
+        wCounterDesc: "Erhöhen / Zurücksetzen",
+        wTodoTitle: "Checkliste",
+        wTodoDesc: "Schnelle Aufgaben",
+        wCalcTitle: "Rechner",
+        wCalcDesc: "Schnelle Ausdrücke",
+        wConverterTitle: "Umrechner",
+        wConverterDesc: "km ↔ mi, °C ↔ °F",
+        wQuoteTitle: "Focus Call",
+        wQuoteDesc: "Spruch des Tages",
+        wQuoteDefault: "Erst verdichten, dann ausführen.",
+        wStatusTitle: "Pragma-Status",
+        wStatusDesc: "Tier, Modus & Sync",
+        wWorldclockTitle: "UTC / NY / Tokio",
+        wWorldclockDesc: "Wichtige Zeitzonen",
+        startBtn: "Start",
+        pauseBtn: "Pause",
+        resetBtn: "Reset",
+        todoPlaceholder: "+ Aufgabe & Enter",
+        calcPlaceholder: "z.B. (120*3)/4",
+        calcError: "Fehler",
+        installApp: "App installieren",
+        syncLocal: "Lokal",
+        syncCloud: "Sync"
       }
     };
 
@@ -1604,16 +1793,16 @@
 
     const WIDGETS_KEY = "pragmatrix_widgets_v1";
     const WIDGET_CATALOG = [
-      { type: "clock", title: "Orologio live", desc: "Ora e data del dispositivo" },
-      { type: "note", title: "Nota rapida", desc: "Appunti sincronizzati" },
-      { type: "pomodoro", title: "Timer Focus", desc: "Conto alla rovescia 25m" },
-      { type: "counter", title: "Contatore", desc: "Incrementa / azzera" },
-      { type: "todo", title: "Checklist", desc: "Task veloci" },
-      { type: "calc", title: "Calcolatrice", desc: "Espressioni rapide" },
-      { type: "converter", title: "Convertitore", desc: "km ↔ mi, °C ↔ °F" },
-      { type: "quote", title: "Focus Call", desc: "Frase sintesi del giorno" },
-      { type: "status", title: "Stato Pragma", desc: "Tier, modalità e sync" },
-      { type: "worldclock", title: "UTC / NY / Tokyo", desc: "Fusi orari principali" }
+      { type: "clock", titleKey: "wClockTitle", descKey: "wClockDesc" },
+      { type: "note", titleKey: "wNoteTitle", descKey: "wNoteDesc" },
+      { type: "pomodoro", titleKey: "wPomodoroTitle", descKey: "wPomodoroDesc" },
+      { type: "counter", titleKey: "wCounterTitle", descKey: "wCounterDesc" },
+      { type: "todo", titleKey: "wTodoTitle", descKey: "wTodoDesc" },
+      { type: "calc", titleKey: "wCalcTitle", descKey: "wCalcDesc" },
+      { type: "converter", titleKey: "wConverterTitle", descKey: "wConverterDesc" },
+      { type: "quote", titleKey: "wQuoteTitle", descKey: "wQuoteDesc" },
+      { type: "status", titleKey: "wStatusTitle", descKey: "wStatusDesc" },
+      { type: "worldclock", titleKey: "wWorldclockTitle", descKey: "wWorldclockDesc" }
     ];
 
     let widgets = (() => {
@@ -1622,8 +1811,8 @@
         if (Array.isArray(p) && p.length) return p;
       } catch (_) {}
       return [
-        { id: "w_clock", type: "clock", title: "Orologio live" },
-        { id: "w_note", type: "note", title: "Nota rapida", content: "" }
+        { id: "w_clock", type: "clock", titleKey: "wClockTitle" },
+        { id: "w_note", type: "note", titleKey: "wNoteTitle", content: "" }
       ];
     })();
 
@@ -1673,19 +1862,34 @@
       if (syncCloud) scheduleCloudSync();
     }
 
+    function getWidgetTitle(w) {
+      if (w.titleKey) return t(w.titleKey);
+      return w.title || t("widgetTitle");
+    }
+
     function openWidgetCatalog() {
       const grid = document.getElementById("widgetCatalogGrid");
       if (!grid) return;
       grid.innerHTML = WIDGET_CATALOG.map((w) =>
-        `<button type="button" class="widget-catalog-btn" onclick="addWidget('${w.type}')"><strong>${w.title}</strong><br><small>${w.desc}</small></button>`
+        `<button type="button" class="widget-catalog-btn" onclick="addWidget('${w.type}')"><strong>${escapeHtml(t(w.titleKey))}</strong><br><small>${escapeHtml(t(w.descKey))}</small></button>`
       ).join("");
       document.getElementById("widgetCatalogModal")?.classList.add("open");
     }
     function closeWidgetCatalog() { document.getElementById("widgetCatalogModal")?.classList.remove("open"); }
 
     function addWidget(type, title = "", content = "") {
-      const meta = WIDGET_CATALOG.find((w) => w.type === type) || { title: "Widget" };
-      widgets.unshift({ id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), type, title: title || meta.title, content, count: 0, seconds: 1500, running: false, todos: [] });
+      const meta = WIDGET_CATALOG.find((w) => w.type === type) || { titleKey: "widgetTitle" };
+      widgets.unshift({
+        id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5),
+        type,
+        titleKey: meta.titleKey,
+        title: title || "",
+        content,
+        count: 0,
+        seconds: 1500,
+        running: false,
+        todos: []
+      });
       saveWidgets(true);
       renderWidgets();
       closeWidgetCatalog();
@@ -1695,43 +1899,44 @@
     function stepCounter(id, d, reset = false) { const w = widgets.find((x) => x.id === id); if (!w) return; w.count = reset ? 0 : (w.count || 0) + d; saveWidgets(true); renderWidgets(); }
     function togglePomodoro(id) { const w = widgets.find((x) => x.id === id); if (w) { w.running = !w.running; renderWidgets(); } }
     function resetPomodoro(id) { const w = widgets.find((x) => x.id === id); if (w) { w.running = false; w.seconds = 1500; saveWidgets(true); renderWidgets(); } }
-    function addTodo(id, txt) { const t = txt.trim(); const w = widgets.find((x) => x.id === id); if (!t || !w) return; w.todos = w.todos || []; w.todos.push({ text: t, done: false }); saveWidgets(true); renderWidgets(); }
+    function addTodo(id, txt) { const val = txt.trim(); const w = widgets.find((x) => x.id === id); if (!val || !w) return; w.todos = w.todos || []; w.todos.push({ text: val, done: false }); saveWidgets(true); renderWidgets(); }
     function toggleTodo(id, i) { const w = widgets.find((x) => x.id === id); if (w?.todos?.[i]) { w.todos[i].done = !w.todos[i].done; saveWidgets(true); renderWidgets(); } }
-    function evalCalc(id, expr) { const w = widgets.find((x) => x.id === id); if (!w) return; try { w.content = "= " + Function('"use strict";return (' + expr.replace(/[^0-9+\-*/().\s]/g, "") + ")")(); } catch (_) { w.content = "Errore"; } renderWidgets(); }
+    function evalCalc(id, expr) { const w = widgets.find((x) => x.id === id); if (!w) return; try { w.content = "= " + Function('"use strict";return (' + expr.replace(/[^0-9+\-*/().\s]/g, "") + ")")(); } catch (_) { w.content = t("calcError"); } renderWidgets(); }
     function convertUnit(id, raw) { const n = parseFloat(raw); const w = widgets.find((x) => x.id === id); if (!w || Number.isNaN(n)) return; w.content = `${n} km = ${(n * 0.621371).toFixed(2)} mi · ${n}°C = ${(n * 1.8 + 32).toFixed(1)}°F`; renderWidgets(); }
 
     function renderWidgets() {
       const list = document.getElementById("widgetList");
       const lbl = document.getElementById("widgetCountLabel");
       if (!list) return;
-      if (lbl) lbl.textContent = `${widgets.length} attivi`;
+      if (lbl) lbl.textContent = t("widgetActiveCount").replace("{n}", String(widgets.length));
       list.innerHTML = widgets.map((w) => {
         let body = "";
         if (w.type === "clock") body = `<div class="widget-value" data-clock-id="${w.id}">--:--:--</div><div class="widget-sub" data-date-id="${w.id}"></div>`;
         else if (w.type === "worldclock") body = `<div class="widget-sub" data-world-id="${w.id}"></div>`;
-        else if (w.type === "note") body = `<textarea class="widget-textarea" onchange="updateWidgetNote('${w.id}',this.value)">${w.content || ""}</textarea>`;
-        else if (w.type === "counter") body = `<div class="widget-value">${w.count || 0}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="stepCounter('${w.id}',1)">+1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',-1)">-1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',0,true)">Reset</button></div>`;
+        else if (w.type === "note") body = `<textarea class="widget-textarea" onchange="updateWidgetNote('${w.id}',this.value)">${escapeHtml(w.content || "")}</textarea>`;
+        else if (w.type === "counter") body = `<div class="widget-value">${w.count || 0}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="stepCounter('${w.id}',1)">+1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',-1)">-1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',0,true)">${escapeHtml(t("resetBtn"))}</button></div>`;
         else if (w.type === "pomodoro") {
           const s = w.seconds ?? 1500;
-          body = `<div class="widget-value">${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="togglePomodoro('${w.id}')">${w.running ? "Pausa" : "Avvia"}</button><button class="widget-mini-btn" onclick="resetPomodoro('${w.id}')">Reset</button></div>`;
+          body = `<div class="widget-value">${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="togglePomodoro('${w.id}')">${escapeHtml(w.running ? t("pauseBtn") : t("startBtn"))}</button><button class="widget-mini-btn" onclick="resetPomodoro('${w.id}')">${escapeHtml(t("resetBtn"))}</button></div>`;
         } else if (w.type === "todo") {
-          body = (w.todos || []).map((t, i) => `<div class="widget-sub" style="cursor:pointer;text-decoration:${t.done ? "line-through" : "none"}" onclick="toggleTodo('${w.id}',${i})">${t.done ? "☑" : "☐"} ${t.text}</div>`).join("") +
-            `<input class="widget-mini-input" placeholder="+ Task e Invio" onkeydown="if(event.key==='Enter'){addTodo('${w.id}',this.value);this.value='';}">`;
-        } else if (w.type === "calc") body = `<input class="widget-mini-input" placeholder="Es. (120*3)/4" onkeydown="if(event.key==='Enter')evalCalc('${w.id}',this.value)"><div class="widget-sub">${w.content || "= 0"}</div>`;
-        else if (w.type === "converter") body = `<input class="widget-mini-input" type="number" step="any" oninput="convertUnit('${w.id}',this.value)"><div class="widget-sub">${w.content || "10 km = 6.21 mi · 10°C = 50°F"}</div>`;
-        else if (w.type === "quote") body = `<div class="widget-sub">${w.content || "Sintetizza prima, esegui dopo."}</div>`;
+          body = (w.todos || []).map((item, i) => `<div class="widget-sub" style="cursor:pointer;text-decoration:${item.done ? "line-through" : "none"}" onclick="toggleTodo('${w.id}',${i})">${item.done ? "☑" : "☐"} ${escapeHtml(item.text)}</div>`).join("") +
+            `<input class="widget-mini-input" placeholder="${escapeHtml(t("todoPlaceholder"))}" onkeydown="if(event.key==='Enter'){addTodo('${w.id}',this.value);this.value='';}">`;
+        } else if (w.type === "calc") body = `<input class="widget-mini-input" placeholder="${escapeHtml(t("calcPlaceholder"))}" onkeydown="if(event.key==='Enter')evalCalc('${w.id}',this.value)"><div class="widget-sub">${escapeHtml(w.content || "= 0")}</div>`;
+        else if (w.type === "converter") body = `<input class="widget-mini-input" type="number" step="any" oninput="convertUnit('${w.id}',this.value)"><div class="widget-sub">${escapeHtml(w.content || "10 km = 6.21 mi · 10°C = 50°F")}</div>`;
+        else if (w.type === "quote") body = `<div class="widget-sub">${escapeHtml(w.content || t("wQuoteDefault"))}</div>`;
         else body = `<div class="widget-sub">Pragma 1.6 · ${typeof currentTier !== "undefined" ? currentTier : "Medium"}</div>`;
-        return `<div class="widget-item"><div class="widget-item-top"><strong>${w.title}</strong><button class="widget-remove-btn" onclick="removeWidget('${w.id}')">×</button></div>${body}</div>`;
+        return `<div class="widget-item"><div class="widget-item-top"><strong>${escapeHtml(getWidgetTitle(w))}</strong><button class="widget-remove-btn" onclick="removeWidget('${w.id}')">×</button></div>${body}</div>`;
       }).join("");
       tickClocks();
     }
 
     function tickClocks() {
       const now = new Date();
-      document.querySelectorAll("[data-clock-id]").forEach((el) => (el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })));
-      document.querySelectorAll("[data-date-id]").forEach((el) => (el.textContent = now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })));
+      const loc = I18N[getActiveLanguage()]?.htmlLang || "it-IT";
+      document.querySelectorAll("[data-clock-id]").forEach((el) => (el.textContent = now.toLocaleTimeString(loc, { hour: "2-digit", minute: "2-digit", second: "2-digit" })));
+      document.querySelectorAll("[data-date-id]").forEach((el) => (el.textContent = now.toLocaleDateString(loc, { weekday: "short", day: "numeric", month: "short" })));
       document.querySelectorAll("[data-world-id]").forEach((el) => {
-        const f = (tz) => now.toLocaleTimeString([], { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+        const f = (tz) => now.toLocaleTimeString(loc, { timeZone: tz, hour: "2-digit", minute: "2-digit" });
         el.textContent = `UTC ${f("UTC")} · NY ${f("America/New_York")} · TYO ${f("Asia/Tokyo")}`;
       });
     }
@@ -1750,12 +1955,18 @@
         try {
           const cmd = JSON.parse(m[1].trim());
           if (cmd.action === "add") addWidget(cmd.type || "note", cmd.title || "", cmd.content || "");
-          else if (cmd.action === "remove" && cmd.title) { widgets = widgets.filter((w) => !w.title.toLowerCase().includes(String(cmd.title).toLowerCase())); saveWidgets(true); renderWidgets(); }
+          else if (cmd.action === "remove" && cmd.title) { widgets = widgets.filter((w) => !getWidgetTitle(w).toLowerCase().includes(String(cmd.title).toLowerCase())); saveWidgets(true); renderWidgets(); }
           else if (cmd.action === "update_note") { const n = widgets.find((w) => w.type === "note"); if (n) { n.content = String(cmd.content || ""); saveWidgets(true); renderWidgets(); } }
           else if (cmd.action === "set_counter") { const c = widgets.find((w) => w.type === "counter"); if (c) { c.count = Number(cmd.value || 0); saveWidgets(true); renderWidgets(); } }
         } catch (_) {}
       }
-      return cleaned || "Widget aggiornati.";
+      return cleaned || t("widgetUpdated");
+    }
+
+    function closeDrawers() {
+      document.getElementById("sidebar")?.classList.remove("open");
+      document.getElementById("widgetPanel")?.classList.remove("open");
+      document.getElementById("backdrop")?.classList.remove("open");
     }
 
     (() => {
@@ -1765,12 +1976,26 @@
         if (window.innerWidth > 1120 || !e.changedTouches?.[0]) return;
         const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
         if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
-        const panel = document.getElementById("widgetPanel");
+        const sb = document.getElementById("sidebar");
+        const wp = document.getElementById("widgetPanel");
         const bd = document.getElementById("backdrop");
-        if (dx < 0 && sx > window.innerWidth * 0.45) { panel?.classList.add("open"); bd?.classList.add("open"); }
-        else if (dx > 0 && panel?.classList.contains("open")) { panel.classList.remove("open"); bd?.classList.remove("open"); }
+        if (dx > 0 && sx < window.innerWidth * 0.35 && !wp?.classList.contains("open")) {
+          sb?.classList.add("open"); bd?.classList.add("open");
+        } else if (dx < 0 && sb?.classList.contains("open")) {
+          sb.classList.remove("open"); bd?.classList.remove("open");
+        } else if (dx < 0 && sx > window.innerWidth * 0.65 && !sb?.classList.contains("open")) {
+          wp?.classList.add("open"); bd?.classList.add("open");
+        } else if (dx > 0 && wp?.classList.contains("open")) {
+          wp.classList.remove("open"); bd?.classList.remove("open");
+        }
       }, { passive: true });
     })();
+
+    function updateSyncBadge() {
+      const b = document.getElementById("syncBadge");
+      if (!b) return;
+      b.textContent = (window.pmSupabase && window.pmCurrentUser) ? t("syncCloud") : t("syncLocal");
+    }
 
     function scheduleCloudSync() {
       if (!window.pmSupabase || !window.pmCurrentUser) return;
@@ -1794,8 +2019,7 @@
       const { error } = await sb.from("user_chats").upsert(payload, { onConflict: "user_id" });
       if (!error) {
         lastCloudUpdatedAt = payload.updated_at;
-        const b = document.getElementById("syncBadge");
-        if (b) b.textContent = "Sync";
+        updateSyncBadge();
       }
     }
 
@@ -1817,8 +2041,7 @@
         try { localStorage.setItem(WIDGETS_KEY, JSON.stringify(widgets)); } catch (_) {}
         renderWidgets();
       }
-      const b = document.getElementById("syncBadge");
-      if (b) b.textContent = "Sync";
+      updateSyncBadge();
     }
 
     function startCloudPolling() {
@@ -1829,8 +2052,6 @@
     function stopCloudPolling() {
       clearInterval(cloudPollTimer);
     }
-
-    renderWidgets();
 
     function normalizeLanguage(rawLang) {
       const v = String(rawLang || '').trim().toLowerCase();
@@ -1909,10 +2130,14 @@
 
       input.placeholder = dict.placeholder;
       document.getElementById('modeLabel').textContent = formatModeLabel(currentMode);
+      const installBtn = document.getElementById('installAppBtn');
+      if (installBtn) installBtn.textContent = dict.installApp;
 
       if (!isUserLoggedIn()) {
         document.getElementById('topAccountLabel').textContent = dict.loginTop;
       }
+      updateSyncBadge();
+      renderWidgets();
       updateHeroPhrase(false);
     }
 
@@ -2448,8 +2673,8 @@
       recognition.interimResults = false;
       voiceBtn.classList.add('recording');
       recognition.onresult = (e) => {
-        const t = e.results?.[0]?.[0]?.transcript || '';
-        if (t) { input.value = (input.value + ' ' + t).trim(); updateSendState(); }
+        const tr = e.results?.[0]?.[0]?.transcript || '';
+        if (tr) { input.value = (input.value + ' ' + tr).trim(); updateSendState(); }
       };
       recognition.onend = () => { voiceBtn.classList.remove('recording'); recognition = null; };
       recognition.onerror = () => { voiceBtn.classList.remove('recording'); recognition = null; };
@@ -2460,8 +2685,9 @@
       const sb = document.getElementById('sidebar');
       const bd = document.getElementById('backdrop');
       const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      document.getElementById('widgetPanel')?.classList.remove('open');
       sb.classList.toggle('open', open);
-      bd.classList.toggle('open', open);
+      bd.classList.toggle('open', open || document.getElementById('widgetPanel')?.classList.contains('open'));
     }
 
     function toggleSubMenu(id) {
@@ -2505,7 +2731,7 @@
       document.getElementById('subEnhanced').classList.toggle('active', mode === 'Enhanced Chat');
       document.getElementById('subDeep').classList.toggle('active', mode === 'Deep Synthesis');
       document.getElementById('subWorkflow').classList.toggle('active', mode === 'Workflow Exec');
-      toggleSidebar(false);
+      closeDrawers();
     }
 
     function selectModeTile(tileKey, modeName, reqType) {
@@ -2524,13 +2750,44 @@
 
     function wantsImageGeneration(text) {
       if (forcedRequestType === 'image') return true;
-      const t = text.toLowerCase().trim();
-      if (t.startsWith('/img ')) return true;
-      return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(t)
-        || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(t);
+      const tr = text.toLowerCase().trim();
+      if (tr.startsWith('/img ')) return true;
+      return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(tr)
+        || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(tr);
     }
+
+    function wantsWebSearch(text) {
+      const tr = String(text || '').toLowerCase().trim();
+      if (tr.startsWith('/web ') || tr.startsWith('/search ')) return true;
+      return /\b(cerca|ricerca|search|google|notizie|news|meteo|weather|prezzo|quotazione|borsa|risultati|classifica|oggi|2025|2026|ultimo|ultima|attualit[àa]|chi ha vinto|dove si trova|cos['’]?[èe])\b/.test(tr);
+    }
+
     function isIdentityQuestion(text) {
       return /\b(chi sei|come ti chiami|che modello sei|ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text);
+    }
+
+    async function fetchClientWebFallback(query) {
+      const q = encodeURIComponent(query.trim());
+      const langCode = (I18N[getActiveLanguage()]?.htmlLang || 'it');
+      const snippets = [];
+      try {
+        const res = await fetch(`https://${langCode}.wikipedia.org/w/api.php?action=query&list=search&srsearch=${q}&utf8=1&format=json&origin=*&srlimit=3`);
+        if (res.ok) {
+          const j = await res.json();
+          (j?.query?.search || []).forEach((item) => {
+            const clean = String(item.snippet || '').replace(/<[^>]+>/g, '');
+            snippets.push(`- [Wikipedia] ${item.title}: ${clean}`);
+          });
+        }
+      } catch (_) {}
+      try {
+        const res = await fetch(`https://api.duckduckgo.com/?q=${q}&format=json&no_html=1&skip_disambig=1`);
+        if (res.ok) {
+          const j = await res.json();
+          if (j?.AbstractText) snippets.push(`- [DuckDuckGo] ${j.Heading || query}: ${j.AbstractText}`);
+        }
+      } catch (_) {}
+      return snippets.join('\n');
     }
 
     function ensureActiveChat(firstTitle) {
@@ -2589,7 +2846,7 @@
       activeChatId = chat.id; saveStore(false); renderChatHistory();
       hero.classList.add('hidden'); messages.classList.add('active'); messages.innerHTML = '';
       chat.entries.forEach((entry) => { appendUserBubble(entry.text, entry.files || []); appendAiMessage(entry); });
-      toggleSidebar(false); scrollArea.scrollTop = scrollArea.scrollHeight;
+      closeDrawers(); scrollArea.scrollTop = scrollArea.scrollHeight;
     }
 
     function startNewChat(e) {
@@ -2597,7 +2854,7 @@
       activeChatId = null; messages.innerHTML = ''; messages.classList.remove('active'); hero.classList.remove('hidden');
       heroPhraseIndex = (heroPhraseIndex + 1) % 4;
       updateHeroPhrase(true);
-      renderChatHistory(); toggleSidebar(false);
+      renderChatHistory(); closeDrawers();
     }
 
     function handleFormSubmit(e) {
@@ -2605,15 +2862,15 @@
       const rawText = input.value.trim();
       if (!rawText && attachments.length === 0) return false;
       const isImgReq = wantsImageGeneration(rawText);
-      const cleanPrompt = rawText.toLowerCase().startsWith('/img ') ? rawText.slice(5).trim() : rawText;
-      sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments]);
+      const cleanPrompt = rawText.replace(/^\/(img|web|search)\s+/i, '').trim();
+      sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments], false, null, null, wantsWebSearch(rawText));
       return false;
     }
 
     function quickSend(text, forcedType = null) {
-      toggleSidebar(false);
+      closeDrawers();
       const reqType = forcedType || (wantsImageGeneration(text) ? 'image' : 'chat');
-      sendMsg(text, reqType, []);
+      sendMsg(text, reqType, [], false, null, null, wantsWebSearch(text));
     }
 
     function buildActionBar(getCopyText, getMediaUrl, onRegenerate) {
@@ -2662,7 +2919,7 @@
       if (entry.imageSrc) { const img = document.createElement('img'); img.className = 'gen-img'; img.alt = entry.text; img.src = entry.imageSrc; aBubble.appendChild(img); mediaObj = { url: entry.imageSrc, filename: 'pragma-image.png' }; }
       else if (entry.svg && /<svg[\s\S]*<\/svg>/i.test(entry.svg)) { const wrap = document.createElement('div'); wrap.className = 'gen-svg-wrap'; wrap.innerHTML = entry.svg; aBubble.appendChild(wrap); const blob = new Blob([entry.svg], { type: 'image/svg+xml' }); mediaObj = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' }; }
       else if (!entry.reply) aBubble.textContent = 'Nessuna risposta.';
-      const actions = buildActionBar(() => entry.reply || '', () => mediaObj, () => sendMsg(entry.text, entry.type, entry.files || [], true, entry, a));
+      const actions = buildActionBar(() => entry.reply || '', () => mediaObj, () => sendMsg(entry.text, entry.type, entry.files || [], true, entry, a, wantsWebSearch(entry.text)));
       col.append(aBubble, actions); a.append(avatar, col);
       if (!targetNode) messages.appendChild(a);
     }
@@ -2718,11 +2975,12 @@
       return `[PROFILO UTENTE]\n${parts.join(' | ')}\n[/PROFILO UTENTE]\n\n`;
     }
 
-    async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null) {
+    async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null, forceWebSearch = false) {
       const mode = currentMode;
       const tier = currentTier;
       const isFirstTurn = !activeChatId || !(chats.find((c) => c.id === activeChatId)?.entries.length);
       const chat = ensureActiveChat(text);
+      const doWebSearch = type === 'chat' && (forceWebSearch || wantsWebSearch(text));
 
       hero.classList.add('hidden'); messages.classList.add('active');
 
@@ -2736,13 +2994,14 @@
         chat.entries.push(entry); saveStore();
       }
 
+      const loaderLabel = doWebSearch ? t('searchingWeb') : t('thinking');
       const loaderHtml = `
         <div class="ai-avatar flapping"><img src="pragmatrix-logo-bianco.png" alt="Pragma" /></div>
         <div class="ai-col">
           <div class="bubble">
-            <div class="bird-loader">
+            <div class="bird-loader ${doWebSearch ? 'searching' : ''}">
               <img src="pragmatrix-logo-bianco.png" alt="Flapping" />
-              <span>${escapeHtml(t('thinking'))}</span>
+              <span>${escapeHtml(loaderLabel)}</span>
             </div>
           </div>
         </div>`;
@@ -2750,6 +3009,12 @@
       else { aiNode.innerHTML = loaderHtml; }
 
       scrollArea.scrollTop = scrollArea.scrollHeight;
+
+      let webContext = '';
+      if (doWebSearch) {
+        const snippets = await fetchClientWebFallback(text);
+        if (snippets) webContext = `[RISULTATI WEB RILEVATI]\n${snippets}\n[/RISULTATI WEB RILEVATI]\n\n`;
+      }
 
       const docContext = files.filter((f) => !f.isImg && f.textPreview).map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`).join('\n\n');
       const shouldInjectIdentity = isFirstTurn || isIdentityQuestion(text);
@@ -2759,7 +3024,7 @@
       const userCtx = buildUserProfileContext();
       const history = buildRecentHistory(chat, entry);
       const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]\n${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n` : '';
-      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
+      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${webContext}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
       const clientNow = new Date().toISOString();
 
@@ -2767,7 +3032,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};

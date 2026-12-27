@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gekpragmatrix.github.io/pragmatrix-demo/sitemap.xml

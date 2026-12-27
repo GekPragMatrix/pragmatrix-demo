@@ -1420,7 +1420,12 @@
       const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]\n` : '';
       const history = buildRecentHistory(chat, entry);
-      const finalPrompt = `${guardPrefix}${modeHint}${text}${docContext ? `\n\n${docContext}` : ''}`;
+      const historyBlock = history.length
+        ? `[CRONOLOGIA CONVERSAZIONE]\n${history
+            .map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`)
+            .join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n`
+        : '';
+      const finalPrompt = `${guardPrefix}${modeHint}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
 
       try {

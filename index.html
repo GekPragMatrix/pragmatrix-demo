@@ -775,6 +775,15 @@
       .add-widget-fab{top:calc(56px + env(safe-area-inset-top));bottom:auto;right:14px;height:30px;font-size:11px}
     }
     @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+    .live{position:fixed;inset:0;z-index:200;display:none;flex-direction:column;align-items:center;justify-content:center;gap:28px;padding:24px;text-align:center;background:rgba(8,12,28,.82);backdrop-filter:blur(34px) saturate(170%)}
+    .live.open{display:flex;animation:rise .5s var(--spring)}
+    .orb{width:200px;height:200px;border:0;cursor:pointer;border-radius:42% 58% 55% 45%/48% 45% 55% 52%;background:conic-gradient(from 0deg,#5c7cff,#38d9c8,#b58cff,#5c7cff);box-shadow:0 0 80px rgba(100,140,255,.55),inset 0 0 45px rgba(255,255,255,.55);animation:orb 9s linear infinite;transition:scale .4s var(--spring)}
+    .live[data-s="listen"] .orb{scale:1.1}.live[data-s="think"] .orb{animation-duration:2s}.live[data-s="speak"] .orb{animation:orb 4s linear infinite,talk .55s ease-in-out infinite alternate}
+    @keyframes orb{to{rotate:360deg;border-radius:55% 45% 42% 58%/52% 58% 42% 48%}}
+    @keyframes talk{to{scale:1.16}}
+    .live p{max-width:560px;min-height:3em;max-height:30vh;overflow:auto;line-height:1.6}
+    .frame{width:100%;height:380px;border:0;background:#fff}
   </style>
 </head>
 <body>
@@ -812,7 +821,7 @@
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13h-2V7.3l-8 1.1V18a3 3 0 1 1-2-2.83V18z"/></svg>
             <span data-i18n="tileMusic">Music</span>
           </button>
-          <button type="button" class="mode-tile" data-mode-key="Videos" onclick="selectModeTile('Videos', 'Workflow Exec', 'image')">
+          <button type="button" class="mode-tile" data-mode-key="Videos" onclick="selectModeTile('Videos', 'Workflow Exec', 'video')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.2l3.4-1.9A1 1 0 0 1 22 6.2v11.6a1 1 0 0 1-1.6.88L17 16.8V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
             <span data-i18n="tileVideos">Videos</span>
           </button>
@@ -865,6 +874,7 @@
           <span data-i18n="newChat">New Chat</span>
         </button>
 
+        <button type="button" class="pill-btn" onclick="startLive()">🎙️ <span>Live con Pragma</span></button>
         <button type="button" class="pill-btn" onclick="quickSend(t('mediaPrompt'), 'image')">
           <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 3l-1.8 2H4a2 2 0 0 0-2 2v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-3.2L15 3H9zm3 5a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9z"/></svg>
           <span data-i18n="aiMedia">AI Picture and Videos</span>
@@ -886,6 +896,7 @@
         </button>
         <div class="sub-menu" id="moreSub">
           <div class="sub-menu-inner">
+            <button type="button" class="sub-pill-btn" onclick="exportChat()">Esporta chat</button>
             <button type="button" class="sub-pill-btn active" id="subEnhanced" data-i18n="modeEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
             <button type="button" class="sub-pill-btn" id="subDeep" data-i18n="modeDeep" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
             <button type="button" class="sub-pill-btn" id="subWorkflow" data-i18n="modeWorkflow" onclick="setMode('Workflow Exec')">Workflow Exec</button>
@@ -1213,6 +1224,12 @@
     </div>
   </div>
 
+  <div class="live" id="live" role="dialog" aria-label="Chiamata con Pragma">
+    <strong id="liveState" aria-live="polite"></strong>
+    <button type="button" class="orb" id="orb" aria-label="Interrompi e parla"></button>
+    <p id="liveText"></p>
+    <button type="button" class="login-top" id="liveEnd">Chiudi chiamata</button>
+  </div>
   <script>
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
     const STORAGE_KEY = "pragmatrix_accounts_v1";
@@ -2000,7 +2017,10 @@
         cleaned = cleaned.replace(m[0], "").trim();
         try {
           const cmd = JSON.parse(m[1].trim());
-          if (cmd.action === "add") addWidget(cmd.type || "note", cmd.title || "", cmd.content || "");
+          if (cmd.action === "add_todo") { if (!widgets.some((w) => w.type === "todo")) addWidget("todo"); addTodo(widgets.find((w) => w.type === "todo").id, String(cmd.text || "")); }
+          else if (cmd.action === "timer") { addWidget("pomodoro"); Object.assign(widgets[0], { seconds: Math.max(1, Math.round(Number(cmd.minutes) * 60) || 1500), running: true }); renderWidgets(); }
+          else if (cmd.action === "remove" && cmd.type) { widgets = widgets.filter((w) => w.type !== cmd.type); saveWidgets(true); renderWidgets(); }
+          else if (cmd.action === "add") addWidget(cmd.type || "note", cmd.title || "", cmd.content || "");
           else if (cmd.action === "remove" && cmd.title) { widgets = widgets.filter((w) => !getWidgetTitle(w).toLowerCase().includes(String(cmd.title).toLowerCase())); saveWidgets(true); renderWidgets(); }
           else if (cmd.action === "update_note") { const n = widgets.find((w) => w.type === "note"); if (n) { n.content = String(cmd.content || ""); saveWidgets(true); renderWidgets(); } }
           else if (cmd.action === "set_counter") { const c = widgets.find((w) => w.type === "counter"); if (c) { c.count = Number(cmd.value || 0); saveWidgets(true); renderWidgets(); } }
@@ -2054,7 +2074,7 @@
       if (!sb || !user) return;
       const payload = {
         user_id: user.id,
-        chats: (typeof chats !== "undefined" ? chats : []).slice(0, 80),
+        chats: (typeof chats !== "undefined" ? chats : []).slice(0, 80).map((c) => ({ ...c, entries: c.entries.map((e) => ({ ...e, videoSrc: '', imageSrc: e.imageSrc?.length > 300000 ? '' : e.imageSrc })) })),
         profile: {
           name: currentUser?.name || user.user_metadata?.full_name || "",
           language: currentUser?.language || "Italiano",
@@ -2235,7 +2255,7 @@
       } else {
         store.activeUserId = null;
       }
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store, (k, v) => (k === 'videoSrc' || (k === 'imageSrc' && v.length > 300000) ? '' : v))); } catch (_) {}
       if (syncCloud) scheduleCloudSync();
     }
 
@@ -2629,7 +2649,12 @@
           copyBtn.textContent = 'Copiato';
           setTimeout(() => { copyBtn.textContent = 'Copia'; }, 1500);
         };
-        head.append(langSpan, copyBtn);
+        const tools = document.createElement('span');
+        const mk = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'code-copy-btn'; b.textContent = label; b.onclick = fn; tools.appendChild(b); };
+        mk('Scarica', () => { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([codeContent])); a.download = 'pragma.' + ({ javascript: 'js', python: 'py', code: 'txt' }[lang] || lang); a.click(); });
+        if (lang === 'html') mk('Anteprima', () => { const old = box.querySelector('iframe'); if (old) return old.remove(); const f = document.createElement('iframe'); f.className = 'frame'; f.setAttribute('sandbox', 'allow-scripts'); f.srcdoc = codeContent; box.appendChild(f); });
+        tools.appendChild(copyBtn);
+        head.append(langSpan, tools);
         const pre = document.createElement('pre');
         const codeEl = document.createElement('code'); codeEl.textContent = codeContent;
         pre.appendChild(codeEl); box.append(head, pre); container.appendChild(box);
@@ -2754,7 +2779,7 @@
 
     function selectModeTile(tileKey, modeName, reqType) {
       currentModeTile = tileKey;
-      forcedRequestType = reqType === 'image' ? 'image' : null;
+      forcedRequestType = reqType === 'chat' ? null : reqType;
       document.querySelectorAll('.mode-tile').forEach((btn) => btn.classList.toggle('active', btn.dataset.modeKey === tileKey));
       setMode(modeName);
       closeAllPopovers();
@@ -2766,8 +2791,14 @@
       if (!e.target.closest('.topbar') && !e.target.closest('#profileSideBox')) profileDropdown.classList.remove('open');
     });
 
+    function wantsVideo(text) {
+      if (forcedRequestType === 'video') return true;
+      return /^\/video |\b(crea|genera|fai|fammi|create|generate|make)\b.{0,20}\b(video|filmato|clip)\b/i.test(text);
+    }
+    function mediaType(text) { return wantsVideo(text) ? 'video' : wantsImageGeneration(text) ? 'image' : 'chat'; }
+
     function wantsImageGeneration(text) {
-      if (forcedRequestType === 'image') return true;
+      if (forcedRequestType) return forcedRequestType === 'image';
       const tr = text.toLowerCase().trim();
       if (tr.startsWith('/img ')) return true;
       return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(tr)
@@ -2879,15 +2910,14 @@
       if (e) { e.preventDefault(); e.stopPropagation(); }
       const rawText = input.value.trim();
       if (!rawText && attachments.length === 0) return false;
-      const isImgReq = wantsImageGeneration(rawText);
       const cleanPrompt = rawText.replace(/^\/(img|web|search)\s+/i, '').trim();
-      sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments], false, null, null, wantsWebSearch(rawText));
+      sendMsg(cleanPrompt || 'Analizza gli allegati', mediaType(rawText), [...attachments], false, null, null, wantsWebSearch(rawText));
       return false;
     }
 
     function quickSend(text, forcedType = null) {
       closeDrawers();
-      const reqType = forcedType || (wantsImageGeneration(text) ? 'image' : 'chat');
+      const reqType = forcedType || mediaType(text);
       sendMsg(text, reqType, [], false, null, null, wantsWebSearch(text));
     }
 
@@ -2934,6 +2964,7 @@
       const aBubble = document.createElement('div'); aBubble.className = 'bubble';
       if (entry.reply) renderFormattedReply(aBubble, entry.reply);
       let mediaObj = null;
+      if (entry.videoSrc) { const v = document.createElement('video'); v.className = 'gen-img'; v.controls = true; v.playsInline = true; v.src = entry.videoSrc; aBubble.appendChild(v); mediaObj = { url: entry.videoSrc, filename: 'pragma-video.mp4' }; }
       if (entry.imageSrc) { const img = document.createElement('img'); img.className = 'gen-img'; img.alt = entry.text; img.src = entry.imageSrc; aBubble.appendChild(img); mediaObj = { url: entry.imageSrc, filename: 'pragma-image.png' }; }
       else if (entry.svg && /<svg[\s\S]*<\/svg>/i.test(entry.svg)) { const wrap = document.createElement('div'); wrap.className = 'gen-svg-wrap'; const pic = new Image(); pic.alt = entry.text; pic.style.cssText = 'display:block;width:100%'; pic.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(entry.svg); wrap.appendChild(pic); aBubble.appendChild(wrap); const blob = new Blob([entry.svg], { type: 'image/svg+xml' }); mediaObj = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' }; }
       else if (!entry.reply) aBubble.textContent = 'Nessuna risposta.';
@@ -3036,7 +3067,7 @@
       scrollArea.scrollTop = scrollArea.scrollHeight;
 
       let webContext = '';
-      if (doWebSearch) {
+      if (false) {
         const snippets = await fetchClientWebFallback(text);
         if (snippets) webContext = `[RISULTATI WEB RILEVATI]\n${snippets}\n[/RISULTATI WEB RILEVATI]\n\n`;
       }
@@ -3049,7 +3080,7 @@
       const userCtx = buildUserProfileContext();
       const history = buildRecentHistory(chat, entry);
       const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]\n${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n` : '';
-      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${webContext}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
+      const finalPrompt = `[WIDGET ATTIVI] ${widgets.map((w) => w.type).join(', ')}\n${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${webContext}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
       const clientNow = new Date().toISOString();
 
@@ -3057,7 +3088,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
+          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};
@@ -3069,6 +3100,8 @@
         entry.reply = applyPragmaWidgetCommands(data.reply || '');
         entry.imageSrc = data.imageUrl || (data.image ? `data:${data.mimeType || 'image/png'};base64,${data.image}` : '');
         entry.svg = data.svg || '';
+        entry.videoSrc = data.video ? `data:${data.mimeType || 'video/mp4'};base64,${data.video}` : '';
+        if (data.sources?.length) entry.reply += '\n\nFonti:\n' + data.sources.map((x) => `${x.title}: ${x.uri}`).join('\n');
       } catch (err) {
         console.error(err);
         entry.reply = 'Non sono riuscito a collegarmi. Controlla la connessione e riprova con il tasto di rigenerazione.';
@@ -3088,6 +3121,61 @@
       el.style.setProperty('--mx', `${e.clientX - r.left}px`);
       el.style.setProperty('--my', `${e.clientY - r.top}px`);
     }, { passive: true });
+
+    function exportChat() {
+      const c = chats.find((x) => x.id === activeChatId);
+      if (!c) return alert('Apri prima una chat.');
+      const md = c.entries.map((e) => `**Tu:** ${e.text}\n\n**Pragma:** ${e.reply}`).join('\n\n');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'chat-pragma.md'; a.click();
+    }
+
+    // ===== MODALITA LIVE =====
+    let liveOn = false, liveRec = null, liveRun = 0;
+    const liveBox = document.getElementById('live');
+    function liveState(s, label) { liveBox.dataset.s = s; document.getElementById('liveState').textContent = label; }
+    function startLive() {
+      if (!(window.SpeechRecognition || window.webkitSpeechRecognition)) return alert('Il tuo browser non supporta il riconoscimento vocale. Prova con Chrome o Safari.');
+      closeDrawers(); liveOn = true; liveBox.classList.add('open'); document.getElementById('liveText').textContent = '';
+      speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+      listen();
+    }
+    function stopVoice() { liveRun++; if (liveRec) { liveRec.onend = liveRec.onresult = null; liveRec.abort(); liveRec = null; } speechSynthesis.cancel(); }
+    function endLive() { liveOn = false; stopVoice(); liveBox.classList.remove('open'); if (activeChatId) switchChat(activeChatId); }
+    function listen() {
+      if (!liveOn) return;
+      stopVoice();
+      const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+      let heard = '';
+      liveRec = new R(); liveRec.lang = I18N[getActiveLanguage()].htmlLang; liveRec.interimResults = true;
+      liveRec.onresult = (e) => { heard = [...e.results].map((r) => r[0].transcript).join(''); document.getElementById('liveText').textContent = heard; };
+      liveRec.onerror = (e) => { if (['not-allowed', 'service-not-allowed', 'audio-capture', 'network'].includes(e.error)) { liveRec.onend = null; liveState('idle', 'Microfono non disponibile. Controlla i permessi.'); } };
+      liveRec.onend = () => (heard.trim() ? answer(heard.trim()) : setTimeout(listen, 500));
+      liveState('listen', 'Ti ascolto'); liveRec.start();
+    }
+    async function answer(text) {
+      const run = ++liveRun;
+      liveState('think', 'Ci penso');
+      const chat = ensureActiveChat(text);
+      const history = buildRecentHistory(chat);
+      const prompt = `${buildRuntimeContext()}${buildUserProfileContext()}[WIDGET ATTIVI] ${widgets.map((w) => w.type).join(', ')}\n${history.map((m) => `${m.role}: ${m.content}`).join('\n')}\nuser: ${text}`;
+      let reply;
+      try {
+        const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, live: true, type: 'chat' }) });
+        const data = await res.json();
+        if (!res.ok) throw new Error(data.error);
+        reply = applyPragmaWidgetCommands(data.reply);
+      } catch (err) { console.error(err); reply = 'Non riesco a collegarmi, riprova tra poco.'; }
+      if (run !== liveRun || !liveOn) return;
+      chat.entries.push({ text, type: 'chat', files: [], reply, imageSrc: '', svg: '' }); saveStore();
+      document.getElementById('liveText').textContent = reply;
+      const u = new SpeechSynthesisUtterance(reply.replace(/```[\s\S]*?```|https?:\S+|[*#`_]/g, ''));
+      u.lang = I18N[getActiveLanguage()].htmlLang;
+      u.onend = u.onerror = () => { if (run === liveRun) listen(); };
+      liveState('speak', 'Pragma parla (tocca la sfera per interromperlo)');
+      speechSynthesis.speak(u);
+    }
+    document.getElementById('orb').onclick = listen;
+    document.getElementById('liveEnd').onclick = endLive;
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

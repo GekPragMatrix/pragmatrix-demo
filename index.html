@@ -71,18 +71,18 @@
       0%, 80%, 100% { transform: scale(0.65); opacity: 0.4; }
       40% { transform: scale(1.15); opacity: 1; }
     }
-    @keyframes menuPopCenter {
-      0% { opacity: 0; transform: translate(-50%, -38%) scale(0.9); }
-      68% { opacity: 1; transform: translate(-50%, -45.2%) scale(1.02); }
-      100% { opacity: 1; transform: translate(-50%, -44%) scale(1); }
+    @keyframes stagePopIn {
+      0% { opacity: 0; transform: translateY(18px) scale(0.92); }
+      68% { opacity: 1; transform: translateY(-3px) scale(1.02); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes tileStaggerIn {
       0% { opacity: 0; transform: translateY(12px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes shimmerSweep {
-      0% { transform: translateX(-150%) skewX(-18deg); }
-      100% { transform: translateX(260%) skewX(-18deg); }
+      0% { transform: translateX(-160%) skewX(-18deg); }
+      100% { transform: translateX(270%) skewX(-18deg); }
     }
     @keyframes greenPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(56, 217, 124, 0.75), 0 0 9px rgba(56, 217, 124, 0.85); transform: scale(1); }
@@ -105,18 +105,31 @@
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
-    /* BACKDROP LEGGERO (NON COPRE I POPOVER) */
+    /* BLUR DIETRO I MENU (z-index 90) */
     .menu-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 8, 0.42);
-      backdrop-filter: blur(5px);
-      -webkit-backdrop-filter: blur(5px);
-      z-index: 85;
+      background: rgba(6, 7, 10, 0.52);
+      backdrop-filter: blur(10px) saturate(130%);
+      -webkit-backdrop-filter: blur(10px) saturate(130%);
+      z-index: 90;
       animation: backdropFade 0.2s var(--ease-spring) both;
     }
     .menu-backdrop.open { display: block; }
+
+    /* STAGE CENTRALE SOPRA IL BLUR (z-index 100) */
+    .menu-stage {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      pointer-events: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .menu-stage.open { display: flex; }
 
     .sidebar {
       width: 248px;
@@ -468,26 +481,22 @@
     .tool-btn.recording { color: #38d97c; background: rgba(56,217,124,0.16); }
     .tool-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.14); margin: 0 2px; }
 
-    /* MENU CENTRATI, NITIDI E UN PO' PIÙ IN ALTO */
+    /* POPOVER DENTRO MENU-STAGE: SEMPRE NITIDI E CENTRATI */
     .mini-popover {
-      position: fixed;
-      left: 50%;
-      top: 44%;
-      transform: translate(-50%, -44%);
-      isolation: isolate;
-      width: min(260px, calc(100vw - 32px));
-      background: linear-gradient(170deg, rgba(32, 34, 40, 0.98) 0%, rgba(15, 16, 20, 0.99) 100%);
-      border: 1px solid rgba(255,255,255,0.24);
+      pointer-events: auto;
+      position: relative;
+      width: min(280px, 100%);
+      background: linear-gradient(170deg, rgba(34, 36, 43, 0.99) 0%, rgba(15, 16, 20, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26);
       border-radius: 22px;
-      padding: 10px;
+      padding: 12px;
       display: none;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 32px 72px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.26);
-      z-index: 95;
+      box-shadow: 0 36px 84px rgba(0,0,0,0.9), inset 0 1px 0 rgba(255,255,255,0.28);
     }
-    .mini-popover.open { display: flex; animation: menuPopCenter 0.34s var(--ease-spring) both; }
-    .mini-popover button { height: 36px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #e8eaef; font-size: 12.5px; font-weight: 600; padding: 0 14px; text-align: left; cursor: pointer; transition: transform 0.2s var(--ease-bounce), background 0.16s ease, border-color 0.16s ease; }
+    .mini-popover.open { display: flex; animation: stagePopIn 0.34s var(--ease-spring) both; }
+    .mini-popover button { height: 38px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.08); background: rgba(255,255,255,0.03); color: #e8eaef; font-size: 12.5px; font-weight: 600; padding: 0 14px; text-align: left; cursor: pointer; transition: transform 0.2s var(--ease-bounce), background 0.16s ease, border-color 0.16s ease; }
     .mini-popover button:hover { background: rgba(255,255,255,0.12); border-color: rgba(255,255,255,0.24); transform: translateX(3px); }
 
     .bottom-meta { display: flex; align-items: center; gap: 10px; margin-top: 9px; flex-wrap: wrap; position: relative; }
@@ -515,20 +524,16 @@
     .gek-disclaimer { font-size: 10.5px; font-weight: 500; color: #8c9099; margin-left: auto; }
 
     .pragma-popover {
-      position: fixed;
-      left: 50%;
-      top: 44%;
-      transform: translate(-50%, -44%);
-      isolation: isolate;
-      width: min(320px, calc(100vw - 32px));
-      background: linear-gradient(165deg, rgba(34, 36, 43, 0.98) 0%, rgba(18, 19, 23, 0.99) 48%, rgba(11, 12, 15, 1) 100%);
-      border: 1px solid rgba(255,255,255,0.24);
+      pointer-events: auto;
+      position: relative;
+      width: min(330px, 100%);
+      background: linear-gradient(165deg, rgba(36, 38, 46, 0.99) 0%, rgba(18, 19, 23, 1) 48%, rgba(11, 12, 15, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 32px 76px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.26);
+      box-shadow: 0 36px 84px rgba(0,0,0,0.92), inset 0 1px 0 rgba(255,255,255,0.28);
       display: none;
       overflow: hidden;
-      z-index: 95;
     }
     .pragma-popover::before {
       content: "";
@@ -538,7 +543,7 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
       pointer-events: none;
     }
-    .pragma-popover.open { display: block; animation: menuPopCenter 0.36s var(--ease-spring) both; }
+    .pragma-popover.open { display: block; animation: stagePopIn 0.36s var(--ease-spring) both; }
     .pragma-popover.open::before { animation: shimmerSweep 1.1s var(--ease-spring) 0.12s both; }
     .pragma-popover-title { font-size: 13px; font-weight: 800; color: #f2f4f8; padding: 2px 6px 12px; letter-spacing: -0.01em; }
     .tier-option {
@@ -568,20 +573,16 @@
     .tier-option small { font-size: 10.5px; opacity: 0.78; font-weight: 500; }
 
     .mode-popover {
-      position: fixed;
-      left: 50%;
-      top: 44%;
-      transform: translate(-50%, -44%);
-      isolation: isolate;
-      width: min(550px, calc(100vw - 28px));
-      background: linear-gradient(165deg, rgba(36, 38, 45, 0.98) 0%, rgba(20, 21, 25, 0.99) 45%, rgba(12, 13, 16, 1) 100%);
-      border: 1px solid rgba(255,255,255,0.24);
+      pointer-events: auto;
+      position: relative;
+      width: min(560px, 100%);
+      background: linear-gradient(165deg, rgba(38, 40, 48, 0.99) 0%, rgba(20, 21, 25, 1) 45%, rgba(12, 13, 16, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.26);
       border-radius: 28px;
       padding: 20px;
-      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 40px 92px rgba(0, 0, 0, 0.92), inset 0 1px 0 rgba(255,255,255,0.3);
       display: none;
       overflow: hidden;
-      z-index: 95;
     }
     .mode-popover::before {
       content: "";
@@ -591,7 +592,7 @@
       background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
       pointer-events: none;
     }
-    .mode-popover.open { display: block; animation: menuPopCenter 0.38s var(--ease-spring) both; }
+    .mode-popover.open { display: block; animation: stagePopIn 0.38s var(--ease-spring) both; }
     .mode-popover.open::before { animation: shimmerSweep 1.25s var(--ease-spring) 0.14s both; }
     .mode-head { font-size: 20px; font-weight: 700; color: #f5f6f8; margin-bottom: 14px; letter-spacing: -0.02em; }
     .mode-body { display: grid; grid-template-columns: 1fr 166px; gap: 14px; align-items: stretch; }
@@ -682,7 +683,7 @@
     .cookie-links { display: flex; justify-content: space-between; font-size: 10px; }
     .cookie-links a { color: #c4c8d0; text-decoration: underline; }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 100; }
+    .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.68); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 120; }
     .modal-bg.open { display: flex; animation: backdropFade 0.22s var(--ease-spring) both; }
     .modal-box { width: min(92vw, 340px); background: linear-gradient(165deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.94) 100%); border: 1px solid rgba(255,255,255,0.18); border-radius: 22px; padding: 24px; text-align: center; box-shadow: var(--glass-card); animation: msgIn 0.34s var(--ease-bounce) both; }
     .modal-box h2 { font-size: 18px; font-weight: 700; margin-bottom: 6px; }
@@ -704,6 +705,77 @@
 <body>
   <div class="drawer-backdrop" id="backdrop" onclick="toggleSidebar(false)"></div>
   <div class="menu-backdrop" id="menuBackdrop" onclick="closeAllPopovers()"></div>
+
+  <div class="menu-stage" id="menuStage">
+    <div class="mini-popover" id="miniPopover">
+      <button type="button" onclick="openFilePicker(); closeAllPopovers();">Allega file / doc</button>
+      <button type="button" onclick="toggleVoice(); closeAllPopovers();">Dettatura vocale</button>
+      <button type="button" onclick="startNewChat(); closeAllPopovers();">Nuova chat</button>
+    </div>
+
+    <div class="pragma-popover" id="pragmaPopover">
+      <div class="pragma-popover-title">Pragma 1.6 · Tier</div>
+      <button type="button" class="tier-option active" data-tier="Medium" onclick="setTier('Medium')">
+        <strong>Medium</strong>
+        <small>Equilibrio velocità e sintesi</small>
+      </button>
+      <button type="button" class="tier-option" data-tier="Pro" onclick="setTier('Pro')">
+        <strong>Pro</strong>
+        <small>Analisi più estesa e dettagliata</small>
+      </button>
+      <button type="button" class="tier-option" data-tier="Fast" onclick="setTier('Fast')">
+        <strong>Fast</strong>
+        <small>Risposte immediate a bassa latenza</small>
+      </button>
+    </div>
+
+    <div class="mode-popover" id="modePopover">
+      <div class="mode-head">Mode</div>
+      <div class="mode-body">
+        <div class="mode-grid">
+          <button type="button" class="mode-tile" data-mode-key="Music" onclick="selectModeTile('Music', 'Workflow Exec', 'chat')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13h-2V7.3l-8 1.1V18a3 3 0 1 1-2-2.83V18z"/></svg>
+            <span>Music</span>
+          </button>
+          <button type="button" class="mode-tile" data-mode-key="Videos" onclick="selectModeTile('Videos', 'Workflow Exec', 'image')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.2l3.4-1.9A1 1 0 0 1 22 6.2v11.6a1 1 0 0 1-1.6.88L17 16.8V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
+            <span>Videos</span>
+          </button>
+          <button type="button" class="mode-tile" data-mode-key="Codes" onclick="selectModeTile('Codes', 'Deep Synthesis', 'chat')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="m10 12-2 2 2 2M14 12l2 2-2 2"/></svg>
+            <span>Codes</span>
+          </button>
+          <button type="button" class="mode-tile" data-mode-key="Image" onclick="selectModeTile('Image', 'Enhanced Chat', 'image')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2 9h12l-3.6-4.8-2.7 3.4-1.9-2.2L6 18z"/></svg>
+            <span>Image</span>
+          </button>
+          <button type="button" class="mode-tile" data-mode-key="Slides" onclick="selectModeTile('Slides', 'Deep Synthesis', 'chat')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 4v10a2 2 0 0 1-2 2H8v-2h10V8h2z"/></svg>
+            <span>Slides</span>
+          </button>
+          <button type="button" class="mode-tile active" data-mode-key="Chat" onclick="selectModeTile('Chat', 'Enhanced Chat', 'chat')">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h8a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-3l-3.5 3v-3H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/></svg>
+            <span>Chat</span>
+          </button>
+        </div>
+
+        <button type="button" class="popular-card" onclick="quickSend('Scrivi una miniserie AI in 3 episodi con personaggi e colpi di scena'); closeAllPopovers();">
+          <div class="popular-label"><span>POPULAR</span><span>----</span></div>
+          <div class="popular-art">
+            <strong>AI STORY<br />GENERATOR</strong>
+            <div class="popular-tags">
+              <i>Romance</i><i>Detective</i><i>Adventure</i>
+            </div>
+          </div>
+          <div class="popular-caption">AI miniseries</div>
+        </button>
+      </div>
+      <div class="mode-footer">
+        <strong>Pragma 1.6</strong>
+        <span>Working</span>
+      </div>
+    </div>
+  </div>
 
   <aside class="sidebar" id="sidebar">
     <div class="side-card">
@@ -781,75 +853,6 @@
 
     <div class="composer" id="composerBox">
       <div class="attach-strip" id="attachStrip"></div>
-
-      <div class="mini-popover" id="miniPopover">
-        <button type="button" onclick="openFilePicker(); closeAllPopovers();">Allega file / doc</button>
-        <button type="button" onclick="toggleVoice(); closeAllPopovers();">Dettatura vocale</button>
-        <button type="button" onclick="startNewChat(); closeAllPopovers();">Nuova chat</button>
-      </div>
-
-      <div class="pragma-popover" id="pragmaPopover">
-        <div class="pragma-popover-title">Pragma 1.6 · Tier</div>
-        <button type="button" class="tier-option active" data-tier="Medium" onclick="setTier('Medium')">
-          <strong>Medium</strong>
-          <small>Equilibrio velocità e sintesi</small>
-        </button>
-        <button type="button" class="tier-option" data-tier="Pro" onclick="setTier('Pro')">
-          <strong>Pro</strong>
-          <small>Analisi più estesa e dettagliata</small>
-        </button>
-        <button type="button" class="tier-option" data-tier="Fast" onclick="setTier('Fast')">
-          <strong>Fast</strong>
-          <small>Risposte immediate a bassa latenza</small>
-        </button>
-      </div>
-
-      <div class="mode-popover" id="modePopover">
-        <div class="mode-head">Mode</div>
-        <div class="mode-body">
-          <div class="mode-grid">
-            <button type="button" class="mode-tile" data-mode-key="Music" onclick="selectModeTile('Music', 'Workflow Exec', 'chat')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13h-2V7.3l-8 1.1V18a3 3 0 1 1-2-2.83V18z"/></svg>
-              <span>Music</span>
-            </button>
-            <button type="button" class="mode-tile" data-mode-key="Videos" onclick="selectModeTile('Videos', 'Workflow Exec', 'image')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.2l3.4-1.9A1 1 0 0 1 22 6.2v11.6a1 1 0 0 1-1.6.88L17 16.8V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
-              <span>Videos</span>
-            </button>
-            <button type="button" class="mode-tile" data-mode-key="Codes" onclick="selectModeTile('Codes', 'Deep Synthesis', 'chat')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="m10 12-2 2 2 2M14 12l2 2-2 2"/></svg>
-              <span>Codes</span>
-            </button>
-            <button type="button" class="mode-tile" data-mode-key="Image" onclick="selectModeTile('Image', 'Enhanced Chat', 'image')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2 9h12l-3.6-4.8-2.7 3.4-1.9-2.2L6 18z"/></svg>
-              <span>Image</span>
-            </button>
-            <button type="button" class="mode-tile" data-mode-key="Slides" onclick="selectModeTile('Slides', 'Deep Synthesis', 'chat')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 4v10a2 2 0 0 1-2 2H8v-2h10V8h2z"/></svg>
-              <span>Slides</span>
-            </button>
-            <button type="button" class="mode-tile active" data-mode-key="Chat" onclick="selectModeTile('Chat', 'Enhanced Chat', 'chat')">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h8a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-3l-3.5 3v-3H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/></svg>
-              <span>Chat</span>
-            </button>
-          </div>
-
-          <button type="button" class="popular-card" onclick="quickSend('Scrivi una miniserie AI in 3 episodi con personaggi e colpi di scena'); closeAllPopovers();">
-            <div class="popular-label"><span>POPULAR</span><span>----</span></div>
-            <div class="popular-art">
-              <strong>AI STORY<br />GENERATOR</strong>
-              <div class="popular-tags">
-                <i>Romance</i><i>Detective</i><i>Adventure</i>
-              </div>
-            </div>
-            <div class="popular-caption">AI miniseries</div>
-          </button>
-        </div>
-        <div class="mode-footer">
-          <strong>Pragma 1.6</strong>
-          <span>Working</span>
-        </div>
-      </div>
 
       <div class="prompt-row">
         <form class="prompt-input-wrap" id="promptForm" action="javascript:void(0)" onsubmit="return handleFormSubmit(event)">
@@ -929,6 +932,7 @@
     const chatHistory = document.getElementById('chatHistory');
     const scrollArea = document.getElementById('scrollArea');
     const menuBackdrop = document.getElementById('menuBackdrop');
+    const menuStage = document.getElementById('menuStage');
 
     let attachments = [];
     let recognition = null;
@@ -1016,13 +1020,9 @@
 
     function closeAllPopovers() {
       ['miniPopover', 'pragmaPopover', 'modePopover'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        el.classList.remove('open');
-        el.style.left = '';
-        el.style.top = '';
-        el.style.bottom = '';
+        document.getElementById(id)?.classList.remove('open');
       });
+      menuStage.classList.remove('open');
       menuBackdrop.classList.remove('open');
     }
 
@@ -1045,6 +1045,7 @@
           closeAllPopovers();
           if (willOpen) {
             menuBackdrop.classList.add('open');
+            menuStage.classList.add('open');
             popover.classList.add('open');
           }
         });

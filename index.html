@@ -3,6 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#18191c" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="PragMatrix" />
   <title>PragMatrix AI — Sintesi multi-fonte e workflow con Pragma 1.6</title>
   <meta name="description" content="PragMatrix AI (Pragma 1.6) di Gek AI Technologies: sintesi multi-fonte, output strutturati, immagini e workflow automatizzati." />
   <meta property="og:title" content="PragMatrix AI" />
@@ -131,7 +136,7 @@
 
     .drawer-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(10px); z-index: 45; opacity: 0; transition: opacity 0.25s var(--ease-spring);
+      backdrop-filter: blur(10px); z-index: 18; opacity: 0; transition: opacity 0.25s var(--ease-spring);
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
@@ -149,7 +154,7 @@
 
     .sidebar {
       width: 248px; padding: 12px 10px 12px 12px; display: flex; flex-direction: column; gap: 14px;
-      flex-shrink: 0; z-index: 50; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
+      flex-shrink: 0; z-index: 20; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
@@ -272,12 +277,10 @@
       padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); min-width: 0;
     }
 
-    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; flex-shrink: 0; position: relative; gap: 8px; }
+    .topbar { display: flex; justify-content: flex-end; align-items: center; gap: 8px; height: 34px; flex-shrink: 0; position: relative; }
     .mobile-toggle {
-      display: none; margin-right: auto; align-items: center; gap: 6px;
-      background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(16,17,20,0.88) 100%);
-      border: 1px solid var(--border-btn); color: var(--text-white); border-radius: 10px;
-      padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-pill);
+      display: none; margin-right: auto; background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.8) 100%);
+      border: 1px solid var(--border-btn); color: var(--text-white); border-radius: 10px; padding: 6px 10px; cursor: pointer;
     }
 
     .login-top {
@@ -513,7 +516,7 @@
       border: 1px solid rgba(255,255,255,0.14); padding: 10px; display: flex; flex-direction: column; justify-content: space-between;
     }
     .popular-art strong { font-size: 12px; font-weight: 800; color: #fde047; line-height: 1.15; }
-    .popular-tags { display: flex; flex-wrap: wrap; gap: 4px; }
+    .popular-tags { display: flex; flex-wrap: gap: 4px; }
     .popular-tags i { font-style: normal; font-size: 9px; font-weight: 700; padding: 2px 6px; border-radius: 999px; background: rgba(0,0,0,0.55); color: #fff; border: 1px solid rgba(255,255,255,0.2); }
     .popular-caption { font-size: 12px; font-weight: 600; color: #e2e5ec; margin-top: 8px; }
     .mode-footer {
@@ -603,18 +606,117 @@
     .info-row span { color: #9ea4b2; }
     .info-row strong { color: #fff; text-align: right; }
 
+    .widget-panel {
+      width: 286px;
+      padding: 12px 12px 12px 4px;
+      display: flex;
+      flex-direction: column;
+      flex-shrink: 0;
+      z-index: 48;
+      transition: transform 0.34s var(--ease-spring);
+    }
+    .widget-card-shell {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(255,255,255,0.08) 0%, rgba(12,13,16,0.82) 45%, rgba(9,10,12,0.92) 100%);
+      backdrop-filter: blur(22px) saturate(140%);
+      border: 1px solid var(--border-card);
+      border-radius: 26px;
+      padding: 14px 12px;
+      box-shadow: var(--glass-card);
+    }
+    .widget-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; padding: 0 4px; }
+    .widget-head h2 { font-size: 15px; font-weight: 700; }
+    .widget-head small { font-size: 11px; color: #aeb3be; }
+    .widget-list { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+    .widget-item {
+      border-radius: 16px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(15,16,20,0.85);
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .widget-item-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .widget-value { font-size: 18px; font-weight: 800; color: #fff; }
+    .widget-sub { font-size: 10.5px; color: #aeb3be; }
+    .widget-textarea, .widget-mini-input {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(0,0,0,0.3);
+      color: #fff;
+      font-size: 11px;
+      padding: 6px 8px;
+    }
+    .widget-row-btns { display: flex; gap: 5px; flex-wrap: wrap; }
+    .widget-mini-btn, .widget-remove-btn {
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      color: #fff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 3px 8px;
+      cursor: pointer;
+    }
+    .add-widget-fab {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 65;
+      height: 36px;
+      padding: 0 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.26);
+      background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(212,217,226,0.92) 100%);
+      color: #101114;
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      box-shadow: 0 14px 28px rgba(0,0,0,0.55);
+    }
+    .widget-catalog-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin-bottom: 12px; }
+    .widget-catalog-btn {
+      border-radius: 14px;
+      border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      padding: 10px;
+      text-align: left;
+      cursor: pointer;
+    }
+    .install-app-btn { display: none; }
+    .install-app-btn.visible { display: inline-flex; }
+    .sync-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(56,217,124,0.16); color: #38d97c; border: 1px solid rgba(56,217,124,0.35); }
+
+    @media (max-width: 1120px) {
+      .widget-panel {
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        width: min(86vw, 320px);
+        padding: calc(12px + env(safe-area-inset-top)) 12px calc(64px + env(safe-area-inset-bottom)) 12px;
+        background: rgba(18,19,23,0.96);
+        backdrop-filter: blur(24px);
+        transform: translateX(104%);
+      }
+      .widget-panel.open { transform: translateX(0); }
+    }
+
     @media (max-width: 900px) {
       .sidebar {
-        position: fixed; top: 0; left: 0; bottom: 0; width: min(84vw, 300px);
-        background: rgba(18,19,23,0.96); backdrop-filter: blur(24px);
-        transform: translateX(-104%) !important;
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 272px);
+        background: rgba(18,19,23,0.92); backdrop-filter: blur(24px); transform: translateX(-104%);
         padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom));
-        overflow-y: auto;
       }
-      .sidebar.open { transform: translateX(0) !important; }
+      .sidebar.open { transform: translateX(0); }
       .mobile-toggle { display: inline-flex; }
-      .main { width: 100%; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
-      .msg.user .bubble { max-width: 92%; }
+      .main { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
       .mode-body { grid-template-columns: 1fr; }
       .gek-disclaimer { width: 100%; margin-left: 0; }
       .cookie-card { left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
@@ -741,6 +843,7 @@
     <div class="side-card chat-card">
       <div class="chat-header">
         <span data-i18n="chatTitle">Chat</span>
+        <span class="sync-badge" id="syncBadge">Locale</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><line x1="20" y1="20" x2="16.2" y2="16.2"/></svg>
       </div>
 
@@ -769,7 +872,8 @@
 
   <main class="main">
     <div class="topbar">
-      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false" onclick="toggleSidebar(true)">☰ Menu</button>
+      <button type="button" class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
+      <button type="button" class="login-top install-app-btn" id="installAppBtn" onclick="installPwaApp()">Installa App</button>
       <button type="button" class="login-top" id="topAccountBtn" onclick="handleTopAccountClick()">
         <span id="topAccountLabel">Log-In</span>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
@@ -838,6 +942,33 @@
       </div>
     </div>
   </main>
+
+  <aside class="widget-panel" id="widgetPanel" aria-label="Widget">
+    <div class="widget-card-shell">
+      <div class="widget-head">
+        <h2>Widget</h2>
+        <small id="widgetCountLabel">0 attivi</small>
+      </div>
+      <div class="widget-list" id="widgetList"></div>
+    </div>
+  </aside>
+
+  <button type="button" class="add-widget-fab" id="addWidgetBtn" onclick="openWidgetCatalog()">
+    + Aggiungi Widget
+  </button>
+
+  <div class="modal-bg" id="widgetCatalogModal" onclick="if(event.target===this) closeWidgetCatalog()">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h2>Aggiungi Widget</h2>
+        <button type="button" class="modal-close" onclick="closeWidgetCatalog()">×</button>
+      </div>
+      <div class="widget-catalog-grid" id="widgetCatalogGrid"></div>
+      <div class="modal-actions">
+        <button type="button" class="submit" onclick="closeWidgetCatalog()">Chiudi</button>
+      </div>
+    </div>
+  </div>
 
   <div class="cookie-card" id="cookieCard">
     <p data-i18n="cookieText">Cookies enable this site to function correctly, help measure usage, and support marketing activities.</p>
@@ -1471,6 +1602,236 @@
     let settingsCookiePref = 'accepted';
     let heroPhraseIndex = 0;
 
+    const WIDGETS_KEY = "pragmatrix_widgets_v1";
+    const WIDGET_CATALOG = [
+      { type: "clock", title: "Orologio live", desc: "Ora e data del dispositivo" },
+      { type: "note", title: "Nota rapida", desc: "Appunti sincronizzati" },
+      { type: "pomodoro", title: "Timer Focus", desc: "Conto alla rovescia 25m" },
+      { type: "counter", title: "Contatore", desc: "Incrementa / azzera" },
+      { type: "todo", title: "Checklist", desc: "Task veloci" },
+      { type: "calc", title: "Calcolatrice", desc: "Espressioni rapide" },
+      { type: "converter", title: "Convertitore", desc: "km ↔ mi, °C ↔ °F" },
+      { type: "quote", title: "Focus Call", desc: "Frase sintesi del giorno" },
+      { type: "status", title: "Stato Pragma", desc: "Tier, modalità e sync" },
+      { type: "worldclock", title: "UTC / NY / Tokyo", desc: "Fusi orari principali" }
+    ];
+
+    let widgets = (() => {
+      try {
+        const p = JSON.parse(localStorage.getItem(WIDGETS_KEY) || "null");
+        if (Array.isArray(p) && p.length) return p;
+      } catch (_) {}
+      return [
+        { id: "w_clock", type: "clock", title: "Orologio live" },
+        { id: "w_note", type: "note", title: "Nota rapida", content: "" }
+      ];
+    })();
+
+    let deferredInstallPrompt = null;
+    let cloudSyncTimer = null;
+    let cloudPollTimer = null;
+    let lastCloudUpdatedAt = "";
+
+    (() => {
+      const manifest = {
+        name: "PragMatrix AI",
+        short_name: "PragMatrix",
+        start_url: "./",
+        scope: "./",
+        display: "standalone",
+        background_color: "#18191c",
+        theme_color: "#18191c",
+        icons: [{ src: "pragmatrix-logo-bianco.png", sizes: "192x192", type: "image/png" }]
+      };
+      const link = document.createElement("link");
+      link.rel = "manifest";
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" }));
+      document.head.appendChild(link);
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        document.getElementById("installAppBtn")?.classList.add("visible");
+      });
+
+      if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+        const sw = `self.addEventListener("install",()=>self.skipWaiting());self.addEventListener("activate",e=>e.waitUntil(self.clients.claim()));`;
+        navigator.serviceWorker.register(URL.createObjectURL(new Blob([sw], { type: "text/javascript" }))).catch(() => {});
+      }
+    })();
+
+    async function installPwaApp() {
+      if (!deferredInstallPrompt) return;
+      deferredInstallPrompt.prompt();
+      await deferredInstallPrompt.userChoice.catch(() => {});
+      deferredInstallPrompt = null;
+      document.getElementById("installAppBtn")?.classList.remove("visible");
+    }
+
+    function saveWidgets(syncCloud = true) {
+      try { localStorage.setItem(WIDGETS_KEY, JSON.stringify(widgets)); } catch (_) {}
+      if (syncCloud) scheduleCloudSync();
+    }
+
+    function openWidgetCatalog() {
+      const grid = document.getElementById("widgetCatalogGrid");
+      if (!grid) return;
+      grid.innerHTML = WIDGET_CATALOG.map((w) =>
+        `<button type="button" class="widget-catalog-btn" onclick="addWidget('${w.type}')"><strong>${w.title}</strong><br><small>${w.desc}</small></button>`
+      ).join("");
+      document.getElementById("widgetCatalogModal")?.classList.add("open");
+    }
+    function closeWidgetCatalog() { document.getElementById("widgetCatalogModal")?.classList.remove("open"); }
+
+    function addWidget(type, title = "", content = "") {
+      const meta = WIDGET_CATALOG.find((w) => w.type === type) || { title: "Widget" };
+      widgets.unshift({ id: "w_" + Date.now() + "_" + Math.random().toString(36).slice(2, 5), type, title: title || meta.title, content, count: 0, seconds: 1500, running: false, todos: [] });
+      saveWidgets(true);
+      renderWidgets();
+      closeWidgetCatalog();
+    }
+    function removeWidget(id) { widgets = widgets.filter((w) => w.id !== id); saveWidgets(true); renderWidgets(); }
+    function updateWidgetNote(id, v) { const w = widgets.find((x) => x.id === id); if (w) { w.content = v; saveWidgets(true); } }
+    function stepCounter(id, d, reset = false) { const w = widgets.find((x) => x.id === id); if (!w) return; w.count = reset ? 0 : (w.count || 0) + d; saveWidgets(true); renderWidgets(); }
+    function togglePomodoro(id) { const w = widgets.find((x) => x.id === id); if (w) { w.running = !w.running; renderWidgets(); } }
+    function resetPomodoro(id) { const w = widgets.find((x) => x.id === id); if (w) { w.running = false; w.seconds = 1500; saveWidgets(true); renderWidgets(); } }
+    function addTodo(id, txt) { const t = txt.trim(); const w = widgets.find((x) => x.id === id); if (!t || !w) return; w.todos = w.todos || []; w.todos.push({ text: t, done: false }); saveWidgets(true); renderWidgets(); }
+    function toggleTodo(id, i) { const w = widgets.find((x) => x.id === id); if (w?.todos?.[i]) { w.todos[i].done = !w.todos[i].done; saveWidgets(true); renderWidgets(); } }
+    function evalCalc(id, expr) { const w = widgets.find((x) => x.id === id); if (!w) return; try { w.content = "= " + Function('"use strict";return (' + expr.replace(/[^0-9+\-*/().\s]/g, "") + ")")(); } catch (_) { w.content = "Errore"; } renderWidgets(); }
+    function convertUnit(id, raw) { const n = parseFloat(raw); const w = widgets.find((x) => x.id === id); if (!w || Number.isNaN(n)) return; w.content = `${n} km = ${(n * 0.621371).toFixed(2)} mi · ${n}°C = ${(n * 1.8 + 32).toFixed(1)}°F`; renderWidgets(); }
+
+    function renderWidgets() {
+      const list = document.getElementById("widgetList");
+      const lbl = document.getElementById("widgetCountLabel");
+      if (!list) return;
+      if (lbl) lbl.textContent = `${widgets.length} attivi`;
+      list.innerHTML = widgets.map((w) => {
+        let body = "";
+        if (w.type === "clock") body = `<div class="widget-value" data-clock-id="${w.id}">--:--:--</div><div class="widget-sub" data-date-id="${w.id}"></div>`;
+        else if (w.type === "worldclock") body = `<div class="widget-sub" data-world-id="${w.id}"></div>`;
+        else if (w.type === "note") body = `<textarea class="widget-textarea" onchange="updateWidgetNote('${w.id}',this.value)">${w.content || ""}</textarea>`;
+        else if (w.type === "counter") body = `<div class="widget-value">${w.count || 0}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="stepCounter('${w.id}',1)">+1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',-1)">-1</button><button class="widget-mini-btn" onclick="stepCounter('${w.id}',0,true)">Reset</button></div>`;
+        else if (w.type === "pomodoro") {
+          const s = w.seconds ?? 1500;
+          body = `<div class="widget-value">${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}</div><div class="widget-row-btns"><button class="widget-mini-btn" onclick="togglePomodoro('${w.id}')">${w.running ? "Pausa" : "Avvia"}</button><button class="widget-mini-btn" onclick="resetPomodoro('${w.id}')">Reset</button></div>`;
+        } else if (w.type === "todo") {
+          body = (w.todos || []).map((t, i) => `<div class="widget-sub" style="cursor:pointer;text-decoration:${t.done ? "line-through" : "none"}" onclick="toggleTodo('${w.id}',${i})">${t.done ? "☑" : "☐"} ${t.text}</div>`).join("") +
+            `<input class="widget-mini-input" placeholder="+ Task e Invio" onkeydown="if(event.key==='Enter'){addTodo('${w.id}',this.value);this.value='';}">`;
+        } else if (w.type === "calc") body = `<input class="widget-mini-input" placeholder="Es. (120*3)/4" onkeydown="if(event.key==='Enter')evalCalc('${w.id}',this.value)"><div class="widget-sub">${w.content || "= 0"}</div>`;
+        else if (w.type === "converter") body = `<input class="widget-mini-input" type="number" step="any" oninput="convertUnit('${w.id}',this.value)"><div class="widget-sub">${w.content || "10 km = 6.21 mi · 10°C = 50°F"}</div>`;
+        else if (w.type === "quote") body = `<div class="widget-sub">${w.content || "Sintetizza prima, esegui dopo."}</div>`;
+        else body = `<div class="widget-sub">Pragma 1.6 · ${typeof currentTier !== "undefined" ? currentTier : "Medium"}</div>`;
+        return `<div class="widget-item"><div class="widget-item-top"><strong>${w.title}</strong><button class="widget-remove-btn" onclick="removeWidget('${w.id}')">×</button></div>${body}</div>`;
+      }).join("");
+      tickClocks();
+    }
+
+    function tickClocks() {
+      const now = new Date();
+      document.querySelectorAll("[data-clock-id]").forEach((el) => (el.textContent = now.toLocaleTimeString([], { hour: "2-digit", minute: "2-digit", second: "2-digit" })));
+      document.querySelectorAll("[data-date-id]").forEach((el) => (el.textContent = now.toLocaleDateString([], { weekday: "short", day: "numeric", month: "short" })));
+      document.querySelectorAll("[data-world-id]").forEach((el) => {
+        const f = (tz) => now.toLocaleTimeString([], { timeZone: tz, hour: "2-digit", minute: "2-digit" });
+        el.textContent = `UTC ${f("UTC")} · NY ${f("America/New_York")} · TYO ${f("Asia/Tokyo")}`;
+      });
+    }
+    setInterval(() => {
+      let ch = false;
+      widgets.forEach((w) => { if (w.type === "pomodoro" && w.running) { w.seconds = Math.max(0, (w.seconds ?? 1500) - 1); if (!w.seconds) w.running = false; ch = true; } });
+      if (ch) renderWidgets(); else tickClocks();
+    }, 1000);
+
+    function applyPragmaWidgetCommands(replyText) {
+      const matches = [...String(replyText || "").matchAll(/```widget-cmd\s*([\s\S]*?)```/gi)];
+      if (!matches.length) return String(replyText || "");
+      let cleaned = String(replyText || "");
+      for (const m of matches) {
+        cleaned = cleaned.replace(m[0], "").trim();
+        try {
+          const cmd = JSON.parse(m[1].trim());
+          if (cmd.action === "add") addWidget(cmd.type || "note", cmd.title || "", cmd.content || "");
+          else if (cmd.action === "remove" && cmd.title) { widgets = widgets.filter((w) => !w.title.toLowerCase().includes(String(cmd.title).toLowerCase())); saveWidgets(true); renderWidgets(); }
+          else if (cmd.action === "update_note") { const n = widgets.find((w) => w.type === "note"); if (n) { n.content = String(cmd.content || ""); saveWidgets(true); renderWidgets(); } }
+          else if (cmd.action === "set_counter") { const c = widgets.find((w) => w.type === "counter"); if (c) { c.count = Number(cmd.value || 0); saveWidgets(true); renderWidgets(); } }
+        } catch (_) {}
+      }
+      return cleaned || "Widget aggiornati.";
+    }
+
+    (() => {
+      let sx = 0, sy = 0;
+      document.addEventListener("touchstart", (e) => { if (e.touches?.[0]) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; } }, { passive: true });
+      document.addEventListener("touchend", (e) => {
+        if (window.innerWidth > 1120 || !e.changedTouches?.[0]) return;
+        const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) < 65 || Math.abs(dx) < Math.abs(dy) * 1.4) return;
+        const panel = document.getElementById("widgetPanel");
+        const bd = document.getElementById("backdrop");
+        if (dx < 0 && sx > window.innerWidth * 0.45) { panel?.classList.add("open"); bd?.classList.add("open"); }
+        else if (dx > 0 && panel?.classList.contains("open")) { panel.classList.remove("open"); bd?.classList.remove("open"); }
+      }, { passive: true });
+    })();
+
+    function scheduleCloudSync() {
+      if (!window.pmSupabase || !window.pmCurrentUser) return;
+      clearTimeout(cloudSyncTimer);
+      cloudSyncTimer = setTimeout(pushCloudState, 350);
+    }
+
+    async function pushCloudState() {
+      const sb = window.pmSupabase, user = window.pmCurrentUser;
+      if (!sb || !user) return;
+      const payload = {
+        user_id: user.id,
+        chats: (typeof chats !== "undefined" ? chats : []).slice(0, 80),
+        profile: {
+          name: currentUser?.name || user.user_metadata?.full_name || "",
+          language: currentUser?.language || "Italiano",
+          widgets
+        },
+        updated_at: new Date().toISOString()
+      };
+      const { error } = await sb.from("user_chats").upsert(payload, { onConflict: "user_id" });
+      if (!error) {
+        lastCloudUpdatedAt = payload.updated_at;
+        const b = document.getElementById("syncBadge");
+        if (b) b.textContent = "Sync";
+      }
+    }
+
+    async function pullCloudState(force = false) {
+      const sb = window.pmSupabase, user = window.pmCurrentUser;
+      if (!sb || !user) return;
+      const { data, error } = await sb.from("user_chats").select("chats, profile, updated_at").eq("user_id", user.id).maybeSingle();
+      if (error || !data) return;
+      if (!force && data.updated_at && data.updated_at === lastCloudUpdatedAt) return;
+      lastCloudUpdatedAt = data.updated_at || "";
+      if (Array.isArray(data.chats) && typeof chats !== "undefined") {
+        chats = data.chats;
+        if (currentUser) currentUser.chats = chats;
+        if (typeof saveStore === "function") saveStore(false);
+        if (typeof renderChatHistory === "function") renderChatHistory();
+      }
+      if (Array.isArray(data.profile?.widgets) && data.profile.widgets.length) {
+        widgets = data.profile.widgets;
+        try { localStorage.setItem(WIDGETS_KEY, JSON.stringify(widgets)); } catch (_) {}
+        renderWidgets();
+      }
+      const b = document.getElementById("syncBadge");
+      if (b) b.textContent = "Sync";
+    }
+
+    function startCloudPolling() {
+      clearInterval(cloudPollTimer);
+      cloudPollTimer = setInterval(() => pullCloudState(false), 4000);
+    }
+
+    function stopCloudPolling() {
+      clearInterval(cloudPollTimer);
+    }
+
+    renderWidgets();
+
     function normalizeLanguage(rawLang) {
       const v = String(rawLang || '').trim().toLowerCase();
       if (v === 'it' || v === 'italiano' || v === 'italian') return 'Italiano';
@@ -1593,7 +1954,7 @@
       return { users: [], activeUserId: null, globalLanguage: 'Italiano', cookiePreference: null };
     }
 
-    function saveStore() {
+    function saveStore(syncCloud = true) {
       if (currentUser) {
         currentUser.chats = chats;
         const idx = store.users.findIndex((u) => u.id === currentUser.id);
@@ -1604,6 +1965,7 @@
         store.activeUserId = null;
       }
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(store)); } catch (_) {}
+      if (syncCloud) scheduleCloudSync();
     }
 
     function syncCookieCard() {
@@ -1750,7 +2112,7 @@
       chats = currentUser.chats || [];
       activeChatId = chats[0]?.id || activeChatId;
       store.globalLanguage = currentUser.language;
-      saveStore();
+      saveStore(false);
       syncAccountUI();
 
       if (!currentUser.onboardingCompleted) {
@@ -1772,7 +2134,6 @@
     }
 
     function openAuthModal(mode = 'login') {
-      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       switchAuthView(mode);
       document.getElementById('authModal').classList.add('open');
@@ -1901,7 +2262,8 @@
 
     async function logoutAccount() {
       profileDropdown.classList.remove('open');
-      saveStore();
+      saveStore(false);
+      stopCloudPolling();
       if (window.pmCurrentUser && typeof window.pmSignOut === 'function') {
         try { await window.pmSignOut(); } catch (_) {}
       }
@@ -1910,7 +2272,7 @@
       store.activeUserId = null;
       chats = [];
       activeChatId = null;
-      saveStore();
+      saveStore(false);
       syncAccountUI();
       startNewChat();
     }
@@ -1923,7 +2285,6 @@
 
     function openSettingsModal() {
       if (!isUserLoggedIn()) return openAuthModal('login');
-      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       document.getElementById('setName').value = currentUser?.name || '';
       document.getElementById('setNick').value = currentUser?.nickname || '';
@@ -1970,7 +2331,6 @@
 
     function openInfoModal() {
       if (!isUserLoggedIn()) return openAuthModal('login');
-      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
@@ -2099,17 +2459,10 @@
     function toggleSidebar(force) {
       const sb = document.getElementById('sidebar');
       const bd = document.getElementById('backdrop');
-      const btn = document.getElementById('mobileMenuBtn');
-      const isMobile = window.innerWidth <= 900;
-      const open = !isMobile ? false : (typeof force === 'boolean' ? force : !sb.classList.contains('open'));
+      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
       sb.classList.toggle('open', open);
       bd.classList.toggle('open', open);
-      if (btn) btn.setAttribute('aria-expanded', String(open));
     }
-
-    window.addEventListener('resize', () => {
-      if (window.innerWidth > 900) toggleSidebar(false);
-    });
 
     function toggleSubMenu(id) {
       document.querySelectorAll('.sub-menu').forEach((el) => { if (el.id !== id) el.classList.remove('open'); });
@@ -2135,12 +2488,7 @@
           if (willOpen) { menuBackdrop.classList.add('open'); menuStage.classList.add('open'); popover.classList.add('open'); }
         });
       });
-      document.addEventListener('keydown', (e) => {
-        if (e.key === 'Escape') {
-          closeAllPopovers();
-          toggleSidebar(false);
-        }
-      });
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPopovers(); });
     }
     bindPopoverTriggers();
 
@@ -2238,7 +2586,7 @@
     function switchChat(chatId) {
       const chat = chats.find((c) => c.id === chatId);
       if (!chat) return;
-      activeChatId = chat.id; saveStore(); renderChatHistory();
+      activeChatId = chat.id; saveStore(false); renderChatHistory();
       hero.classList.add('hidden'); messages.classList.add('active'); messages.innerHTML = '';
       chat.entries.forEach((entry) => { appendUserBubble(entry.text, entry.files || []); appendAiMessage(entry); });
       toggleSidebar(false); scrollArea.scrollTop = scrollArea.scrollHeight;
@@ -2428,7 +2776,7 @@
           const errMsg = (typeof data?.error === 'string' && data.error) || data?.error?.message || (raw && !raw.trim().startsWith('<') ? raw.trim() : '') || `HTTP ${res.status}`;
           throw new Error(errMsg);
         }
-        entry.reply = data.reply || '';
+        entry.reply = applyPragmaWidgetCommands(data.reply || '');
         entry.imageSrc = data.imageUrl || (data.image ? `data:${data.mimeType || 'image/png'};base64,${data.image}` : '');
         entry.svg = data.svg || '';
       } catch (err) {
@@ -2473,6 +2821,7 @@
     async function syncProfileAndChats(session) {
       const user = session?.user;
       if (!user) {
+        if (typeof stopCloudPolling === "function") stopCloudPolling();
         if (typeof window.pmApplySupabaseUser === "function") window.pmApplySupabaseUser(null);
         return;
       }
@@ -2495,6 +2844,9 @@
         window.pmCurrentUser = user;
         if (typeof window.syncAccountUI === "function") window.syncAccountUI();
       }
+
+      if (typeof pullCloudState === "function") pullCloudState(true);
+      if (typeof startCloudPolling === "function") startCloudPolling();
     }
 
     supabase.auth.onAuthStateChange((_event, session) => {

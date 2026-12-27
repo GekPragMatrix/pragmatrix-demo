@@ -697,6 +697,7 @@
     .install-app-btn.visible { display: inline-flex; }
     .sync-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(56,217,124,0.16); color: #38d97c; border: 1px solid rgba(56,217,124,0.35); }
 
+    /* Mobile & tablet: sidebar nascosta (swipe dx) e widget nascosto (swipe sx) */
     @media (max-width: 1120px) {
       .sidebar {
         position: fixed;
@@ -990,6 +991,7 @@
     </div>
   </div>
 
+  <!-- MODALE AUTH / REGISTRAZIONE / MINI-ONBOARDING GOOGLE -->
   <div class="modal-bg" id="authModal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1108,6 +1110,7 @@
     </div>
   </div>
 
+  <!-- MODALE IMPOSTAZIONI -->
   <div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1150,6 +1153,7 @@
     </div>
   </div>
 
+  <!-- MODALE INFORMAZIONI -->
   <div class="modal-bg" id="infoModal" onclick="if(event.target===this) closeInfoModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1168,7 +1172,7 @@
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
     const STORAGE_KEY = "pragmatrix_accounts_v1";
     const COMPANY_IDENTITY_GUARD =
-      "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies. Presentati come Pragma SOLO se è il primo messaggio della conversazione o se ti viene chiesto esplicitamente; nei turni successivi NON ripetere mai 'sono Pragma' o formule di presentazione. Tono: amichevole, naturale, umano e con una leggera ironia/scherzosità quando ci sta, senza sembrare un robot, senza frasi di plastica e senza ripetere sempre le stesse aperture o chiusure.";
+      "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies. Presentati come Pragma SOLO se è il primo messaggio della conversazione o se ti viene chiesto esplicitamente; nei turni successivi NON ripetere mai 'sono Pragma' o formule di presentazione.";
 
     const I18N = {
       Italiano: {
@@ -2584,8 +2588,7 @@
     }
     function renderFormattedReply(container, text) {
       const src = String(text || '');
-      const fenceRegex = /```([a-zA-Z0-9_-]*)
-([\s\S]*?)```/g;
+      const fenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
       let lastIndex = 0;
       let match;
       while ((match = fenceRegex.exec(src)) !== null) {
@@ -2596,8 +2599,7 @@
           container.appendChild(textPart);
         }
         const lang = (match[1] || 'code').trim();
-        const codeContent = match[2].replace(/
-$/, '');
+        const codeContent = match[2].replace(/\n$/, '');
         const box = document.createElement('div');
         box.className = 'code-box';
         const head = document.createElement('div');
@@ -2750,18 +2752,18 @@ $/, '');
       if (forcedRequestType === 'image') return true;
       const tr = text.toLowerCase().trim();
       if (tr.startsWith('/img ')) return true;
-      return / (crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork) /.test(tr)
-        || / (generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo) /.test(tr);
+      return /\b(crea|genera|disegna|fai)\s+(un['’]?\s*)?(immagine|foto|illustrazione|logo|render|artwork)\b/.test(tr)
+        || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(tr);
     }
 
     function wantsWebSearch(text) {
       const tr = String(text || '').toLowerCase().trim();
       if (tr.startsWith('/web ') || tr.startsWith('/search ')) return true;
-      return / (cerca|ricerca|search|google|notizie|news|meteo|weather|prezzo|quotazione|borsa|risultati|classifica|oggi|2025|2026|ultimo|ultima|attualit[àa]|chi ha vinto|dove si trova|cos['’]?[èe]) /.test(tr);
+      return /\b(cerca|ricerca|search|google|notizie|news|meteo|weather|prezzo|quotazione|borsa|risultati|classifica|oggi|2025|2026|ultimo|ultima|attualit[àa]|chi ha vinto|dove si trova|cos['’]?[èe])\b/.test(tr);
     }
 
     function isIdentityQuestion(text) {
-      return / (chi sei|come ti chiami|che modello sei|ceo|fondatore|founder|azienda|societ[àa]|gek) /i.test(text);
+      return /\b(chi sei|come ti chiami|che modello sei|ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text);
     }
 
     async function fetchClientWebFallback(query) {
@@ -2785,8 +2787,7 @@ $/, '');
           if (j?.AbstractText) snippets.push(`- [DuckDuckGo] ${j.Heading || query}: ${j.AbstractText}`);
         }
       } catch (_) {}
-      return snippets.join('
-');
+      return snippets.join('\n');
     }
 
     function ensureActiveChat(firstTitle) {
@@ -2953,12 +2954,8 @@ $/, '');
         'Non inventare MAI chat passate, progetti precedenti (es. calcolatrici, codici, file) o attività non menzionate qui.',
         'Per domande su data/giorno/ora usa SEMPRE la data reale qui sopra.',
         'Se non sai una cosa o non hai accesso a dati live esterni, dillo chiaramente senza inventare.',
-        'Stile di risposta: parla come una persona sveglia e alla mano, mai come un manuale o un centralino. Varia struttura e ritmo, evita formule ripetitive e aggiungi un pizzico di umorismo leggero solo se calza.',
         '[/CONTESTO DI SISTEMA]'
-      ].join('
-') + '
-
-';
+      ].join('\n') + '\n\n';
     }
 
     function buildUserProfileContext() {
@@ -2975,11 +2972,7 @@ $/, '');
       if (age !== null) parts.push(`Età: ${age}`);
       if (status) parts.push(`Stato: ${status}`);
       parts.push(`Lingua preferita: ${lang} (rispondi sempre in questa lingua)`);
-      return `[PROFILO UTENTE]
-${parts.join(' | ')}
-[/PROFILO UTENTE]
-
-`;
+      return `[PROFILO UTENTE]\n${parts.join(' | ')}\n[/PROFILO UTENTE]\n\n`;
     }
 
     async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null, forceWebSearch = false) {
@@ -3020,34 +3013,18 @@ ${parts.join(' | ')}
       let webContext = '';
       if (doWebSearch) {
         const snippets = await fetchClientWebFallback(text);
-        if (snippets) webContext = `[RISULTATI WEB RILEVATI]
-${snippets}
-[/RISULTATI WEB RILEVATI]
-
-`;
+        if (snippets) webContext = `[RISULTATI WEB RILEVATI]\n${snippets}\n[/RISULTATI WEB RILEVATI]\n\n`;
       }
 
-      const docContext = files.filter((f) => !f.isImg && f.textPreview).map((f) => `[File: ${f.name}]
-${f.textPreview.slice(0, 6000)}`).join('
-
-');
+      const docContext = files.filter((f) => !f.isImg && f.textPreview).map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`).join('\n\n');
       const shouldInjectIdentity = isFirstTurn || isIdentityQuestion(text);
-      const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]
-` : '';
-      const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]
-` : '';
+      const guardPrefix = shouldInjectIdentity ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
+      const modeHint = currentModeTile !== 'Chat' ? `[Tile attiva: ${currentModeTile}]\n` : '';
       const runtimeCtx = buildRuntimeContext();
       const userCtx = buildUserProfileContext();
       const history = buildRecentHistory(chat, entry);
-      const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]
-${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('
-')}
-[/CRONOLOGIA CONVERSAZIONE]
-
-` : '';
-      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${webContext}${historyBlock}Utente: ${text}${docContext ? `
-
-${docContext}` : ''}`;
+      const historyBlock = history.length ? `[CRONOLOGIA CONVERSAZIONE]\n${history.map((m) => `${m.role === 'user' ? 'Utente' : 'Pragma'}: ${m.content}`).join('\n')}\n[/CRONOLOGIA CONVERSAZIONE]\n\n` : '';
+      const finalPrompt = `${runtimeCtx}${guardPrefix}${userCtx}${modeHint}${webContext}${historyBlock}Utente: ${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
       const clientNow = new Date().toISOString();
 

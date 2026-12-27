@@ -806,6 +806,18 @@
     .quiz-q{padding:14px;border-radius:20px;border:1px solid rgba(255,255,255,.18);background:var(--lg-fill)}
     .quiz-q button{display:block;width:100%;text-align:left;margin-top:8px;padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;cursor:pointer}
     .quiz-q button.ok{background:rgba(56,217,124,.35);border-color:#38d97c}.quiz-q button.ko{background:rgba(239,68,68,.35);border-color:#ef4444}
+    .quiz-q button.quiz-next{width:auto;margin:14px 0 0 auto;padding:10px 24px;background:#fff;color:#101114;font-weight:700}
+    .quiz-row{margin-top:10px;padding:10px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2)}
+    .quiz-row.ok{border-color:#38d97c;background:rgba(56,217,124,.14)}.quiz-row.ko{border-color:#ef4444;background:rgba(239,68,68,.14)}
+    .profile-dropdown{width:290px;max-height:80dvh;overflow-y:auto;z-index:100}
+    .profile-drop-btn{display:flex;align-items:center;gap:12px;flex-shrink:0;height:38px}
+    .profile-drop-btn kbd{margin-left:auto;font-size:10px;opacity:.6}
+    .drop-sec{padding:10px 10px 4px;color:#9fa9c4;font-size:11px;border-top:1px solid rgba(255,255,255,.1)}
+    #panelModal{z-index:130}#panelBody{font-size:13px;line-height:1.65}#panelBody h3{margin:14px 0 4px;font-size:13px}#panelBody p{font-size:13px;color:#d5dbea;margin-bottom:8px}
+    #panelBody textarea{width:100%;min-height:120px;margin-bottom:12px;padding:10px;border-radius:12px;background:rgba(255,255,255,.07);color:#fff;border:1px solid rgba(255,255,255,.2)}
+    :root[data-accent="viola"] body::before{background:radial-gradient(circle,rgba(160,90,255,.55),transparent 65%)}:root[data-accent="viola"] body::after{background:radial-gradient(circle,rgba(255,90,180,.35),transparent 65%)}
+    :root[data-accent="verde"] body::before{background:radial-gradient(circle,rgba(30,180,120,.5),transparent 65%)}:root[data-accent="verde"] body::after{background:radial-gradient(circle,rgba(160,220,80,.25),transparent 65%)}
+    :root[data-accent="nero"] body{background:#08090b}:root[data-accent="nero"] body::before,:root[data-accent="nero"] body::after{display:none}
   </style>
 </head>
 <body>
@@ -978,8 +990,25 @@
           <strong id="dropName">PragMatrix</strong>
           <span id="dropNick">@utente</span>
         </div>
-        <button type="button" class="profile-drop-btn" data-i18n="settings" onclick="openSettingsModal()">Impostazioni</button>
-        <button type="button" class="profile-drop-btn" data-i18n="info" onclick="openInfoModal()">Informazioni</button>
+        <small class="drop-sec">Account</small>
+        <button type="button" class="profile-drop-btn" onclick="openInfoModal()"><span data-ico="user"></span>Il mio profilo</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('limits')"><span data-ico="clock"></span>Limiti di utilizzo</button>
+        <small class="drop-sec">Preferenze</small>
+        <button type="button" class="profile-drop-btn" onclick="panel('context')"><span data-ico="pin"></span>Contesto personale</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('theme')"><span data-ico="sun"></span>Tema</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('keys')"><span data-ico="keyboard"></span>Scorciatoie da tastiera<kbd>Ctrl+/</kbd></button>
+        <button type="button" class="profile-drop-btn" onclick="openSettingsModal()"><span data-ico="gear"></span>Impostazioni</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('mark')"><span data-ico="image"></span>Firma nei file esportati</button>
+        <small class="drop-sec">Dati e privacy</small>
+        <button type="button" class="profile-drop-btn" onclick="panel('import')"><span data-ico="upload"></span>Importa informazioni salvate</button>
+        <button type="button" class="profile-drop-btn" onclick="shareChat()"><span data-ico="share"></span>Condividi chat</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('notice')"><span data-ico="shield"></span>Informativa privacy</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('privacy')"><span data-ico="lock"></span>Privacy Policy</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('terms')"><span data-ico="doc"></span>Termini e condizioni</button>
+        <small class="drop-sec">Assistenza</small>
+        <button type="button" class="profile-drop-btn" onclick="panel('about')"><span data-ico="info"></span>Info aggiuntive</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('feedback')"><span data-ico="chat"></span>Invia feedback</button>
+        <button type="button" class="profile-drop-btn" onclick="panel('help')"><span data-ico="quiz"></span>Guida</button>
         <button type="button" class="profile-drop-btn danger" data-i18n="logout" onclick="logoutAccount()">Esci</button>
       </div>
     </div>
@@ -994,7 +1023,7 @@
           <button type="button" class="meta-trigger" onclick="quickSend('Ultime notizie Italia')"><span data-ico="news"></span>Notizie</button>
           <button type="button" class="meta-trigger" onclick="quickSend('Parlami di Leonardo da Vinci')"><span data-ico="image"></span>Scopri</button>
           <button type="button" class="meta-trigger" onclick="startLive()"><span data-ico="mic"></span>Live</button>
-          <button type="button" class="meta-trigger" onclick="quickSend('Fammi un quiz di 3 domande, una alla volta')"><span data-ico="quiz"></span>Quiz</button>
+          <button type="button" class="meta-trigger" onclick="quickSend('Fammi un quiz di 10 domande di cultura generale')"><span data-ico="quiz"></span>Quiz</button>
           <button type="button" class="meta-trigger" onclick="quickSend('Aiutami a organizzare la mia giornata')"><span data-ico="calendar"></span>Organizza</button>
         </div>
       </div>
@@ -1081,8 +1110,8 @@
       <button type="button" class="cookie-btn" data-i18n="decline" onclick="setCookiePreference('declined')">Decline</button>
     </div>
     <div class="cookie-links">
-      <a href="#" data-i18n="cookiePolicy" onclick="return false;">Cookie Policy</a>
-      <a href="#" data-i18n="terms" onclick="return false;">Terms and conditions</a>
+      <a href="#" onclick="panel('privacy'); return false;">Privacy Policy</a>
+      <a href="#" data-i18n="terms" onclick="panel('terms'); return false;">Terms and conditions</a>
     </div>
   </div>
 
@@ -1263,6 +1292,13 @@
     </div>
   </div>
 
+  <div class="modal-bg" id="panelModal" onclick="if(event.target===this) this.classList.remove('open')">
+    <div class="modal-box">
+      <div class="modal-head"><h2 id="panelTitle"></h2><button type="button" class="modal-close" aria-label="Chiudi" onclick="document.getElementById('panelModal').classList.remove('open')">×</button></div>
+      <div id="panelBody"></div>
+    </div>
+  </div>
+
   <div class="modal-bg" id="convModal" onclick="if(event.target===this) this.classList.remove('open')">
     <div class="modal-box">
       <div class="modal-head"><h2>Converter File</h2><button type="button" class="modal-close" aria-label="Chiudi" onclick="document.getElementById('convModal').classList.remove('open')">×</button></div>
@@ -1291,6 +1327,16 @@
       flask: '<path d="M9 3h6M10 3v6l-6 10a1.500 1.500 0 0 0 1.300 2h13.400a1.500 1.500 0 0 0 1.300-2L14 9V3M7 15h10"/>',
       swap: '<path d="M4 7h14l-3-3M20 17H6l3 3"/>',
       spark: '<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 17v4M17 19h4"/>',
+      user: '<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',
+      clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+      keyboard: '<rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.010M10 10h.010M14 10h.010M18 10h.010M7 14h10"/>',
+      gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>',
+      upload: '<path d="M12 15V3M7 8l5-5 5 5M4 15v5h16v-5"/>',
+      share: '<circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m9 11 6-4M9 13l6 4"/>',
+      shield: '<path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z"/>',
+      lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+      doc: '<path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/>',
+      info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.010"/>',
       pin: '<path d="M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11z"/><circle cx="12" cy="10" r="2"/>',
       sound: '<path d="M11 5 6 9H3v6h3l5 4zM15 9a4 4 0 0 1 0 6M18 6a8 8 0 0 1 0 12"/>',
       stop: '<rect x="6" y="6" width="12" height="12" rx="2"/>',
@@ -3124,7 +3170,7 @@
       }).format(now);
 
       return [
-        'Se l’utente chiede un quiz, rispondi con una frase e un blocco ```quiz contenente solo JSON: [{"q":"domanda","options":["a","b","c","d"],"answer":0,"why":"spiegazione breve"}]. answer è l’indice (da 0) della risposta giusta. Non scrivere le soluzioni fuori dal blocco.',
+        'Se l’utente chiede un quiz, genera 10 domande, oppure il numero chiesto dall’utente fino a un massimo di 100 (mai meno di quelle richieste). Rispondi con una frase e un blocco ```quiz contenente solo JSON: [{"q":"domanda","options":["a","b","c","d"],"answer":0,"why":"spiegazione breve"}]. answer è l’indice (da 0) della risposta giusta. Non scrivere le soluzioni fuori dal blocco.',
         '[STILE DI RISPOSTA]',
         'Parla come una persona cordiale e competente: calda, diretta, naturale, dando del tu.',
         'Rispondi subito alla domanda, senza preamboli, frasi robotiche o ripetizioni della richiesta.',
@@ -3154,6 +3200,7 @@
       if (u?.nickname) parts.push(`Nickname: @${u.nickname}`);
       if (age !== null) parts.push(`Età: ${age}`);
       if (status) parts.push(`Stato: ${status}`);
+      if (pref('context')) parts.push(`Contesto personale: ${pref('context').slice(0, 1500)}`);
       parts.push(`Lingua preferita: ${lang} (rispondi sempre in questa lingua)`);
       return `[PROFILO UTENTE]\n${parts.join(' | ')}\n[/PROFILO UTENTE]\n\n`;
     }
@@ -3255,7 +3302,7 @@
       const c = chats.find((x) => x.id === activeChatId);
       if (!c) return alert('Apri prima una chat.');
       const md = c.entries.map((e) => `**Tu:** ${e.text}\n\n**Pragma:** ${e.reply}`).join('\n\n');
-      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md], { type: 'text/markdown' })); a.download = 'chat-pragma.md'; a.click();
+      const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([md + (pref('mark') ? '\n\n---\nCreato con PragMatrix AI' : '')], { type: 'text/markdown' })); a.download = 'chat-pragma.md'; a.click();
     }
 
     // ===== MODALITA LIVE =====
@@ -3314,32 +3361,57 @@
     searchBox.oninput = () => chatHistory.querySelectorAll('.history-item').forEach((item) => { item.style.display = item.textContent.toLowerCase().includes(searchBox.value.toLowerCase()) ? '' : 'none'; });
 
     function starter(text) { input.value = text; updateSendState(); input.focus(); }
-    function startQuiz() { starter('Fammi un quiz a risposta multipla di 5 domande su: '); }
+    function startQuiz() { starter('Fammi un quiz a risposta multipla di 10 domande su: '); }
     function renderQuiz(json) {
       let data;
-      try { data = JSON.parse(json); if (!Array.isArray(data) || !data.every((x) => Array.isArray(x.options))) return null; } catch (_) { return null; }
+      try {
+        data = JSON.parse(json).slice(0, 100);
+        if (!data.length || !data.every((x) => Array.isArray(x.options) && x.options[x.answer] !== undefined)) return null;
+      } catch (_) { return null; }
       const box = document.createElement('div'); box.className = 'quiz';
-      let done = 0, score = 0;
-      const total = document.createElement('strong');
-      data.forEach((item, n) => {
-        const card = document.createElement('div'); card.className = 'quiz-q';
-        const title = document.createElement('strong'); title.textContent = `${n + 1}. ${item.q}`; card.appendChild(title);
-        const why = document.createElement('div');
-        const buttons = item.options.map((option, i) => {
-          const b = document.createElement('button'); b.type = 'button'; b.textContent = option;
+      let n = 0, picks = [];
+      const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
+
+      function question() {
+        const item = data[n], card = make('div', '', 'quiz-q'), why = make('div');
+        card.append(make('small', `Domanda ${n + 1} di ${data.length}`), make('div'), make('strong', item.q));
+        const options = item.options.map((option, i) => {
+          const b = make('button', option); b.type = 'button';
           b.onclick = () => {
-            buttons.forEach((x) => { x.disabled = true; });
+            options.forEach((x) => { x.disabled = true; });
+            picks[n] = i;
+            options[item.answer].classList.add('ok');
             const right = i === Number(item.answer);
-            buttons[item.answer]?.classList.add('ok'); if (!right) b.classList.add('ko');
+            if (!right) b.classList.add('ko');
             why.textContent = `${right ? 'Giusto.' : 'Sbagliato.'} ${item.why || ''}`;
-            score += right; done++;
-            if (done === data.length) total.textContent = `Punteggio: ${score} su ${data.length}`;
+            next.textContent = n === data.length - 1 ? 'Vedi riepilogo' : 'Avanti';
           };
           card.appendChild(b); return b;
         });
-        card.appendChild(why); box.appendChild(card);
-      });
-      box.appendChild(total); return box;
+        const next = make('button', 'Salta', 'quiz-next'); next.type = 'button';
+        next.onclick = () => { n++; n < data.length ? question() : summary(); };
+        card.append(why, next);
+        box.replaceChildren(card);
+      }
+
+      function summary() {
+        const right = data.filter((x, i) => picks[i] === Number(x.answer)).length;
+        const skipped = data.filter((x, i) => picks[i] === undefined).length;
+        const card = make('div', '', 'quiz-q');
+        card.append(make('strong', `Punteggio: ${right} su ${data.length}`), make('div', `Sbagliate: ${data.length - right - skipped} · Saltate: ${skipped}`));
+        data.forEach((item, i) => {
+          const row = make('div', '', 'quiz-row ' + (picks[i] === undefined ? '' : picks[i] === Number(item.answer) ? 'ok' : 'ko'));
+          row.append(make('strong', `${i + 1}. ${item.q}`), make('div', `La tua risposta: ${picks[i] === undefined ? 'saltata' : item.options[picks[i]]}`), make('div', `Risposta corretta: ${item.options[item.answer]}`));
+          card.appendChild(row);
+        });
+        const again = make('button', 'Rifai il quiz', 'quiz-next'); again.type = 'button';
+        again.onclick = () => { n = 0; picks = []; question(); };
+        card.appendChild(again);
+        box.replaceChildren(card);
+      }
+
+      question();
+      return box;
     }
 
     function openConverter() { document.getElementById('convMsg').textContent = ''; document.getElementById('convModal').classList.add('open'); }
@@ -3400,6 +3472,69 @@
       }, () => { label.textContent = 'Permesso negato, riprova'; }, { timeout: 10000 });
     };
     showCity();
+
+    // ===== MENU ACCOUNT =====
+    const FEEDBACK_EMAIL = ''; // inserisci qui l'email per feedback e richieste privacy
+    function pref(k, v) {
+      try { if (v === undefined) return localStorage.getItem('pm_' + k) || ''; localStorage.setItem('pm_' + k, v); } catch (_) {}
+      return v || '';
+    }
+    const contact = FEEDBACK_EMAIL || 'indirizzo di contatto da inserire';
+    const LEGAL = {
+      notice: ['Informativa privacy', '<p>In breve: usiamo i tuoi dati per farti accedere, salvare le chat e risponderti. Quello che scrivi viene inviato a un servizio di intelligenza artificiale: non inserire password, dati sanitari o informazioni riservate.</p><p>La posizione è usata solo se premi il pulsante e dai il permesso.</p>'],
+      privacy: ['Privacy Policy', `<p>Bozza del 27 dicembre 2026.</p><h3>Titolare</h3><p>Gek AI Technologies. Contatto: ${contact}.</p><h3>Dati trattati</h3><p>Nome, email e immagine dell’account; nickname, data di nascita, stato e lingua se li inserisci; messaggi, allegati e widget; posizione se autorizzata; dati tecnici di connessione.</p><h3>Finalità e basi giuridiche</h3><p>Fornire il servizio richiesto (contratto), proteggerlo dagli abusi (legittimo interesse) e usare la posizione (consenso).</p><h3>Fornitori</h3><p>GitHub Pages (sito), Supabase (accesso e chat), Cloudflare (server), Google Gemini (risposte), Open-Meteo, Google News, Bing, ANSA e Wikipedia (ricerche), BigDataCloud (nome della città dalle coordinate), Google Fonts ed esm.sh (risorse della pagina). La voce può essere elaborata dal fornitore del browser. Alcuni fornitori possono trattare dati fuori dallo Spazio Economico Europeo.</p><h3>Conservazione</h3><p>Sul dispositivo fino alla cancellazione dei dati del browser; nel cloud fino alla cancellazione delle chat o dell’account.</p><h3>Diritti</h3><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, revocare il consenso e presentare reclamo al Garante per la protezione dei dati personali.</p>`],
+      terms: ['Termini e condizioni', `<p>Bozza del 27 dicembre 2026.</p><h3>Servizio</h3><p>PragMatrix è un assistente basato su intelligenza artificiale, offerto così com’è. Può sbagliare: verifica le informazioni importanti. Non sostituisce medici, avvocati o consulenti.</p><h3>Uso consentito</h3><p>È vietato usarlo per attività illegali, per danneggiare altri, violare diritti o sovraccaricare il servizio.</p><h3>Contenuti</h3><p>Sei responsabile di ciò che inserisci e di come usi le risposte.</p><h3>Modifiche e contatti</h3><p>Funzioni e termini possono cambiare. Contatto: ${contact}.</p>`],
+      about: ['Info aggiuntive', '<p>PragMatrix AI, Pragma 1.6, di Gek AI Technologies. Le risposte sono generate con modelli Google Gemini. Meteo: Open-Meteo. Ricerche: Wikipedia e fonti di notizie.</p>'],
+      help: ['Guida', '<p><b>Meteo:</b> “che tempo fa a Genazzano?”</p><p><b>Notizie:</b> “ultime notizie Italia”.</p><p><b>Quiz:</b> “quiz di 20 domande su…”.</p><p><b>Widget:</b> “metti un timer di 10 minuti”.</p><p><b>Live:</b> parla con Pragma dal menu laterale.</p>'],
+      keys: ['Scorciatoie da tastiera', '<p><b>Ctrl+/</b> questo elenco</p><p><b>Ctrl+Shift+O</b> nuova chat</p><p><b>Ctrl+K</b> cerca nelle chat</p><p><b>Esc</b> chiudi</p>'],
+    };
+    function panel(type) {
+      profileDropdown.classList.remove('open'); closeDrawers();
+      const body = document.getElementById('panelBody'), title = document.getElementById('panelTitle');
+      const button = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'submit'; b.style.cssText = 'width:100%;margin-top:8px'; b.textContent = label; b.onclick = () => fn(b); body.appendChild(b); };
+      const area = (value) => { const t = document.createElement('textarea'); t.value = value; body.appendChild(t); return t; };
+      body.innerHTML = '';
+      if (LEGAL[type]) { [title.textContent] = LEGAL[type]; body.innerHTML = LEGAL[type][1]; }
+      else if (type === 'limits') {
+        title.textContent = 'Limiti di utilizzo';
+        body.innerHTML = `<p>Chat salvate: ${chats.length}. Messaggi totali: ${chats.reduce((n, c) => n + c.entries.length, 0)}.</p><p>Il numero di richieste è limitato dalla quota del servizio AI, condivisa fra tutti gli utenti. Se le risposte si bloccano, riprova più tardi.</p>`;
+      } else if (type === 'context') {
+        title.textContent = 'Contesto personale'; body.innerHTML = '<p>Scrivi cosa Pragma deve sapere di te. Viene inviato insieme ai tuoi messaggi.</p>';
+        const t = area(pref('context')); button('Salva', (b) => { pref('context', t.value.trim()); b.textContent = 'Salvato'; });
+      } else if (type === 'theme') {
+        title.textContent = 'Tema';
+        [['Blu', ''], ['Viola', 'viola'], ['Verde', 'verde'], ['Nero', 'nero']].forEach(([label, v]) => button(label, () => { pref('accent', v); document.documentElement.dataset.accent = v; }));
+      } else if (type === 'mark') {
+        title.textContent = 'Firma nei file esportati'; body.innerHTML = '<p>Aggiunge “Creato con PragMatrix AI” in fondo alle chat esportate.</p>';
+        button(pref('mark') ? 'Disattiva' : 'Attiva', () => { pref('mark', pref('mark') ? '' : '1'); panel('mark'); });
+      } else if (type === 'import') {
+        title.textContent = 'Importa informazioni'; body.innerHTML = '<p>Scegli un file di testo: il contenuto viene aggiunto al contesto personale (massimo 1500 caratteri).</p>';
+        const f = document.createElement('input'); f.type = 'file'; f.accept = '.txt,.md,.json,.csv'; body.appendChild(f);
+        f.onchange = async () => { if (!f.files[0]) return; pref('context', `${pref('context')}\n${await f.files[0].text()}`.trim().slice(0, 1500)); panel('context'); };
+      } else if (type === 'feedback') {
+        title.textContent = 'Invia feedback'; const t = area(''); t.placeholder = 'Cosa possiamo migliorare?';
+        button(FEEDBACK_EMAIL ? 'Invia per email' : 'Copia il testo', async (b) => {
+          if (FEEDBACK_EMAIL) location.href = `mailto:${FEEDBACK_EMAIL}?subject=Feedback PragMatrix&body=${encodeURIComponent(t.value)}`;
+          else { try { await navigator.clipboard.writeText(t.value); b.textContent = 'Copiato'; } catch (_) { t.select(); } }
+        });
+      }
+      document.getElementById('panelModal').classList.add('open');
+    }
+    async function shareChat() {
+      profileDropdown.classList.remove('open');
+      const c = chats.find((x) => x.id === activeChatId);
+      if (!c) return alert('Apri prima una chat.');
+      const text = c.entries.map((e) => `Tu: ${e.text}\nPragma: ${e.reply}`).join('\n\n');
+      try { if (navigator.share) await navigator.share({ title: c.title, text }); else { await navigator.clipboard.writeText(text); alert('Chat copiata.'); } } catch (_) {}
+    }
+    document.documentElement.dataset.accent = pref('accent');
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') { document.getElementById('panelModal').classList.remove('open'); profileDropdown.classList.remove('open'); }
+      if (!e.ctrlKey && !e.metaKey) return;
+      if (e.key === '/' || (e.shiftKey && e.code === 'Digit7')) { e.preventDefault(); panel('keys'); }
+      else if (e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); startNewChat(); }
+      else if (e.key.toLowerCase() === 'k') { e.preventDefault(); toggleSidebar(true); lens.onclick(); }
+    });
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

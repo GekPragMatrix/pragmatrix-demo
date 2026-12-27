@@ -112,72 +112,37 @@
     }
 
     .drawer-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(10px);
-      z-index: 18;
-      opacity: 0;
-      transition: opacity 0.25s var(--ease-spring);
+      display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
+      backdrop-filter: blur(10px); z-index: 18; opacity: 0; transition: opacity 0.25s var(--ease-spring);
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
     .menu-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(6, 7, 10, 0.52);
-      backdrop-filter: blur(10px) saturate(130%);
-      z-index: 90;
-      animation: backdropFade 0.2s var(--ease-spring) both;
+      display: none; position: fixed; inset: 0; background: rgba(6, 7, 10, 0.52);
+      backdrop-filter: blur(10px) saturate(130%); z-index: 90; animation: backdropFade 0.2s var(--ease-spring) both;
     }
     .menu-backdrop.open { display: block; }
 
     .menu-stage {
-      display: none;
-      position: fixed;
-      inset: 0;
-      z-index: 100;
-      pointer-events: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
+      display: none; position: fixed; inset: 0; z-index: 100; pointer-events: none;
+      align-items: center; justify-content: center; padding: 20px;
     }
     .menu-stage.open { display: flex; }
 
     .sidebar {
-      width: 248px;
-      padding: 12px 10px 12px 12px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      flex-shrink: 0;
-      z-index: 20;
-      animation: floatIn 0.55s var(--ease-spring) both;
-      transition: transform 0.36s var(--ease-spring);
+      width: 248px; padding: 12px 10px 12px 12px; display: flex; flex-direction: column; gap: 14px;
+      flex-shrink: 0; z-index: 20; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
       background: linear-gradient(160deg, rgba(255, 255, 255, 0.08) 0%, rgba(12, 13, 16, 0.78) 42%, rgba(9, 10, 12, 0.88) 100%);
-      backdrop-filter: blur(22px) saturate(140%);
-      border: 1px solid var(--border-card);
-      border-radius: 26px;
-      padding: 16px 14px;
-      display: flex;
-      flex-direction: column;
-      box-shadow: var(--glass-card);
+      backdrop-filter: blur(22px) saturate(140%); border: 1px solid var(--border-card); border-radius: 26px;
+      padding: 16px 14px; display: flex; flex-direction: column; box-shadow: var(--glass-card);
     }
 
     .brand {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      text-decoration: none;
-      color: var(--text-white);
-      margin-bottom: 16px;
-      transition: transform 0.25s var(--ease-spring);
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; color: var(--text-white); margin-bottom: 16px; transition: transform 0.25s var(--ease-spring);
     }
     .brand:hover { transform: scale(1.03); }
     .brand img { width: 22px; height: 22px; object-fit: contain; }
@@ -188,20 +153,9 @@
     .menu-list { display: flex; flex-direction: column; gap: 9px; }
 
     .pill-btn {
-      width: 100%;
-      height: 36px;
-      background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, var(--bg-btn) 100%);
-      border: 1px solid var(--border-btn);
-      border-radius: 999px;
-      color: var(--text-white);
-      font-size: 13px;
-      font-weight: 600;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      cursor: pointer;
-      box-shadow: var(--glass-pill);
+      width: 100%; height: 36px; background: linear-gradient(180deg, rgba(255, 255, 255, 0.1) 0%, var(--bg-btn) 100%);
+      border: 1px solid var(--border-btn); border-radius: 999px; color: var(--text-white); font-size: 13px; font-weight: 600;
+      display: flex; align-items: center; justify-content: center; gap: 8px; cursor: pointer; box-shadow: var(--glass-pill);
       transition: transform 0.24s var(--ease-bounce), box-shadow 0.22s var(--ease-spring), border-color 0.2s ease;
     }
     .pill-btn:hover { border-color: rgba(255, 255, 255, 0.28); transform: translateY(-2px) scale(1.01); box-shadow: var(--glass-pill-hover); }
@@ -209,23 +163,15 @@
     .pill-btn svg { width: 15px; height: 15px; flex-shrink: 0; }
 
     .sub-menu {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
+      display: grid; grid-template-rows: 0fr; opacity: 0;
       transition: grid-template-rows 0.3s var(--ease-spring), opacity 0.22s ease, margin 0.28s var(--ease-spring);
     }
     .sub-menu.open { grid-template-rows: 1fr; opacity: 1; margin-top: -2px; margin-bottom: 2px; }
     .sub-menu-inner { overflow: hidden; display: flex; flex-direction: column; gap: 5px; padding: 2px 8px; }
     .sub-pill-btn {
-      width: 100%;
-      height: 28px;
-      border-radius: 999px;
+      width: 100%; height: 28px; border-radius: 999px;
       background: linear-gradient(180deg, rgba(255, 255, 255, 0.07) 0%, rgba(12, 13, 16, 0.78) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.11);
-      color: #d6dae2;
-      font-size: 11px;
-      font-weight: 600;
-      cursor: pointer;
+      border: 1px solid rgba(255, 255, 255, 0.11); color: #d6dae2; font-size: 11px; font-weight: 600; cursor: pointer;
       transition: transform 0.18s var(--ease-spring), border-color 0.18s ease;
     }
     .sub-pill-btn:hover { transform: translateX(3px); border-color: rgba(255, 255, 255, 0.3); }
@@ -237,12 +183,7 @@
     .chat-header svg { width: 17px; height: 17px; color: #757982; }
 
     .chat-login-prompt {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      padding: 8px;
-      border-radius: 16px;
+      display: flex; align-items: center; gap: 12px; cursor: pointer; padding: 8px; border-radius: 16px;
       transition: background 0.2s ease, transform 0.22s var(--ease-spring);
     }
     .chat-login-prompt:hover { background: rgba(255,255,255,0.05); transform: translateX(3px); }
@@ -250,32 +191,17 @@
     .chat-login-prompt p { font-size: 13.5px; font-weight: 600; line-height: 1.25; color: #dde0e6; }
 
     .profile-side-box {
-      display: none;
-      flex-direction: column;
-      gap: 8px;
-      padding: 10px;
-      margin-bottom: 10px;
-      border-radius: 16px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: none; flex-direction: column; gap: 8px; padding: 10px; margin-bottom: 10px;
+      border-radius: 16px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
       animation: msgIn 0.28s var(--ease-spring) both;
     }
     .profile-side-box.active { display: flex; }
     .profile-side-top { display: flex; align-items: center; gap: 10px; cursor: pointer; }
     .profile-avatar-badge {
-      width: 34px;
-      height: 34px;
-      border-radius: 11px;
+      width: 34px; height: 34px; border-radius: 11px;
       background: linear-gradient(160deg, rgba(255,255,255,0.22) 0%, rgba(28,30,36,0.92) 100%);
-      border: 1px solid rgba(255,255,255,0.26);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 13px;
-      font-weight: 800;
-      color: #fff;
-      flex-shrink: 0;
-      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.26); display: flex; align-items: center; justify-content: center;
+      font-size: 13px; font-weight: 800; color: #fff; flex-shrink: 0; overflow: hidden;
     }
     .profile-avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
     .profile-side-meta { min-width: 0; flex: 1; }
@@ -283,72 +209,38 @@
     .profile-side-status { font-size: 10.5px; color: #aeb3be; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-side-actions { display: flex; gap: 6px; }
     .profile-mini-btn {
-      flex: 1;
-      height: 26px;
-      border-radius: 999px;
-      border: 1px solid rgba(255,255,255,0.14);
-      background: rgba(255,255,255,0.06);
-      color: #e6e9ef;
-      font-size: 10.5px;
-      font-weight: 600;
-      cursor: pointer;
+      flex: 1; height: 26px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.14);
+      background: rgba(255,255,255,0.06); color: #e6e9ef; font-size: 10.5px; font-weight: 600; cursor: pointer;
       transition: background 0.16s ease, transform 0.16s var(--ease-spring);
     }
     .profile-mini-btn:hover { background: rgba(255,255,255,0.14); transform: translateY(-1px); }
 
     .chat-history { display: none; flex-direction: column; gap: 5px; overflow-y: auto; padding-right: 2px; flex: 1; min-height: 0; }
     .history-item {
-      position: relative;
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 10px;
-      border-radius: 13px;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--text-gray);
-      cursor: pointer;
-      border: 1px solid transparent;
+      position: relative; display: flex; align-items: center; gap: 6px; padding: 8px 10px; border-radius: 13px;
+      font-size: 12px; font-weight: 500; color: var(--text-gray); cursor: pointer; border: 1px solid transparent;
       animation: msgIn 0.28s var(--ease-spring) both;
       transition: background 0.18s ease, border-color 0.18s ease, transform 0.2s var(--ease-spring);
     }
     .history-item:hover, .history-item.menu-open {
-      background: rgba(255, 255, 255, 0.08);
-      border-color: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      transform: translateX(2px);
+      background: rgba(255, 255, 255, 0.08); border-color: rgba(255, 255, 255, 0.14); color: #fff; transform: translateX(2px);
     }
     .history-item.active {
       background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(26,28,34,0.86) 100%);
-      border-color: rgba(255, 255, 255, 0.24);
-      color: #fff;
-      font-weight: 600;
+      border-color: rgba(255, 255, 255, 0.24); color: #fff; font-weight: 600;
     }
     .history-title { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .history-hover-menu {
-      position: absolute;
-      right: 6px;
-      top: 50%;
-      transform: translateY(-50%) translateX(6px) scale(0.92);
-      display: inline-flex;
-      align-items: center;
-      gap: 3px;
-      padding: 3px;
-      border-radius: 10px;
+      position: absolute; right: 6px; top: 50%; transform: translateY(-50%) translateX(6px) scale(0.92);
+      display: inline-flex; align-items: center; gap: 3px; padding: 3px; border-radius: 10px;
       background: linear-gradient(165deg, rgba(34, 37, 44, 0.96) 0%, rgba(14, 15, 19, 0.98) 100%);
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.16s ease, transform 0.24s var(--ease-bounce);
-      z-index: 25;
+      border: 1px solid rgba(255, 255, 255, 0.2); box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+      opacity: 0; pointer-events: none; transition: opacity 0.16s ease, transform 0.24s var(--ease-bounce); z-index: 25;
     }
     .history-item:hover .history-hover-menu,
     .history-item.menu-open .history-hover-menu {
-      opacity: 1;
-      pointer-events: auto;
-      transform: translateY(-50%) translateX(0) scale(1);
+      opacity: 1; pointer-events: auto; transform: translateY(-50%) translateX(0) scale(1);
     }
     .history-action-btn {
       width: 24px; height: 24px; border-radius: 7px; border: none; background: transparent;
@@ -358,59 +250,29 @@
     .history-action-btn.delete:hover { background: rgba(239, 68, 68, 0.24); color: #fca5a5; }
 
     .main {
-      flex: 1;
-      position: relative;
-      display: flex;
-      flex-direction: column;
-      height: 100dvh;
-      padding: 14px 22px calc(18px + env(safe-area-inset-bottom));
-      min-width: 0;
+      flex: 1; position: relative; display: flex; flex-direction: column; height: 100dvh;
+      padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); min-width: 0;
     }
 
     .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; flex-shrink: 0; position: relative; }
     .mobile-toggle {
-      display: none;
-      margin-right: auto;
-      background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.8) 100%);
-      border: 1px solid var(--border-btn);
-      color: var(--text-white);
-      border-radius: 10px;
-      padding: 6px 10px;
-      cursor: pointer;
+      display: none; margin-right: auto; background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.8) 100%);
+      border: 1px solid var(--border-btn); color: var(--text-white); border-radius: 10px; padding: 6px 10px; cursor: pointer;
     }
 
     .login-top {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(255,255,255,0.05);
-      border: 1px solid rgba(255,255,255,0.12);
-      color: var(--text-white);
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      padding: 5px 12px;
-      border-radius: 999px;
-      transition: background 0.2s ease, transform 0.22s var(--ease-spring);
+      display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.12); color: var(--text-white); font-size: 12.5px; font-weight: 600;
+      cursor: pointer; padding: 5px 12px; border-radius: 999px; transition: background 0.2s ease, transform 0.22s var(--ease-spring);
     }
     .login-top:hover { background: rgba(255,255,255,0.11); transform: translateY(-1px); }
     .login-top svg { width: 17px; height: 17px; }
 
     .profile-dropdown {
-      position: absolute;
-      top: calc(100% + 8px);
-      right: 0;
-      width: 234px;
+      position: absolute; top: calc(100% + 8px); right: 0; width: 234px;
       background: linear-gradient(170deg, rgba(34, 36, 43, 0.98) 0%, rgba(14, 15, 19, 0.99) 100%);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 18px;
-      padding: 8px;
-      display: none;
-      flex-direction: column;
-      gap: 4px;
-      box-shadow: var(--glass-card);
-      z-index: 60;
-      animation: msgIn 0.2s var(--ease-spring) both;
+      border: 1px solid rgba(255,255,255,0.2); border-radius: 18px; padding: 8px; display: none; flex-direction: column;
+      gap: 4px; box-shadow: var(--glass-card); z-index: 60; animation: msgIn 0.2s var(--ease-spring) both;
     }
     .profile-dropdown.open { display: flex; }
     .profile-drop-header { padding: 8px 10px; border-bottom: 1px solid rgba(255,255,255,0.1); margin-bottom: 4px; }
@@ -424,35 +286,20 @@
     .profile-drop-btn.danger { color: #fca5a5; }
 
     .center-area {
-      flex: 1;
-      min-height: 0;
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: flex-start;
-      overflow-y: auto;
-      padding: 12px 6px 28px;
-      scroll-behavior: smooth;
+      flex: 1; min-height: 0; width: 100%; display: flex; flex-direction: column; align-items: center;
+      justify-content: flex-start; overflow-y: auto; padding: 12px 6px 28px; scroll-behavior: smooth;
     }
 
     .hero { text-align: center; max-width: 780px; margin: auto; animation: floatIn 0.72s var(--ease-spring) both; }
     .hero.hidden { display: none; }
     .hero-owl {
       width: 72px; height: 72px; object-fit: contain; margin: 0 auto 14px; display: block;
-      animation: owlBreath 4.2s ease-in-out infinite;
-      transition: transform 0.35s var(--ease-bounce);
+      animation: owlBreath 4.2s ease-in-out infinite; transition: transform 0.35s var(--ease-bounce);
     }
     .hero-owl:hover { transform: scale(1.1) rotate(-4deg); }
     .hero h1 {
-      font-size: clamp(32px, 4.2vw, 48px);
-      font-weight: 700;
-      letter-spacing: -0.025em;
-      line-height: 1.1;
-      color: #ffffff;
-      margin-bottom: 14px;
-      min-height: 1.15em;
-      transition: opacity 0.25s ease;
+      font-size: clamp(32px, 4.2vw, 48px); font-weight: 700; letter-spacing: -0.025em; line-height: 1.1;
+      color: #ffffff; margin-bottom: 14px; min-height: 1.15em;
     }
     .hero h1.swap-out { animation: heroPhraseSwapOut 0.26s var(--ease-spring) forwards; }
     .hero h1.swap-in { animation: heroPhraseSwapIn 0.46s var(--ease-spring) forwards; }
@@ -489,26 +336,11 @@
     }
 
     .bird-loader {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 4px 10px 4px 4px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.05);
-      border: 1px solid rgba(255, 255, 255, 0.12);
+      display: inline-flex; align-items: center; gap: 8px; padding: 4px 10px 4px 4px;
+      border-radius: 999px; background: rgba(255, 255, 255, 0.05); border: 1px solid rgba(255, 255, 255, 0.12);
     }
-    .bird-loader img {
-      width: 22px;
-      height: 22px;
-      object-fit: contain;
-      animation: wingFlap 0.72s ease-in-out infinite;
-    }
-    .bird-loader span {
-      font-size: 11.5px;
-      font-weight: 600;
-      color: #c8cdd8;
-      letter-spacing: 0.01em;
-    }
+    .bird-loader img { width: 22px; height: 22px; object-fit: contain; animation: wingFlap 0.72s ease-in-out infinite; }
+    .bird-loader span { font-size: 11.5px; font-weight: 600; color: #c8cdd8; letter-spacing: 0.01em; }
 
     .code-box {
       margin: 10px 0; border-radius: 16px; border: 1px solid rgba(255, 255, 255, 0.16);
@@ -799,36 +631,36 @@
         <div class="mode-grid">
           <button type="button" class="mode-tile" data-mode-key="Music" onclick="selectModeTile('Music', 'Workflow Exec', 'chat')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M9 18V5l12-2v13h-2V7.3l-8 1.1V18a3 3 0 1 1-2-2.83V18z"/></svg>
-            <span>Music</span>
+            <span data-i18n="tileMusic">Music</span>
           </button>
           <button type="button" class="mode-tile" data-mode-key="Videos" onclick="selectModeTile('Videos', 'Workflow Exec', 'image')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1.2l3.4-1.9A1 1 0 0 1 22 6.2v11.6a1 1 0 0 1-1.6.88L17 16.8V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6z"/></svg>
-            <span>Videos</span>
+            <span data-i18n="tileVideos">Videos</span>
           </button>
           <button type="button" class="mode-tile" data-mode-key="Codes" onclick="selectModeTile('Codes', 'Deep Synthesis', 'chat')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z"/><path d="m10 12-2 2 2 2M14 12l2 2-2 2"/></svg>
-            <span>Codes</span>
+            <span data-i18n="tileCodes">Codes</span>
           </button>
           <button type="button" class="mode-tile" data-mode-key="Image" onclick="selectModeTile('Image', 'Enhanced Chat', 'image')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M4 5a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5zm4 4a1.5 1.5 0 1 0 0 3 1.5 1.5 0 0 0 0-3zm-2 9h12l-3.6-4.8-2.7 3.4-1.9-2.2L6 18z"/></svg>
-            <span>Image</span>
+            <span data-i18n="tileImage">Image</span>
           </button>
           <button type="button" class="mode-tile" data-mode-key="Slides" onclick="selectModeTile('Slides', 'Deep Synthesis', 'chat')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M5 4h11a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zm15 4v10a2 2 0 0 1-2 2H8v-2h10V8h2z"/></svg>
-            <span>Slides</span>
+            <span data-i18n="tileSlides">Slides</span>
           </button>
           <button type="button" class="mode-tile active" data-mode-key="Chat" onclick="selectModeTile('Chat', 'Enhanced Chat', 'chat')">
             <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M7 5h8a4 4 0 0 1 4 4v2a4 4 0 0 1-4 4h-3l-3.5 3v-3H7a4 4 0 0 1-4-4V9a4 4 0 0 1 4-4z"/></svg>
-            <span>Chat</span>
+            <span data-i18n="tileChat">Chat</span>
           </button>
         </div>
 
         <button type="button" class="popular-card" onclick="quickSend(t('storyPrompt')); closeAllPopovers();">
-          <div class="popular-label"><span>POPULAR</span><span>----</span></div>
+          <div class="popular-label"><span data-i18n="popular">POPULAR</span><span>----</span></div>
           <div class="popular-art">
-            <strong>AI STORY<br />GENERATOR</strong>
+            <strong data-i18n="storyArtTitle">AI STORY<br />GENERATOR</strong>
             <div class="popular-tags">
-              <i>Romance</i><i>Detective</i><i>Adventure</i>
+              <i data-i18n="tagRomance">Romance</i><i data-i18n="tagDetective">Detective</i><i data-i18n="tagAdventure">Adventure</i>
             </div>
           </div>
           <div class="popular-caption" data-i18n="aiMiniseries">AI miniseries</div>
@@ -870,12 +702,14 @@
           </div>
         </div>
 
-        <button type="button" class="pill-btn" data-i18n="moreOptions" onclick="toggleSubMenu('moreSub')">More Options</button>
+        <button type="button" class="pill-btn" onclick="toggleSubMenu('moreSub')">
+          <span data-i18n="moreOptions">More Options</span>
+        </button>
         <div class="sub-menu" id="moreSub">
           <div class="sub-menu-inner">
-            <button type="button" class="sub-pill-btn active" id="subEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
-            <button type="button" class="sub-pill-btn" id="subDeep" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
-            <button type="button" class="sub-pill-btn" id="subWorkflow" onclick="setMode('Workflow Exec')">Workflow Exec</button>
+            <button type="button" class="sub-pill-btn active" id="subEnhanced" data-i18n="modeEnhanced" onclick="setMode('Enhanced Chat')">Enhanced Chat</button>
+            <button type="button" class="sub-pill-btn" id="subDeep" data-i18n="modeDeep" onclick="setMode('Deep Synthesis')">Deep Synthesis</button>
+            <button type="button" class="sub-pill-btn" id="subWorkflow" data-i18n="modeWorkflow" onclick="setMode('Workflow Exec')">Workflow Exec</button>
           </div>
         </div>
       </div>
@@ -977,13 +811,13 @@
           <span class="green-dot"></span>
         </button>
 
-        <span class="gek-disclaimer">Gek AI Technologies · Pragma 1.6</span>
+        <span class="gek-disclaimer" data-i18n="disclaimer">Gek AI Technologies · Pragma 1.6</span>
       </div>
     </div>
   </main>
 
   <div class="cookie-card" id="cookieCard">
-    <p data-i18n="cookieText">Cookies enable this site to function correctly, help measure its usage, and support marketing activities. You can manage your cookie preferences at any time. Learn more about our cookie policy.</p>
+    <p data-i18n="cookieText">Cookies enable this site to function correctly, help measure usage, and support marketing activities.</p>
     <div class="cookie-btns">
       <button type="button" class="cookie-btn" data-i18n="accept" onclick="setCookiePreference('accepted')">Accept</button>
       <button type="button" class="cookie-btn" data-i18n="decline" onclick="setCookiePreference('declined')">Decline</button>
@@ -1037,7 +871,7 @@
       </div>
 
       <div id="authRegisterView" style="display:none">
-        <p id="regStepDesc">Passo 1 di 5 · Nome</p>
+        <p id="regStepDesc">1 / 5 · Nome</p>
         <div class="stepper-dots">
           <div class="stepper-dot" id="dot0"></div>
           <div class="stepper-dot" id="dot1"></div>
@@ -1180,35 +1014,51 @@
     const I18N = {
       Italiano: {
         htmlLang: "it",
-        newChat: "New Chat",
-        aiMedia: "AI Picture and Videos",
-        plugins: "Plugins",
-        synthesis: "Synthesis",
-        table: "Table",
-        moreOptions: "More Options",
+        newChat: "Nuova chat",
+        aiMedia: "Immagini e video IA",
+        plugins: "Plugin",
+        synthesis: "Sintesi",
+        table: "Tabella",
+        moreOptions: "Altre opzioni",
+        modeEnhanced: "Chat avanzata",
+        modeDeep: "Sintesi profonda",
+        modeWorkflow: "Esecuzione workflow",
+        tileMusic: "Musica",
+        tileVideos: "Video",
+        tileCodes: "Codice",
+        tileImage: "Immagini",
+        tileSlides: "Slide",
+        tileChat: "Chat",
+        popular: "POPOLARE",
+        storyArtTitle: "GENERATORE<br />STORIE IA",
+        tagRomance: "Romance",
+        tagDetective: "Giallo",
+        tagAdventure: "Avventura",
         chatTitle: "Chat",
         loginPrompt: "Accedi per salvare<br />le tue chat<br />Pragma",
-        loginTop: "Log-In",
+        loginTop: "Accedi",
         settings: "Impostazioni",
         info: "Informazioni",
         logout: "Esci",
         placeholder: "Chiedi qualsiasi cosa a Pragma...",
-        modeTitle: "Mode",
+        modeTitle: "Modalità",
         working: "Attivo",
-        aiMiniseries: "Miniserie AI",
+        aiMiniseries: "Miniserie IA",
         attachFile: "Allega file / doc",
         voiceDictation: "Dettatura vocale",
         tierMediumDesc: "Equilibrio velocità e sintesi",
         tierProDesc: "Analisi più estesa e dettagliata",
         tierFastDesc: "Risposte immediate a bassa latenza",
+        heroGuestTitle: "Less noise. Clearer calls.",
         heroSubtitle: "Sintesi multi-fonte, output strutturati e<br />workflow automatizzati su Pragma 1.6.",
         heroPhrases: [
           "Cosa si fa oggi, {name}?",
-          "Less noise. Clearer calls.",
           "Pronto a fare ordine, {name}?",
-          "Che idea costruiamo oggi, {name}?"
+          "Che idea costruiamo oggi, {name}?",
+          "Da dove partiamo, {name}?"
         ],
         thinking: "Pragma sta battendo le ali...",
+        disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "I cookie permettono il corretto funzionamento del sito, aiutano a misurare l'uso e a migliorare l'esperienza.",
         accept: "Accetta",
         decline: "Rifiuta",
@@ -1250,6 +1100,20 @@
         synthesis: "Synthesis",
         table: "Table",
         moreOptions: "More Options",
+        modeEnhanced: "Enhanced Chat",
+        modeDeep: "Deep Synthesis",
+        modeWorkflow: "Workflow Exec",
+        tileMusic: "Music",
+        tileVideos: "Videos",
+        tileCodes: "Codes",
+        tileImage: "Image",
+        tileSlides: "Slides",
+        tileChat: "Chat",
+        popular: "POPULAR",
+        storyArtTitle: "AI STORY<br />GENERATOR",
+        tagRomance: "Romance",
+        tagDetective: "Detective",
+        tagAdventure: "Adventure",
         chatTitle: "Chat",
         loginPrompt: "Log-in to save<br />your Pragma<br />Chats",
         loginTop: "Log-In",
@@ -1265,14 +1129,16 @@
         tierMediumDesc: "Balance of speed and synthesis",
         tierProDesc: "Deeper, more detailed analysis",
         tierFastDesc: "Instant low-latency answers",
+        heroGuestTitle: "Less noise. Clearer calls.",
         heroSubtitle: "Multi-source synthesis, structured outputs, and<br />automated workflows on Pragma 1.6.",
         heroPhrases: [
           "What are we doing today, {name}?",
-          "Less noise. Clearer calls.",
           "Ready to cut the noise, {name}?",
-          "What should we build today, {name}?"
+          "What should we build today, {name}?",
+          "Where do we start, {name}?"
         ],
         thinking: "Pragma is flapping its wings...",
+        disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Cookies enable this site to function correctly, help measure usage, and support marketing activities.",
         accept: "Accept",
         decline: "Decline",
@@ -1314,6 +1180,20 @@
         synthesis: "Síntesis",
         table: "Tabla",
         moreOptions: "Más opciones",
+        modeEnhanced: "Chat mejorado",
+        modeDeep: "Síntesis profunda",
+        modeWorkflow: "Ejecución de flujo",
+        tileMusic: "Música",
+        tileVideos: "Videos",
+        tileCodes: "Código",
+        tileImage: "Imagen",
+        tileSlides: "Diapositivas",
+        tileChat: "Chat",
+        popular: "POPULAR",
+        storyArtTitle: "GENERADOR<br />HISTORIAS IA",
+        tagRomance: "Romance",
+        tagDetective: "Detective",
+        tagAdventure: "Aventura",
         chatTitle: "Chat",
         loginPrompt: "Inicia sesión para<br />guardar tus chats<br />de Pragma",
         loginTop: "Iniciar sesión",
@@ -1329,14 +1209,16 @@
         tierMediumDesc: "Equilibrio entre velocidad y síntesis",
         tierProDesc: "Análisis más extenso y detallado",
         tierFastDesc: "Respuestas inmediatas de baja latencia",
+        heroGuestTitle: "Less noise. Clearer calls.",
         heroSubtitle: "Síntesis multifuente, salidas estructuradas y<br />flujos automatizados en Pragma 1.6.",
         heroPhrases: [
           "¿Qué hacemos hoy, {name}?",
-          "Less noise. Clearer calls.",
           "¿Listo para ordenar ideas, {name}?",
-          "¿Qué creamos hoy, {name}?"
+          "¿Qué creamos hoy, {name}?",
+          "¿Por dónde empezamos, {name}?"
         ],
         thinking: "Pragma está batiendo alas...",
+        disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Las cookies permiten que el sitio funcione correctamente y ayudan a medir su uso.",
         accept: "Aceptar",
         decline: "Rechazar",
@@ -1378,6 +1260,20 @@
         synthesis: "Synthèse",
         table: "Tableau",
         moreOptions: "Plus d'options",
+        modeEnhanced: "Chat avancé",
+        modeDeep: "Synthèse profonde",
+        modeWorkflow: "Exécution workflow",
+        tileMusic: "Musique",
+        tileVideos: "Vidéos",
+        tileCodes: "Code",
+        tileImage: "Image",
+        tileSlides: "Slides",
+        tileChat: "Chat",
+        popular: "POPULAIRE",
+        storyArtTitle: "GÉNÉRATEUR<br />HISTOIRES IA",
+        tagRomance: "Romance",
+        tagDetective: "Enquête",
+        tagAdventure: "Aventure",
         chatTitle: "Chat",
         loginPrompt: "Connectez-vous<br />pour sauvegarder<br />vos chats Pragma",
         loginTop: "Connexion",
@@ -1393,14 +1289,16 @@
         tierMediumDesc: "Équilibre entre vitesse et synthèse",
         tierProDesc: "Analyse plus poussée et détaillée",
         tierFastDesc: "Réponses rapides à faible latence",
+        heroGuestTitle: "Less noise. Clearer calls.",
         heroSubtitle: "Synthèse multi-sources, sorties structurées et<br />workflows automatisés sur Pragma 1.6.",
         heroPhrases: [
           "Qu'est-ce qu'on fait aujourd'hui, {name} ?",
-          "Less noise. Clearer calls.",
           "Prêt à clarifier tout ça, {name} ?",
-          "Quel projet lance-t-on, {name} ?"
+          "Quel projet lance-t-on, {name} ?",
+          "Par où commence-t-on, {name} ?"
         ],
         thinking: "Pragma bat des ailes...",
+        disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Les cookies assurent le bon fonctionnement du site et aident à mesurer l'audience.",
         accept: "Accepter",
         decline: "Refuser",
@@ -1442,6 +1340,20 @@
         synthesis: "Synthese",
         table: "Tabelle",
         moreOptions: "Mehr Optionen",
+        modeEnhanced: "Erweiterter Chat",
+        modeDeep: "Tiefe Synthese",
+        modeWorkflow: "Workflow-Ausführung",
+        tileMusic: "Musik",
+        tileVideos: "Videos",
+        tileCodes: "Code",
+        tileImage: "Bild",
+        tileSlides: "Folien",
+        tileChat: "Chat",
+        popular: "BELIEBT",
+        storyArtTitle: "KI-STORY<br />GENERATOR",
+        tagRomance: "Romance",
+        tagDetective: "Krimi",
+        tagAdventure: "Abenteuer",
         chatTitle: "Chat",
         loginPrompt: "Anmelden, um<br />Pragma-Chats<br />zu speichern",
         loginTop: "Anmelden",
@@ -1457,14 +1369,16 @@
         tierMediumDesc: "Balance aus Tempo und Synthese",
         tierProDesc: "Tiefere, detaillierte Analyse",
         tierFastDesc: "Sofortige Antworten mit geringer Latenz",
+        heroGuestTitle: "Less noise. Clearer calls.",
         heroSubtitle: "Multi-Source-Synthese, strukturierte Outputs und<br />Workflows auf Pragma 1.6.",
         heroPhrases: [
           "Was machen wir heute, {name}?",
-          "Less noise. Clearer calls.",
           "Bereit für Klarheit, {name}?",
-          "Was bauen wir heute, {name}?"
+          "Was bauen wir heute, {name}?",
+          "Wo starten wir, {name}?"
         ],
         thinking: "Pragma schlägt mit den Flügeln...",
+        disclaimer: "Gek AI Technologies · Pragma 1.6",
         cookieText: "Cookies ermöglichen den Betrieb dieser Website und helfen bei der Messung der Nutzung.",
         accept: "Akzeptieren",
         decline: "Ablehnen",
@@ -1534,17 +1448,42 @@
     let settingsCookiePref = 'accepted';
     let heroPhraseIndex = 0;
 
+    function normalizeLanguage(rawLang) {
+      const v = String(rawLang || '').trim().toLowerCase();
+      if (v === 'it' || v === 'italiano' || v === 'italian') return 'Italiano';
+      if (v === 'en' || v === 'english' || v === 'inglese') return 'English';
+      if (v === 'es' || v === 'español' || v === 'espanol' || v === 'spanish') return 'Español';
+      if (v === 'fr' || v === 'français' || v === 'francais' || v === 'french') return 'Français';
+      if (v === 'de' || v === 'deutsch' || v === 'german') return 'Deutsch';
+      return 'Italiano';
+    }
+
+    function isUserLoggedIn() {
+      return !!(currentUser || window.pmCurrentUser);
+    }
+
     function getActiveLanguage() {
-      return currentUser?.language || store.globalLanguage || 'Italiano';
+      const raw = currentUser?.language
+        || window.pmCurrentUser?.user_metadata?.language
+        || store.globalLanguage
+        || 'Italiano';
+      return normalizeLanguage(raw);
     }
     function t(key) {
       const lang = getActiveLanguage();
       return (I18N[lang] && I18N[lang][key]) || I18N.Italiano[key] || key;
     }
     function getUserDisplayName() {
-      const raw = currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || window.pmCurrentUser?.user_metadata?.name || '';
-      if (!raw) return 'PragMatrix';
-      return raw.split(' ')[0];
+      const raw = currentUser?.name
+        || window.pmCurrentUser?.user_metadata?.full_name
+        || window.pmCurrentUser?.user_metadata?.name
+        || '';
+      const clean = String(raw).trim();
+      if (!clean) {
+        const email = window.pmCurrentUser?.email || currentUser?.email || '';
+        return email ? email.split('@')[0] : '';
+      }
+      return clean.split(/\s+/)[0];
     }
     function calcAge(birthStr) {
       if (!birthStr) return null;
@@ -1557,6 +1496,20 @@
       return age >= 0 && age < 130 ? age : null;
     }
 
+    function formatModeLabel(modeKey) {
+      const map = {
+        'Enhanced Chat': t('modeEnhanced'),
+        'Deep Synthesis': t('modeDeep'),
+        'Workflow Exec': t('modeWorkflow'),
+      };
+      const base = map[modeKey] || modeKey;
+      if (currentModeTile && currentModeTile !== 'Chat') {
+        const tileKey = 'tile' + currentModeTile;
+        return `${base} · ${t(tileKey)}`;
+      }
+      return base;
+    }
+
     function applyTranslations() {
       const lang = getActiveLanguage();
       const dict = I18N[lang] || I18N.Italiano;
@@ -1565,22 +1518,28 @@
       document.querySelectorAll('[data-i18n]').forEach((el) => {
         const key = el.getAttribute('data-i18n');
         if (dict[key] !== undefined) {
-          if (key === 'loginPrompt' || key === 'heroSubtitle') el.innerHTML = dict[key];
+          if (key === 'loginPrompt' || key === 'heroSubtitle' || key === 'storyArtTitle') el.innerHTML = dict[key];
           else el.textContent = dict[key];
         }
       });
 
       input.placeholder = dict.placeholder;
-      if (!currentUser && !window.pmCurrentUser) {
+      document.getElementById('modeLabel').textContent = formatModeLabel(currentMode);
+
+      if (!isUserLoggedIn()) {
         document.getElementById('topAccountLabel').textContent = dict.loginTop;
       }
       updateHeroPhrase(false);
     }
 
     function updateHeroPhrase(animate = true) {
+      if (!isUserLoggedIn()) {
+        heroTitle.textContent = t('heroGuestTitle');
+        return;
+      }
       const phrases = t('heroPhrases');
       if (!Array.isArray(phrases) || !phrases.length) return;
-      const name = getUserDisplayName();
+      const name = getUserDisplayName() || 'Utente';
       const nextText = phrases[heroPhraseIndex % phrases.length].replace(/\{name\}/g, name);
       if (!animate) {
         heroTitle.textContent = nextText;
@@ -1596,7 +1555,7 @@
     }
 
     setInterval(() => {
-      if (!hero.classList.contains('hidden')) {
+      if (!hero.classList.contains('hidden') && isUserLoggedIn()) {
         heroPhraseIndex++;
         updateHeroPhrase(true);
       }
@@ -1617,7 +1576,7 @@
         const idx = store.users.findIndex((u) => u.id === currentUser.id);
         if (idx >= 0) store.users[idx] = currentUser;
         store.activeUserId = currentUser.id;
-        store.globalLanguage = currentUser.language || store.globalLanguage || 'Italiano';
+        store.globalLanguage = normalizeLanguage(currentUser.language || store.globalLanguage || 'Italiano');
       } else {
         store.activeUserId = null;
       }
@@ -1638,26 +1597,25 @@
 
     function syncAccountUI() {
       const supaUser = window.pmCurrentUser || null;
-      const isLogged = !!currentUser || !!supaUser;
+      const isLogged = isUserLoggedIn();
       loginPromptBox.style.display = isLogged ? 'none' : 'flex';
       profileSideBox.classList.toggle('active', isLogged);
 
       if (isLogged) {
-        const displayName = currentUser?.name || supaUser?.user_metadata?.full_name || 'PragMatrix';
-        const providerLabel = currentUser?.provider || (supaUser?.app_metadata?.provider ? String(supaUser.app_metadata.provider).toUpperCase() : 'Account');
+        const displayName = currentUser?.name || supaUser?.user_metadata?.full_name || 'Utente';
         const age = calcAge(currentUser?.birthday);
         const agePart = age !== null ? ` · ${age} ${t('yearsSuffix')}` : '';
         const statusText = (currentUser?.status || supaUser?.email || 'Online') + agePart;
         const avatarUrl = supaUser?.user_metadata?.avatar_url || supaUser?.user_metadata?.picture || '';
         const avatarEl = document.getElementById('sideAvatar');
 
-        document.getElementById('topAccountLabel').textContent = displayName.split(' ')[0];
+        document.getElementById('topAccountLabel').textContent = displayName.split(/\s+/)[0];
         if (avatarUrl) avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" />`;
-        else avatarEl.textContent = (displayName[0] || 'P').toUpperCase();
+        else avatarEl.textContent = (displayName[0] || 'U').toUpperCase();
         document.getElementById('sideName').textContent = displayName;
         document.getElementById('sideStatus').textContent = statusText;
         document.getElementById('dropName').textContent = displayName;
-        document.getElementById('dropNick').textContent = supaUser?.email || currentUser?.email || `@${currentUser?.nickname || 'pragmatrix'}`;
+        document.getElementById('dropNick').textContent = supaUser?.email || currentUser?.email || `@${currentUser?.nickname || 'utente'}`;
       } else {
         document.getElementById('topAccountLabel').textContent = t('loginTop');
         profileDropdown.classList.remove('open');
@@ -1678,7 +1636,7 @@
       document.getElementById('onbName').value = user.name || supaUser?.user_metadata?.full_name || '';
       document.getElementById('onbBirth').value = user.birthday || '';
       document.getElementById('onbStatus').value = user.status || '';
-      document.getElementById('onbLang').value = user.language || store.globalLanguage || 'Italiano';
+      document.getElementById('onbLang').value = normalizeLanguage(user.language || store.globalLanguage || 'Italiano');
       onboardingCookiePref = user.cookiePreference || store.cookiePreference || 'accepted';
       setOnboardingCookie(onboardingCookiePref);
 
@@ -1696,7 +1654,7 @@
       currentUser.name = document.getElementById('onbName').value.trim() || currentUser.name;
       currentUser.birthday = document.getElementById('onbBirth').value;
       currentUser.status = document.getElementById('onbStatus').value.trim() || 'Online';
-      currentUser.language = document.getElementById('onbLang').value || 'Italiano';
+      currentUser.language = normalizeLanguage(document.getElementById('onbLang').value || 'Italiano');
       currentUser.cookiePreference = onboardingCookiePref;
       currentUser.onboardingCompleted = true;
       store.cookiePreference = onboardingCookiePref;
@@ -1718,6 +1676,7 @@
         } catch (_) {}
       }
 
+      heroPhraseIndex = 0;
       syncAccountUI();
       closeAuthModal();
     }
@@ -1745,8 +1704,9 @@
         currentUser.nickname = existing.nickname || nick;
         currentUser.birthday = existing.birthday || meta.birthday || '';
         currentUser.status = existing.status || meta.status || '';
-        currentUser.language = existing.language || meta.language || store.globalLanguage || 'Italiano';
+        currentUser.language = normalizeLanguage(existing.language || meta.language || store.globalLanguage || 'Italiano');
         currentUser.cookiePreference = existing.cookiePreference || meta.cookie_preference || store.cookiePreference || null;
+        currentUser.onboardingCompleted = !!(existing.onboardingCompleted || meta.onboarding_completed);
       } else {
         currentUser = {
           id: `supa_${user.id}`,
@@ -1756,7 +1716,7 @@
           nickname: nick,
           birthday: meta.birthday || '',
           status: meta.status || '',
-          language: meta.language || store.globalLanguage || 'Italiano',
+          language: normalizeLanguage(meta.language || store.globalLanguage || 'Italiano'),
           cookiePreference: meta.cookie_preference || store.cookiePreference || null,
           onboardingCompleted: !!meta.onboarding_completed,
           createdAt: new Date().toISOString(),
@@ -1766,6 +1726,7 @@
       }
       chats = currentUser.chats || [];
       activeChatId = chats[0]?.id || activeChatId;
+      store.globalLanguage = currentUser.language;
       saveStore();
       syncAccountUI();
 
@@ -1775,7 +1736,7 @@
     };
 
     function handleTopAccountClick() {
-      if (!currentUser && !window.pmCurrentUser) {
+      if (!isUserLoggedIn()) {
         openAuthModal('login');
         return;
       }
@@ -1783,7 +1744,7 @@
     }
 
     function toggleProfileDropdown() {
-      if (!currentUser && !window.pmCurrentUser) return;
+      if (!isUserLoggedIn()) return;
       profileDropdown.classList.toggle('open');
     }
 
@@ -1843,7 +1804,7 @@
       } else if (regStep === 3) {
         regDraft.status = document.getElementById('regStatus').value.trim() || 'Online';
       } else if (regStep === 4) {
-        regDraft.language = document.getElementById('regLang').value;
+        regDraft.language = normalizeLanguage(document.getElementById('regLang').value);
         completeRegistration();
         return;
       }
@@ -1859,7 +1820,7 @@
         nickname: regDraft.nickname,
         birthday: regDraft.birthday,
         status: regDraft.status,
-        language: regDraft.language,
+        language: normalizeLanguage(regDraft.language),
         cookiePreference: store.cookiePreference || 'accepted',
         onboardingCompleted: true,
         createdAt: new Date().toISOString(),
@@ -1937,37 +1898,53 @@
     }
 
     function openSettingsModal() {
-      if (!currentUser && !window.pmCurrentUser) return openAuthModal('login');
+      if (!isUserLoggedIn()) return openAuthModal('login');
       profileDropdown.classList.remove('open');
       document.getElementById('setName').value = currentUser?.name || '';
       document.getElementById('setNick').value = currentUser?.nickname || '';
       document.getElementById('setBirth').value = currentUser?.birthday || '';
       document.getElementById('setStatus').value = currentUser?.status || '';
-      document.getElementById('setLang').value = currentUser?.language || 'Italiano';
+      document.getElementById('setLang').value = getActiveLanguage();
       settingsCookiePref = currentUser?.cookiePreference || store.cookiePreference || 'accepted';
       setSettingsCookie(settingsCookiePref);
       document.getElementById('settingsModal').classList.add('open');
     }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('open'); }
 
-    function saveSettings() {
+    async function saveSettings() {
       if (!currentUser) return;
       currentUser.name = document.getElementById('setName').value.trim() || currentUser.name;
       currentUser.nickname = document.getElementById('setNick').value.trim().replace(/^@+/, '') || currentUser.nickname;
       currentUser.birthday = document.getElementById('setBirth').value;
       currentUser.status = document.getElementById('setStatus').value.trim() || 'Online';
-      currentUser.language = document.getElementById('setLang').value;
+      currentUser.language = normalizeLanguage(document.getElementById('setLang').value);
       currentUser.cookiePreference = settingsCookiePref;
       currentUser.onboardingCompleted = true;
       store.cookiePreference = settingsCookiePref;
       store.globalLanguage = currentUser.language;
       saveStore();
+
+      if (window.pmSupabase && window.pmCurrentUser) {
+        try {
+          await window.pmSupabase.auth.updateUser({
+            data: {
+              full_name: currentUser.name,
+              birthday: currentUser.birthday,
+              status: currentUser.status,
+              language: currentUser.language,
+              cookie_preference: settingsCookiePref,
+              onboarding_completed: true
+            }
+          });
+        } catch (_) {}
+      }
+
       syncAccountUI();
       closeSettingsModal();
     }
 
     function openInfoModal() {
-      if (!currentUser && !window.pmCurrentUser) return openAuthModal('login');
+      if (!isUserLoggedIn()) return openAuthModal('login');
       profileDropdown.classList.remove('open');
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
@@ -1979,7 +1956,7 @@
         ['Provider', supaEmail ? `${currentUser?.provider || 'OAuth'} (Supabase)` : (currentUser?.provider || 'Account')],
         [t('birthLabel'), currentUser?.birthday ? `${currentUser.birthday} (${age ?? '?'} ${t('yearsSuffix')})` : t('notSet')],
         [t('statusLabel'), currentUser?.status || '-'],
-        [t('langLabel'), currentUser?.language || 'Italiano'],
+        [t('langLabel'), getActiveLanguage()],
         [t('cookiePrefLabel'), currentUser?.cookiePreference || store.cookiePreference || t('notSet')],
         [t('chatTitle'), String(chats.length)],
         ['Model', `Pragma 1.6 (${currentTier})`],
@@ -2138,7 +2115,7 @@
 
     function setMode(mode) {
       currentMode = mode;
-      document.getElementById('modeLabel').textContent = mode;
+      document.getElementById('modeLabel').textContent = formatModeLabel(mode);
       document.getElementById('subEnhanced').classList.toggle('active', mode === 'Enhanced Chat');
       document.getElementById('subDeep').classList.toggle('active', mode === 'Deep Synthesis');
       document.getElementById('subWorkflow').classList.toggle('active', mode === 'Workflow Exec');
@@ -2150,7 +2127,6 @@
       forcedRequestType = reqType === 'image' ? 'image' : null;
       document.querySelectorAll('.mode-tile').forEach((btn) => btn.classList.toggle('active', btn.dataset.modeKey === tileKey));
       setMode(modeName);
-      document.getElementById('modeLabel').textContent = tileKey === 'Chat' ? modeName : `${modeName} · ${tileKey}`;
       closeAllPopovers();
     }
 

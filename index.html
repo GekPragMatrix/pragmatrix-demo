@@ -131,7 +131,7 @@
 
     .drawer-backdrop {
       display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.62);
-      backdrop-filter: blur(10px); z-index: 18; opacity: 0; transition: opacity 0.25s var(--ease-spring);
+      backdrop-filter: blur(10px); z-index: 45; opacity: 0; transition: opacity 0.25s var(--ease-spring);
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
@@ -149,7 +149,7 @@
 
     .sidebar {
       width: 248px; padding: 12px 10px 12px 12px; display: flex; flex-direction: column; gap: 14px;
-      flex-shrink: 0; z-index: 20; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
+      flex-shrink: 0; z-index: 50; animation: floatIn 0.55s var(--ease-spring) both; transition: transform 0.36s var(--ease-spring);
     }
 
     .side-card {
@@ -272,10 +272,12 @@
       padding: 14px 22px calc(18px + env(safe-area-inset-bottom)); min-width: 0;
     }
 
-    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; flex-shrink: 0; position: relative; }
+    .topbar { display: flex; justify-content: flex-end; align-items: center; height: 34px; flex-shrink: 0; position: relative; gap: 8px; }
     .mobile-toggle {
-      display: none; margin-right: auto; background: linear-gradient(180deg, rgba(255,255,255,0.12) 0%, rgba(16,17,20,0.8) 100%);
-      border: 1px solid var(--border-btn); color: var(--text-white); border-radius: 10px; padding: 6px 10px; cursor: pointer;
+      display: none; margin-right: auto; align-items: center; gap: 6px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.14) 0%, rgba(16,17,20,0.88) 100%);
+      border: 1px solid var(--border-btn); color: var(--text-white); border-radius: 10px;
+      padding: 6px 11px; font-size: 12px; font-weight: 700; cursor: pointer; box-shadow: var(--glass-pill);
     }
 
     .login-top {
@@ -603,13 +605,16 @@
 
     @media (max-width: 900px) {
       .sidebar {
-        position: fixed; top: 0; left: 0; bottom: 0; width: min(82vw, 272px);
-        background: rgba(18,19,23,0.92); backdrop-filter: blur(24px); transform: translateX(-104%);
+        position: fixed; top: 0; left: 0; bottom: 0; width: min(84vw, 300px);
+        background: rgba(18,19,23,0.96); backdrop-filter: blur(24px);
+        transform: translateX(-104%) !important;
         padding-top: calc(12px + env(safe-area-inset-top)); padding-bottom: calc(12px + env(safe-area-inset-bottom));
+        overflow-y: auto;
       }
-      .sidebar.open { transform: translateX(0); }
+      .sidebar.open { transform: translateX(0) !important; }
       .mobile-toggle { display: inline-flex; }
-      .main { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+      .main { width: 100%; padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
+      .msg.user .bubble { max-width: 92%; }
       .mode-body { grid-template-columns: 1fr; }
       .gek-disclaimer { width: 100%; margin-left: 0; }
       .cookie-card { left: 14px; right: 14px; bottom: calc(12px + env(safe-area-inset-bottom)); width: auto; }
@@ -764,7 +769,7 @@
 
   <main class="main">
     <div class="topbar">
-      <button type="button" class="mobile-toggle" onclick="toggleSidebar(true)">☰</button>
+      <button type="button" class="mobile-toggle" id="mobileMenuBtn" aria-label="Apri menu" aria-expanded="false" onclick="toggleSidebar(true)">☰ Menu</button>
       <button type="button" class="login-top" id="topAccountBtn" onclick="handleTopAccountClick()">
         <span id="topAccountLabel">Log-In</span>
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 12a4.5 4.5 0 1 0 0-9 4.5 4.5 0 0 0 0 9zm0 2c-4.4 0-8 2.2-8 5v2h16v-2c0-2.8-3.6-5-8-5z"/></svg>
@@ -1767,6 +1772,7 @@
     }
 
     function openAuthModal(mode = 'login') {
+      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       switchAuthView(mode);
       document.getElementById('authModal').classList.add('open');
@@ -1917,6 +1923,7 @@
 
     function openSettingsModal() {
       if (!isUserLoggedIn()) return openAuthModal('login');
+      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       document.getElementById('setName').value = currentUser?.name || '';
       document.getElementById('setNick').value = currentUser?.nickname || '';
@@ -1963,6 +1970,7 @@
 
     function openInfoModal() {
       if (!isUserLoggedIn()) return openAuthModal('login');
+      toggleSidebar(false);
       profileDropdown.classList.remove('open');
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
@@ -2091,10 +2099,17 @@
     function toggleSidebar(force) {
       const sb = document.getElementById('sidebar');
       const bd = document.getElementById('backdrop');
-      const open = typeof force === 'boolean' ? force : !sb.classList.contains('open');
+      const btn = document.getElementById('mobileMenuBtn');
+      const isMobile = window.innerWidth <= 900;
+      const open = !isMobile ? false : (typeof force === 'boolean' ? force : !sb.classList.contains('open'));
       sb.classList.toggle('open', open);
       bd.classList.toggle('open', open);
+      if (btn) btn.setAttribute('aria-expanded', String(open));
     }
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth > 900) toggleSidebar(false);
+    });
 
     function toggleSubMenu(id) {
       document.querySelectorAll('.sub-menu').forEach((el) => { if (el.id !== id) el.classList.remove('open'); });
@@ -2120,7 +2135,12 @@
           if (willOpen) { menuBackdrop.classList.add('open'); menuStage.classList.add('open'); popover.classList.add('open'); }
         });
       });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAllPopovers(); });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeAllPopovers();
+          toggleSidebar(false);
+        }
+      });
     }
     bindPopoverTriggers();
 

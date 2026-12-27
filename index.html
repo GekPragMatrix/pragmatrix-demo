@@ -93,14 +93,6 @@
       68% { opacity: 1; transform: translateY(-3px) scale(1.02); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-    @keyframes tileStaggerIn {
-      0% { opacity: 0; transform: translateY(12px) scale(0.94); }
-      100% { opacity: 1; transform: translateY(0) scale(1); }
-    }
-    @keyframes shimmerSweep {
-      0% { transform: translateX(-160%) skewX(-18deg); }
-      100% { transform: translateX(270%) skewX(-18deg); }
-    }
     @keyframes greenPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(56, 217, 124, 0.75), 0 0 9px rgba(56, 217, 124, 0.85); transform: scale(1); }
       50% { box-shadow: 0 0 0 5px rgba(56, 217, 124, 0), 0 0 14px rgba(56, 217, 124, 1); transform: scale(1.18); }
@@ -277,7 +269,9 @@
       font-weight: 800;
       color: #fff;
       flex-shrink: 0;
+      overflow: hidden;
     }
+    .profile-avatar-badge img { width: 100%; height: 100%; object-fit: cover; }
     .profile-side-meta { min-width: 0; flex: 1; }
     .profile-side-name { font-size: 12.5px; font-weight: 700; color: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .profile-side-status { font-size: 10.5px; color: #aeb3be; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -653,7 +647,6 @@
     .cookie-links { display: flex; justify-content: space-between; font-size: 10px; }
     .cookie-links a { color: #c4c8d0; text-decoration: underline; }
 
-    /* MODALI ACCOUNT / IMPOSTAZIONI / INFORMAZIONI */
     .modal-bg { position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px); display: none; align-items: center; justify-content: center; z-index: 120; padding: 16px; }
     .modal-bg.open { display: flex; animation: backdropFade 0.22s var(--ease-spring) both; }
     .modal-box {
@@ -1177,18 +1170,41 @@
     }
 
     function syncAccountUI() {
-      const isLogged = !!currentUser;
+      const supaUser = window.pmCurrentUser || null;
+      const isLogged = !!currentUser || !!supaUser;
       loginPromptBox.style.display = isLogged ? 'none' : 'flex';
       profileSideBox.classList.toggle('active', isLogged);
 
       if (isLogged) {
-        const initial = (currentUser.name || currentUser.nickname || 'U').trim().charAt(0).toUpperCase();
-        document.getElementById('topAccountLabel').textContent = currentUser.nickname || currentUser.name;
-        document.getElementById('sideAvatar').textContent = initial;
-        document.getElementById('sideName').textContent = currentUser.name || 'Utente';
-        document.getElementById('sideStatus').textContent = currentUser.status || 'Online';
-        document.getElementById('dropName').textContent = currentUser.name || 'Utente';
-        document.getElementById('dropNick').textContent = `@${currentUser.nickname || 'utente'}`;
+        const displayName =
+          currentUser?.name ||
+          supaUser?.user_metadata?.full_name ||
+          supaUser?.user_metadata?.name ||
+          supaUser?.email ||
+          'Utente';
+        const nick =
+          currentUser?.nickname ||
+          (supaUser?.email ? supaUser.email.split('@')[0] : 'google_user');
+        const statusText =
+          currentUser?.status ||
+          (supaUser?.email ? `Google · ${supaUser.email}` : 'Online');
+        const avatarUrl =
+          supaUser?.user_metadata?.avatar_url ||
+          supaUser?.user_metadata?.picture ||
+          '';
+        const initial = String(displayName).trim().charAt(0).toUpperCase() || 'U';
+        const avatarEl = document.getElementById('sideAvatar');
+
+        document.getElementById('topAccountLabel').textContent = nick || displayName;
+        if (avatarUrl) {
+          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" />`;
+        } else {
+          avatarEl.textContent = initial;
+        }
+        document.getElementById('sideName').textContent = displayName;
+        document.getElementById('sideStatus').textContent = statusText;
+        document.getElementById('dropName').textContent = displayName;
+        document.getElementById('dropNick').textContent = supaUser?.email || `@${nick}`;
       } else {
         document.getElementById('topAccountLabel').textContent = 'Log-In';
         profileDropdown.classList.remove('open');
@@ -1196,9 +1212,50 @@
 
       renderChatHistory();
     }
+    window.syncAccountUI = syncAccountUI;
+
+    window.pmApplySupabaseUser = function (user) {
+      if (!user) {
+        window.pmCurrentUser = null;
+        syncAccountUI();
+        return;
+      }
+      window.pmCurrentUser = user;
+      const email = user.email || '';
+      const nick = (email ? email.split('@')[0] : 'google_user').replace(/[^a-zA-Z0-9._-]/g, '_');
+      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || email || 'Utente Google';
+
+      const existing = store.users.find((u) => u.id === `supa_${user.id}` || (email && u.email === email));
+      if (existing) {
+        currentUser = existing;
+        currentUser.provider = 'Google';
+        currentUser.email = email;
+        currentUser.name = fullName;
+        currentUser.nickname = existing.nickname || nick;
+        currentUser.status = `Google · ${email}`;
+      } else {
+        currentUser = {
+          id: `supa_${user.id}`,
+          provider: 'Google',
+          email,
+          name: fullName,
+          nickname: nick,
+          birthday: '',
+          status: `Google · ${email}`,
+          language: 'Italiano',
+          createdAt: new Date().toISOString(),
+          chats: [],
+        };
+        store.users.unshift(currentUser);
+      }
+      chats = currentUser.chats || [];
+      activeChatId = chats[0]?.id || activeChatId;
+      saveStore();
+      syncAccountUI();
+    };
 
     function handleTopAccountClick() {
-      if (!currentUser) {
+      if (!currentUser && !window.pmCurrentUser) {
         openAuthModal('login');
         return;
       }
@@ -1206,7 +1263,7 @@
     }
 
     function toggleProfileDropdown() {
-      if (!currentUser) return;
+      if (!currentUser && !window.pmCurrentUser) return;
       profileDropdown.classList.toggle('open');
     }
 
@@ -1299,6 +1356,11 @@
     }
 
     function loginWithProvider(provider) {
+      if (provider === 'Google' && typeof window.pmSignInGoogle === 'function') {
+        closeAuthModal();
+        window.pmSignInGoogle();
+        return;
+      }
       const existing = store.users.find((u) => u.provider === provider);
       if (existing) {
         currentUser = existing;
@@ -1326,9 +1388,13 @@
       closeAuthModal();
     }
 
-    function logoutAccount() {
+    async function logoutAccount() {
       profileDropdown.classList.remove('open');
       saveStore();
+      if (window.pmCurrentUser && typeof window.pmSignOut === 'function') {
+        try { await window.pmSignOut(); } catch (_) {}
+      }
+      window.pmCurrentUser = null;
       currentUser = null;
       store.activeUserId = null;
       chats = [];
@@ -1339,13 +1405,13 @@
     }
 
     function openSettingsModal() {
-      if (!currentUser) return openAuthModal('login');
+      if (!currentUser && !window.pmCurrentUser) return openAuthModal('login');
       profileDropdown.classList.remove('open');
-      document.getElementById('setName').value = currentUser.name || '';
-      document.getElementById('setNick').value = currentUser.nickname || '';
-      document.getElementById('setBirth').value = currentUser.birthday || '';
-      document.getElementById('setStatus').value = currentUser.status || '';
-      document.getElementById('setLang').value = currentUser.language || 'Italiano';
+      document.getElementById('setName').value = currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '';
+      document.getElementById('setNick').value = currentUser?.nickname || '';
+      document.getElementById('setBirth').value = currentUser?.birthday || '';
+      document.getElementById('setStatus').value = currentUser?.status || '';
+      document.getElementById('setLang').value = currentUser?.language || 'Italiano';
       document.getElementById('settingsModal').classList.add('open');
     }
     function closeSettingsModal() { document.getElementById('settingsModal').classList.remove('open'); }
@@ -1363,16 +1429,18 @@
     }
 
     function openInfoModal() {
-      if (!currentUser) return openAuthModal('login');
+      if (!currentUser && !window.pmCurrentUser) return openAuthModal('login');
       profileDropdown.classList.remove('open');
       const grid = document.getElementById('infoGrid');
+      const supaEmail = window.pmCurrentUser?.email;
       const rows = [
-        ['Nome', currentUser.name || '-'],
-        ['Nickname', `@${currentUser.nickname || '-'}`],
-        ['Provider', currentUser.provider || 'Account'],
-        ['Compleanno', currentUser.birthday || 'Non impostato'],
-        ['Stato', currentUser.status || '-'],
-        ['Lingua', currentUser.language || 'Italiano'],
+        ['Nome', currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '-'],
+        ['Email', supaEmail || currentUser?.email || '-'],
+        ['Nickname', `@${currentUser?.nickname || '-'}`],
+        ['Provider', supaEmail ? 'Google (Supabase)' : (currentUser?.provider || 'Account')],
+        ['Compleanno', currentUser?.birthday || 'Non impostato'],
+        ['Stato', currentUser?.status || '-'],
+        ['Lingua', currentUser?.language || 'Italiano'],
         ['Chat salvate', String(chats.length)],
         ['Modello', `Pragma 1.6 (${currentTier})`],
       ];
@@ -1382,7 +1450,7 @@
     function closeInfoModal() { document.getElementById('infoModal').classList.remove('open'); }
 
     function escapeHtml(str) {
-      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      return String(str || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     }
     function formatInlineMarkdown(text) {
       return escapeHtml(text)
@@ -1804,48 +1872,68 @@
     if (activeChatId) switchChat(activeChatId);
   </script>
   <script type="module">
-  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
-  const SUPABASE_URL = "https://kuexvkurshvgsjctgoeh.supabase.co";
-  const SUPABASE_KEY = "sb_publishable_AG30PnMPu5dJ6PyTQcqbLg_uRnC5x-Q";
-  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
-
-  window.pmSupabase = supabase;
-
-  window.pmSignInGoogle = async () => {
-    const { error } = await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname }
+    const SUPABASE_URL = "https://kuexvkurshvgsjctgoeh.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_AG30PnMPu5dJ6PyTQcqbLg_uRnC5x-Q";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+      auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
-    if (error) console.error("Login error:", error.message);
-  };
 
-  window.pmSignOut = async () => {
-    await supabase.auth.signOut();
-  };
+    window.pmSupabase = supabase;
 
-  async function syncProfileAndChats(session) {
-    const user = session?.user;
-    if (!user) return;
+    window.pmSignInGoogle = async () => {
+      const redirectTo = window.location.origin + window.location.pathname;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: { redirectTo }
+      });
+      if (error) console.error("Login error:", error.message);
+    };
 
-    await supabase.from("profiles").upsert({
-      id: user.id,
-      email: user.email,
-      full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
-      avatar_url: user.user_metadata?.avatar_url || null,
-      updated_at: new Date().toISOString()
-    }, { onConflict: "id" });
+    window.pmSignOut = async () => {
+      await supabase.auth.signOut();
+    };
 
-    window.pmCurrentUser = user;
-    if (typeof window.syncAccountUI === "function") window.syncAccountUI();
-  }
+    async function syncProfileAndChats(session) {
+      const user = session?.user;
+      if (!user) {
+        if (typeof window.pmApplySupabaseUser === "function") window.pmApplySupabaseUser(null);
+        return;
+      }
 
-  supabase.auth.onAuthStateChange((_event, session) => {
-    syncProfileAndChats(session);
-  });
+      try {
+        await supabase.from("profiles").upsert({
+          id: user.id,
+          email: user.email,
+          full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
+          avatar_url: user.user_metadata?.avatar_url || null,
+          updated_at: new Date().toISOString()
+        }, { onConflict: "id" });
+      } catch (err) {
+        console.warn("Profiles upsert skipped:", err);
+      }
 
-  const { data } = await supabase.auth.getSession();
-  if (data.session) await syncProfileAndChats(data.session);
-</script>
+      if (typeof window.pmApplySupabaseUser === "function") {
+        window.pmApplySupabaseUser(user);
+      } else {
+        window.pmCurrentUser = user;
+        if (typeof window.syncAccountUI === "function") window.syncAccountUI();
+      }
+    }
+
+    supabase.auth.onAuthStateChange((_event, session) => {
+      syncProfileAndChats(session);
+    });
+
+    const { data } = await supabase.auth.getSession();
+    if (data.session) await syncProfileAndChats(data.session);
+  </script>
 </body>
 </html>
+```[cite: 8]
+
+### Come metterlo online
+1. Sostituisci il contenuto di `index.html` su GitHub con questo blocco e fai **Commit changes**[cite: 8].
+2. Attendi il deploy di GitHub Pages, poi apri `[https://gekpragmatrix.github.io/pragmatrix-demo/](https://gekpragmatrix.github.io/pragmatrix-demo/)` con `Ctrl + F5`[cite: 8].
+3. Clicca **Log-In** → **Accedi con Google** e verifica che parta direttamente il flusso Google reale[cite: 8].

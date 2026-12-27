@@ -56,8 +56,8 @@
     }
 
     @keyframes floatIn {
-      0% { opacity: 0; transform: translateY(16px) scale(0.98); filter: blur(6px); }
-      100% { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+      0% { opacity: 0; transform: translateY(16px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes owlBreath {
       0%, 100% { transform: translateY(0) scale(1); filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.6)); }
@@ -72,29 +72,17 @@
       40% { transform: scale(1.15); opacity: 1; }
     }
     @keyframes menuPopCenter {
-      0% {
-        opacity: 0;
-        transform: translate(-50%, -44%) scale(0.88);
-        filter: blur(12px);
-      }
-      65% {
-        opacity: 1;
-        transform: translate(-50%, -50.8%) scale(1.02);
-        filter: blur(0);
-      }
-      100% {
-        opacity: 1;
-        transform: translate(-50%, -50%) scale(1);
-        filter: blur(0);
-      }
+      0% { opacity: 0; transform: translate(-50%, -38%) scale(0.9); }
+      68% { opacity: 1; transform: translate(-50%, -45.2%) scale(1.02); }
+      100% { opacity: 1; transform: translate(-50%, -44%) scale(1); }
     }
     @keyframes tileStaggerIn {
-      0% { opacity: 0; transform: translateY(14px) scale(0.92); }
+      0% { opacity: 0; transform: translateY(12px) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
     @keyframes shimmerSweep {
-      0% { transform: translateX(-140%) skewX(-18deg); }
-      100% { transform: translateX(240%) skewX(-18deg); }
+      0% { transform: translateX(-150%) skewX(-18deg); }
+      100% { transform: translateX(260%) skewX(-18deg); }
     }
     @keyframes greenPulse {
       0%, 100% { box-shadow: 0 0 0 0 rgba(56, 217, 124, 0.75), 0 0 9px rgba(56, 217, 124, 0.85); transform: scale(1); }
@@ -117,16 +105,16 @@
     }
     .drawer-backdrop.open { display: block; opacity: 1; }
 
-    /* BACKDROP CENTRALE PER I MENU POPOVER */
+    /* BACKDROP LEGGERO (NON COPRE I POPOVER) */
     .menu-backdrop {
       display: none;
       position: fixed;
       inset: 0;
-      background: rgba(5, 6, 8, 0.56);
-      backdrop-filter: blur(8px) saturate(120%);
-      -webkit-backdrop-filter: blur(8px) saturate(120%);
+      background: rgba(5, 6, 8, 0.42);
+      backdrop-filter: blur(5px);
+      -webkit-backdrop-filter: blur(5px);
       z-index: 85;
-      animation: backdropFade 0.22s var(--ease-spring) both;
+      animation: backdropFade 0.2s var(--ease-spring) both;
     }
     .menu-backdrop.open { display: block; }
 
@@ -437,8 +425,7 @@
       left: 0;
       bottom: calc(100% + 6px);
       min-width: 168px;
-      background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.94) 100%);
-      backdrop-filter: blur(18px);
+      background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.96) 100%);
       border: 1px solid rgba(255,255,255,0.18);
       border-radius: 14px;
       padding: 5px;
@@ -481,22 +468,22 @@
     .tool-btn.recording { color: #38d97c; background: rgba(56,217,124,0.16); }
     .tool-divider { width: 1px; height: 22px; background: rgba(255,255,255,0.14); margin: 0 2px; }
 
-    /* TUTTI I MENU CENTRATI AL CENTRO DELLO SCHERMO */
+    /* MENU CENTRATI, NITIDI E UN PO' PIÙ IN ALTO */
     .mini-popover {
       position: fixed;
       left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      top: 44%;
+      transform: translate(-50%, -44%);
+      isolation: isolate;
       width: min(260px, calc(100vw - 32px));
-      background: linear-gradient(170deg, rgba(255,255,255,0.14) 0%, rgba(15,16,20,0.96) 100%);
-      backdrop-filter: blur(24px) saturate(160%);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(170deg, rgba(32, 34, 40, 0.98) 0%, rgba(15, 16, 20, 0.99) 100%);
+      border: 1px solid rgba(255,255,255,0.24);
       border-radius: 22px;
       padding: 10px;
       display: none;
       flex-direction: column;
       gap: 6px;
-      box-shadow: 0 32px 72px rgba(0,0,0,0.78), inset 0 1px 0 rgba(255,255,255,0.26);
+      box-shadow: 0 32px 72px rgba(0,0,0,0.82), inset 0 1px 0 rgba(255,255,255,0.26);
       z-index: 95;
     }
     .mini-popover.open { display: flex; animation: menuPopCenter 0.34s var(--ease-spring) both; }
@@ -530,15 +517,15 @@
     .pragma-popover {
       position: fixed;
       left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      top: 44%;
+      transform: translate(-50%, -44%);
+      isolation: isolate;
       width: min(320px, calc(100vw - 32px));
-      background: linear-gradient(165deg, rgba(255,255,255,0.15) 0%, rgba(18,19,23,0.95) 48%, rgba(11,12,15,0.99) 100%);
-      backdrop-filter: blur(26px) saturate(165%);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(165deg, rgba(34, 36, 43, 0.98) 0%, rgba(18, 19, 23, 0.99) 48%, rgba(11, 12, 15, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.24);
       border-radius: 24px;
       padding: 16px;
-      box-shadow: 0 32px 76px rgba(0,0,0,0.8), inset 0 1px 0 rgba(255,255,255,0.26);
+      box-shadow: 0 32px 76px rgba(0,0,0,0.85), inset 0 1px 0 rgba(255,255,255,0.26);
       display: none;
       overflow: hidden;
       z-index: 95;
@@ -576,22 +563,22 @@
     .pragma-popover.open .tier-option:nth-child(4) { animation-delay: 0.15s; }
     .tier-option:last-child { margin-bottom: 0; }
     .tier-option:hover { background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.25); transform: translateY(-2px) scale(1.015); }
-    .tier-option.active { background: linear-gradient(180deg, rgba(255,255,255,0.95) 0%, rgba(215,219,227,0.9) 100%); color: #101114; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
+    .tier-option.active { background: linear-gradient(180deg, rgba(255,255,255,0.96) 0%, rgba(215,219,227,0.92) 100%); color: #101114; box-shadow: 0 10px 24px rgba(0,0,0,0.45); }
     .tier-option strong { font-size: 13px; font-weight: 700; }
     .tier-option small { font-size: 10.5px; opacity: 0.78; font-weight: 500; }
 
     .mode-popover {
       position: fixed;
       left: 50%;
-      top: 50%;
-      transform: translate(-50%, -50%);
+      top: 44%;
+      transform: translate(-50%, -44%);
+      isolation: isolate;
       width: min(550px, calc(100vw - 28px));
-      background: linear-gradient(165deg, rgba(255,255,255,0.15) 0%, rgba(20,21,25,0.95) 45%, rgba(12,13,16,0.99) 100%);
-      backdrop-filter: blur(28px) saturate(165%);
-      border: 1px solid rgba(255,255,255,0.22);
+      background: linear-gradient(165deg, rgba(36, 38, 45, 0.98) 0%, rgba(20, 21, 25, 0.99) 45%, rgba(12, 13, 16, 1) 100%);
+      border: 1px solid rgba(255,255,255,0.24);
       border-radius: 28px;
       padding: 20px;
-      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255,255,255,0.28);
+      box-shadow: 0 36px 84px rgba(0, 0, 0, 0.86), inset 0 1px 0 rgba(255,255,255,0.28);
       display: none;
       overflow: hidden;
       z-index: 95;
@@ -601,7 +588,7 @@
       position: absolute;
       inset: 0;
       width: 42%;
-      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.13), transparent);
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
       pointer-events: none;
     }
     .mode-popover.open { display: block; animation: menuPopCenter 0.38s var(--ease-spring) both; }
@@ -612,7 +599,7 @@
     .mode-tile {
       border-radius: 18px;
       border: 1px solid rgba(255,255,255,0.14);
-      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(17,18,22,0.86) 100%);
+      background: linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(17,18,22,0.88) 100%);
       color: #eef0f4;
       padding: 15px 8px;
       display: flex;

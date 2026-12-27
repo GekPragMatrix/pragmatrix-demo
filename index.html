@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="it">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
@@ -10,9 +10,8 @@
 
   <style>
     :root {
-      --font-main: "Montserrat", -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-main: "Montserrat", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       --bg-main: #18191c;
-      --bg-card: rgba(14, 15, 18, 0.72);
       --bg-btn: rgba(24, 26, 30, 0.72);
       --border-card: rgba(255, 255, 255, 0.12);
       --border-btn: rgba(255, 255, 255, 0.14);
@@ -151,7 +150,7 @@
     .act-btn.active { color: #fff; background: rgba(255,255,255,0.14); border-color: rgba(255,255,255,0.28); }
     .act-status { font-size: 10.5px; color: #9da2ad; margin-left: 4px; }
 
-    .act-menu { position: absolute; left: 0; bottom: calc(100% + 6px); min-width: 158px; background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.92) 100%); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 5px; display: none; flex-direction: column; gap: 3px; box-shadow: var(--glass-card); z-index: 35; }
+    .act-menu { position: absolute; left: 0; bottom: calc(100% + 6px); min-width: 168px; background: linear-gradient(170deg, rgba(255,255,255,0.12) 0%, rgba(15,16,20,0.92) 100%); backdrop-filter: blur(18px); border: 1px solid rgba(255,255,255,0.18); border-radius: 14px; padding: 5px; display: none; flex-direction: column; gap: 3px; box-shadow: var(--glass-card); z-index: 35; }
     .act-menu.open { display: flex; }
     .act-menu button { height: 28px; border-radius: 999px; border: none; background: transparent; color: #e8eaef; font-size: 11px; font-weight: 600; text-align: left; padding: 0 10px; cursor: pointer; }
     .act-menu button:hover { background: rgba(255,255,255,0.1); }
@@ -380,7 +379,9 @@
     let attachments = [];
     let recognition = null;
 
-    function updateSendState() { sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0); }
+    function updateSendState() {
+      sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0);
+    }
     input.addEventListener('input', updateSendState);
     function openFilePicker() { fileInput.click(); }
 
@@ -413,7 +414,11 @@
         const chip = document.createElement('div');
         chip.className = 'attach-chip';
         chip.innerHTML = `<span>${f.name}</span><button type="button">×</button>`;
-        chip.querySelector('button').onclick = () => { attachments.splice(idx, 1); renderAttachments(); updateSendState(); };
+        chip.querySelector('button').onclick = () => {
+          attachments.splice(idx, 1);
+          renderAttachments();
+          updateSendState();
+        };
         attachStrip.appendChild(chip);
       });
     }
@@ -424,6 +429,7 @@
       if (recognition) { recognition.stop(); recognition = null; voiceBtn.classList.remove('recording'); return; }
       recognition = new SpeechRecognition();
       recognition.lang = navigator.language || 'it-IT';
+      recognition.interimResults = false;
       voiceBtn.classList.add('recording');
       recognition.onresult = (e) => {
         const t = e.results?.[0]?.[0]?.transcript || '';
@@ -472,7 +478,9 @@
         || /\b(generate|create|draw)\s+(an?\s+)?(image|picture|photo|illustration|logo)\b/.test(t);
     }
 
-    function isCompanyOrCeoQuestion(text) { return /\b(ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text); }
+    function isCompanyOrCeoQuestion(text) {
+      return /\b(ceo|fondatore|founder|azienda|societ[àa]|gek)\b/i.test(text);
+    }
 
     form.addEventListener('submit', (e) => {
       e.preventDefault();
@@ -483,7 +491,10 @@
       sendMsg(cleanPrompt || 'Analizza gli allegati', isImgReq ? 'image' : 'chat', [...attachments]);
     });
 
-    function quickSend(text) { toggleSidebar(false); sendMsg(text, wantsImageGeneration(text) ? 'image' : 'chat', []); }
+    function quickSend(text) {
+      toggleSidebar(false);
+      sendMsg(text, wantsImageGeneration(text) ? 'image' : 'chat', []);
+    }
 
     function buildActionBar(getCopyText, getMediaUrl, onRegenerate) {
       const bar = document.createElement('div');
@@ -625,7 +636,10 @@
       messages.appendChild(a);
       scrollArea.scrollTop = scrollArea.scrollHeight;
 
-      const docContext = files.filter((f) => !f.isImg && f.textPreview).map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`).join('\n\n');
+      const docContext = files
+        .filter((f) => !f.isImg && f.textPreview)
+        .map((f) => `[File: ${f.name}]\n${f.textPreview.slice(0, 6000)}`)
+        .join('\n\n');
       const guardPrefix = isCompanyOrCeoQuestion(text) ? `[${COMPANY_IDENTITY_GUARD}]\n` : '';
       const finalPrompt = `${guardPrefix}${text}${docContext ? `\n\n${docContext}` : ''}`;
       const imgFiles = files.filter((f) => f.isImg && f.dataUrl).map((f) => ({ name: f.name, dataUrl: f.dataUrl }));
@@ -648,7 +662,7 @@
           const errMsg =
             (typeof data?.error === 'string' && data.error) ||
             data?.error?.message ||
-            (raw && raw.trim()) ||
+            (raw && !raw.trim().startsWith('<') ? raw.trim() : '') ||
             `HTTP ${res.status}`;
           throw new Error(errMsg);
         }

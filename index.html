@@ -392,6 +392,13 @@
       box-shadow: var(--glass-pill);
     }
     .msg.ai .bubble { max-width: 100%; background: transparent; color: #eceef2; padding: 2px 0; }
+    .msg.ai .bubble code {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 6px;
+      padding: 1px 5px;
+      font-size: 12.5px;
+    }
 
     .msg-attachment, .gen-img {
       display: block;
@@ -943,6 +950,16 @@
     let chats = [];
     let activeChatId = null;
 
+    function formatMarkdown(text) {
+      return String(text || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+        .replace(/\*(.+?)\*/g, '<em>$1</em>')
+        .replace(/`([^`]+)`/g, '<code>$1</code>');
+    }
+
     function updateSendState() {
       sendBtn.classList.toggle('active', input.value.trim().length > 0 || attachments.length > 0);
     }
@@ -1334,7 +1351,7 @@
 
       if (entry.reply) {
         const p = document.createElement('div');
-        p.textContent = entry.reply;
+        p.innerHTML = formatMarkdown(entry.reply);
         aBubble.appendChild(p);
       }
 

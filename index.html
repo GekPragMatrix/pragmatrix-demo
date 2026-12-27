@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#18191c" />
+  <meta name="theme-color" content="#0b1020" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -707,6 +707,7 @@
         width: min(84vw, 286px);
         background: rgba(18,19,23,0.96);
         backdrop-filter: blur(24px);
+        animation: none;
         transform: translateX(-106%);
         padding-top: calc(12px + env(safe-area-inset-top));
         padding-bottom: calc(12px + env(safe-area-inset-bottom));
@@ -728,8 +729,52 @@
       .main { padding: 12px 14px calc(14px + env(safe-area-inset-bottom)); }
       .mode-body { grid-template-columns: 1fr; }
       .gek-disclaimer { width: 100%; margin-left: 0; }
-      .cookie-card { left: 14px; right: 14px; bottom: calc(62px + env(safe-area-inset-bottom)); width: auto; }
+      .cookie-card { left: 14px; right: 14px; bottom: calc(140px + env(safe-area-inset-bottom)); width: auto; }
     }
+
+    /* ===== LIQUID GLASS ===== */
+    :root{--bg-main:#0b1020;--spring:cubic-bezier(.22,1.2,.36,1);
+      --lg-fill:linear-gradient(145deg,rgba(255,255,255,.13),rgba(255,255,255,.035) 45%,rgba(255,255,255,.08));
+      --lg-shadow:0 24px 60px rgba(0,4,20,.45),inset 0 1px 1px rgba(255,255,255,.35),inset 0 -12px 28px rgba(150,190,255,.06)}
+    body{background:#0b1020;isolation:isolate}
+    body::before,body::after{content:"";position:fixed;z-index:-1;width:70vmax;height:70vmax;border-radius:50%;pointer-events:none;filter:blur(50px)}
+    body::before{left:-22vmax;top:-30vmax;background:radial-gradient(circle,rgba(78,110,255,.55),transparent 65%);animation:drift 18s ease-in-out infinite alternate}
+    body::after{right:-24vmax;bottom:-32vmax;background:radial-gradient(circle,rgba(36,205,190,.4),transparent 65%);animation:drift 23s ease-in-out -7s infinite alternate-reverse}
+    @keyframes drift{to{transform:translate3d(14vmax,10vmax,0) scale(1.2)}}
+    .side-card,.widget-card-shell,.prompt-input-wrap,.prompt-right-tools,.modal-box,.cookie-card,.mini-popover,.pragma-popover,.mode-popover,.profile-dropdown,.widget-item,.msg.user .bubble{
+      background:var(--lg-fill),rgba(16,22,44,.48);border-color:rgba(255,255,255,.17);box-shadow:var(--lg-shadow);
+      -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
+    .profile-dropdown,.mini-popover,.pragma-popover,.mode-popover,.modal-box{background-color:rgba(16,22,44,.86)}
+    .cookie-card{z-index:55;background-color:rgba(16,22,44,.9)}
+    /* riflesso che segue il puntatore */
+    .side-card,.prompt-input-wrap,.widget-card-shell{position:relative}
+    .side-card::after,.prompt-input-wrap::after,.widget-card-shell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
+      background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(190,215,255,.16),transparent 70%)}
+    .side-card:hover::after,.prompt-input-wrap:hover::after,.widget-card-shell:hover::after{opacity:1}
+    .pill-btn,.sub-pill-btn,.meta-trigger,.login-top,.widget-mini-btn{background:var(--lg-fill);box-shadow:inset 0 1px 1px rgba(255,255,255,.28),0 8px 20px rgba(0,4,20,.28)}
+    .pill-btn{height:40px}
+    .pill-btn,.tool-btn,.send-btn,.mode-tile,.meta-trigger,.tier-option{transition:transform .4s var(--spring),background .25s,box-shadow .25s}
+    .pill-btn:active,.tool-btn:active,.mode-tile:active,.meta-trigger:active,.tier-option:active{transform:scale(.93)}
+    .tool-btn:hover,.plus-btn:hover{background:rgba(255,255,255,.12);transform:translateY(-2px)}
+    .prompt-input-wrap,.prompt-right-tools{height:54px;border-radius:999px}
+    .prompt-input-wrap:focus-within{border-color:rgba(150,185,255,.7);box-shadow:var(--lg-shadow),0 0 0 4px rgba(100,140,255,.18)}
+    .send-btn{width:38px;height:38px;border-radius:50%}
+    .send-btn.active{background:linear-gradient(145deg,#fff,#b9ccff);animation:ready .45s var(--spring)}
+    @keyframes ready{from{transform:scale(.7) rotate(-25deg)}}
+    .composer{max-width:720px}
+    .msg.user .bubble{border-radius:22px 22px 7px 22px}
+    .msg.ai .bubble{font-size:14.5px;line-height:1.7;max-width:68ch}
+    .msg{animation:rise .55s var(--spring) both}
+    @keyframes rise{from{opacity:0;transform:translateY(20px) scale(.97);filter:blur(8px)}}
+    .menu-list>.pill-btn{animation:rise .6s var(--spring) backwards}
+    .menu-list>.pill-btn:nth-of-type(2){animation-delay:.07s}.menu-list>.pill-btn:nth-of-type(3){animation-delay:.14s}.menu-list>.pill-btn:nth-of-type(4){animation-delay:.21s}
+    .hero h1{text-shadow:0 8px 40px rgba(120,160,255,.45)}
+    :focus-visible{outline:2px solid #a9c4ff;outline-offset:2px}
+    @media (max-width:1120px){
+      .sidebar{background:rgba(11,16,32,.7)}
+      .add-widget-fab{top:calc(56px + env(safe-area-inset-top));bottom:auto;right:14px;height:30px;font-size:11px}
+    }
+    @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
   </style>
 </head>
 <body>
@@ -1819,6 +1864,7 @@
     let deferredInstallPrompt = null;
     let cloudSyncTimer = null;
     let cloudPollTimer = null;
+    let pmSending = 0;
     let lastCloudUpdatedAt = "";
 
     (() => {
@@ -2025,10 +2071,10 @@
 
     async function pullCloudState(force = false) {
       const sb = window.pmSupabase, user = window.pmCurrentUser;
-      if (!sb || !user) return;
+      if (!sb || !user || pmSending) return;
       const { data, error } = await sb.from("user_chats").select("chats, profile, updated_at").eq("user_id", user.id).maybeSingle();
-      if (error || !data) return;
-      if (!force && data.updated_at && data.updated_at === lastCloudUpdatedAt) return;
+      if (error || !data || pmSending) return;
+      if (!force && data.updated_at && Date.parse(data.updated_at) === Date.parse(lastCloudUpdatedAt)) return;
       lastCloudUpdatedAt = data.updated_at || "";
       if (Array.isArray(data.chats) && typeof chats !== "undefined") {
         chats = data.chats;
@@ -2454,35 +2500,7 @@
         window.pmSignInOAuth(supaProvider);
         return;
       }
-      const slug = provider.toLowerCase();
-      const existing = store.users.find((u) => u.provider === provider);
-      if (existing) {
-        currentUser = existing;
-      } else {
-        currentUser = {
-          id: `oauth_${slug}`,
-          provider,
-          name: `Utente ${provider}`,
-          nickname: `${slug}_user`,
-          birthday: '',
-          status: `Connesso con ${provider}`,
-          language: getActiveLanguage(),
-          cookiePreference: store.cookiePreference || null,
-          onboardingCompleted: false,
-          createdAt: new Date().toISOString(),
-          chats: [],
-        };
-        store.users.unshift(currentUser);
-      }
-      chats = currentUser.chats || [];
-      activeChatId = chats[0]?.id || null;
-      saveStore();
-      syncAccountUI();
-      if (!currentUser.onboardingCompleted) {
-        openGoogleOnboarding(currentUser, null);
-      } else {
-        closeAuthModal();
-      }
+      alert('Accesso non disponibile al momento. Ricarica la pagina e riprova.');
     }
 
     async function logoutAccount() {
@@ -2917,7 +2935,7 @@
       if (entry.reply) renderFormattedReply(aBubble, entry.reply);
       let mediaObj = null;
       if (entry.imageSrc) { const img = document.createElement('img'); img.className = 'gen-img'; img.alt = entry.text; img.src = entry.imageSrc; aBubble.appendChild(img); mediaObj = { url: entry.imageSrc, filename: 'pragma-image.png' }; }
-      else if (entry.svg && /<svg[\s\S]*<\/svg>/i.test(entry.svg)) { const wrap = document.createElement('div'); wrap.className = 'gen-svg-wrap'; wrap.innerHTML = entry.svg; aBubble.appendChild(wrap); const blob = new Blob([entry.svg], { type: 'image/svg+xml' }); mediaObj = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' }; }
+      else if (entry.svg && /<svg[\s\S]*<\/svg>/i.test(entry.svg)) { const wrap = document.createElement('div'); wrap.className = 'gen-svg-wrap'; const pic = new Image(); pic.alt = entry.text; pic.style.cssText = 'display:block;width:100%'; pic.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(entry.svg); wrap.appendChild(pic); aBubble.appendChild(wrap); const blob = new Blob([entry.svg], { type: 'image/svg+xml' }); mediaObj = { url: URL.createObjectURL(blob), filename: 'pragma-artwork.svg' }; }
       else if (!entry.reply) aBubble.textContent = 'Nessuna risposta.';
       const actions = buildActionBar(() => entry.reply || '', () => mediaObj, () => sendMsg(entry.text, entry.type, entry.files || [], true, entry, a, wantsWebSearch(entry.text)));
       col.append(aBubble, actions); a.append(avatar, col);
@@ -2948,6 +2966,12 @@
       }).format(now);
 
       return [
+        '[STILE DI RISPOSTA]',
+        'Parla come una persona cordiale e competente: calda, diretta, naturale, dando del tu.',
+        'Rispondi subito alla domanda, senza preamboli, frasi robotiche o ripetizioni della richiesta.',
+        'Adatta la lunghezza al messaggio: a un saluto bastano una o due frasi. Usa elenchi solo se aiutano.',
+        'Emoji rare e solo in contesti leggeri. Non fingere esperienze o emozioni umane.',
+        '[/STILE DI RISPOSTA]',
         '[CONTESTO DI SISTEMA - OBBLIGATORIO]',
         `Data e ora attuale reale del dispositivo: ${dateFormatted} (ISO: ${now.toISOString()}).`,
         'Regola anti-allucinazione: usa SOLO i fatti presenti in questa conversazione o nei dati forniti.',
@@ -2994,6 +3018,7 @@
         chat.entries.push(entry); saveStore();
       }
 
+      pmSending++;
       const loaderLabel = doWebSearch ? t('searchingWeb') : t('thinking');
       const loaderHtml = `
         <div class="ai-avatar flapping"><img src="pragmatrix-logo-bianco.png" alt="Pragma" /></div>
@@ -3045,14 +3070,24 @@
         entry.imageSrc = data.imageUrl || (data.image ? `data:${data.mimeType || 'image/png'};base64,${data.image}` : '');
         entry.svg = data.svg || '';
       } catch (err) {
-        entry.reply = `Errore: ${err?.message || 'Errore di rete'}`;
+        console.error(err);
+        entry.reply = 'Non sono riuscito a collegarmi. Controlla la connessione e riprova con il tasto di rigenerazione.';
         entry.imageSrc = ''; entry.svg = '';
       }
 
+      pmSending--;
       saveStore();
       appendAiMessage(entry, aiNode);
       scrollArea.scrollTop = scrollArea.scrollHeight;
     }
+
+    document.addEventListener('pointermove', (e) => {
+      const el = e.target.closest?.('.side-card, .prompt-input-wrap, .widget-card-shell');
+      if (!el) return;
+      const r = el.getBoundingClientRect();
+      el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+      el.style.setProperty('--my', `${e.clientY - r.top}px`);
+    }, { passive: true });
 
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);

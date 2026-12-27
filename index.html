@@ -1803,5 +1803,49 @@
     syncAccountUI();
     if (activeChatId) switchChat(activeChatId);
   </script>
+  <script type="module">
+  import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+  const SUPABASE_URL = "https://kuexvkurshvgsjctgoeh.supabase.co";
+  const SUPABASE_KEY = "sb_publishable_AG30PnMPu5dJ6PyTQcqbLg_uRnC5x-Q";
+  const supabase = createClient(SUPABASE_URL, SUPABASE_KEY);
+
+  window.pmSupabase = supabase;
+
+  window.pmSignInGoogle = async () => {
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin + window.location.pathname }
+    });
+    if (error) console.error("Login error:", error.message);
+  };
+
+  window.pmSignOut = async () => {
+    await supabase.auth.signOut();
+  };
+
+  async function syncProfileAndChats(session) {
+    const user = session?.user;
+    if (!user) return;
+
+    await supabase.from("profiles").upsert({
+      id: user.id,
+      email: user.email,
+      full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
+      avatar_url: user.user_metadata?.avatar_url || null,
+      updated_at: new Date().toISOString()
+    }, { onConflict: "id" });
+
+    window.pmCurrentUser = user;
+    if (typeof window.syncAccountUI === "function") window.syncAccountUI();
+  }
+
+  supabase.auth.onAuthStateChange((_event, session) => {
+    syncProfileAndChats(session);
+  });
+
+  const { data } = await supabase.auth.getSession();
+  if (data.session) await syncProfileAndChats(data.session);
+</script>
 </body>
 </html>

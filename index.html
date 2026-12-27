@@ -893,7 +893,7 @@
         <div class="profile-side-top" onclick="toggleProfileDropdown()">
           <div class="profile-avatar-badge" id="sideAvatar">P</div>
           <div class="profile-side-meta">
-            <div class="profile-side-name" id="sideName">Utente</div>
+            <div class="profile-side-name" id="sideName">PragMatrix</div>
             <div class="profile-side-status" id="sideStatus">Online</div>
           </div>
         </div>
@@ -922,7 +922,7 @@
 
       <div class="profile-dropdown" id="profileDropdown">
         <div class="profile-drop-header">
-          <strong id="dropName">Utente</strong>
+          <strong id="dropName">PragMatrix</strong>
           <span id="dropNick">@utente</span>
         </div>
         <button type="button" class="profile-drop-btn" onclick="openSettingsModal()">Impostazioni</button>
@@ -1199,35 +1199,27 @@
       profileSideBox.classList.toggle('active', isLogged);
 
       if (isLogged) {
-        const displayName =
-          currentUser?.name ||
-          supaUser?.user_metadata?.full_name ||
-          supaUser?.user_metadata?.name ||
-          supaUser?.email ||
-          'Utente';
-        const nick =
-          currentUser?.nickname ||
-          (supaUser?.email ? supaUser.email.split('@')[0] : 'google_user');
-        const statusText =
-          currentUser?.status ||
-          (supaUser?.email ? `Google · ${supaUser.email}` : 'Online');
+        const brandLabel = 'PragMatrix';
+        const providerLabel = currentUser?.provider || (supaUser?.app_metadata?.provider ? String(supaUser.app_metadata.provider).toUpperCase() : 'Account');
+        const statusText = supaUser?.email
+          ? `${providerLabel} · ${supaUser.email}`
+          : (currentUser?.status || 'Online');
         const avatarUrl =
           supaUser?.user_metadata?.avatar_url ||
           supaUser?.user_metadata?.picture ||
           '';
-        const initial = String(displayName).trim().charAt(0).toUpperCase() || 'U';
         const avatarEl = document.getElementById('sideAvatar');
 
-        document.getElementById('topAccountLabel').textContent = nick || displayName;
+        document.getElementById('topAccountLabel').textContent = brandLabel;
         if (avatarUrl) {
-          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(displayName)}" />`;
+          avatarEl.innerHTML = `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(brandLabel)}" />`;
         } else {
-          avatarEl.textContent = initial;
+          avatarEl.textContent = 'P';
         }
-        document.getElementById('sideName').textContent = displayName;
+        document.getElementById('sideName').textContent = brandLabel;
         document.getElementById('sideStatus').textContent = statusText;
-        document.getElementById('dropName').textContent = displayName;
-        document.getElementById('dropNick').textContent = supaUser?.email || `@${nick}`;
+        document.getElementById('dropName').textContent = brandLabel;
+        document.getElementById('dropNick').textContent = supaUser?.email || currentUser?.email || `@${currentUser?.nickname || 'pragmatrix'}`;
       } else {
         document.getElementById('topAccountLabel').textContent = 'Log-In';
         profileDropdown.classList.remove('open');
@@ -1245,26 +1237,28 @@
       }
       window.pmCurrentUser = user;
       const email = user.email || '';
-      const nick = (email ? email.split('@')[0] : 'google_user').replace(/[^a-zA-Z0-9._-]/g, '_');
-      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || email || 'Utente Google';
+      const rawProvider = String(user.app_metadata?.provider || 'oauth').toLowerCase();
+      const providerLabel = rawProvider === 'azure' ? 'Microsoft' : rawProvider === 'apple' ? 'Apple' : 'Google';
+      const nick = (email ? email.split('@')[0] : `${rawProvider}_user`).replace(/[^a-zA-Z0-9._-]/g, '_');
+      const fullName = user.user_metadata?.full_name || user.user_metadata?.name || email || `Utente ${providerLabel}`;
 
       const existing = store.users.find((u) => u.id === `supa_${user.id}` || (email && u.email === email));
       if (existing) {
         currentUser = existing;
-        currentUser.provider = 'Google';
+        currentUser.provider = providerLabel;
         currentUser.email = email;
         currentUser.name = fullName;
         currentUser.nickname = existing.nickname || nick;
-        currentUser.status = `Google · ${email}`;
+        currentUser.status = email ? `${providerLabel} · ${email}` : `Connesso con ${providerLabel}`;
       } else {
         currentUser = {
           id: `supa_${user.id}`,
-          provider: 'Google',
+          provider: providerLabel,
           email,
           name: fullName,
           nickname: nick,
           birthday: '',
-          status: `Google · ${email}`,
+          status: email ? `${providerLabel} · ${email}` : `Connesso con ${providerLabel}`,
           language: 'Italiano',
           createdAt: new Date().toISOString(),
           chats: [],
@@ -1379,9 +1373,15 @@
     }
 
     function loginWithProvider(provider) {
-      if (provider === 'Google' && typeof window.pmSignInGoogle === 'function') {
+      const oauthMap = {
+        Google: 'google',
+        Apple: 'apple',
+        Microsoft: 'azure',
+      };
+      const supaProvider = oauthMap[provider];
+      if (supaProvider && typeof window.pmSignInOAuth === 'function') {
         closeAuthModal();
-        window.pmSignInGoogle();
+        window.pmSignInOAuth(supaProvider);
         return;
       }
       const existing = store.users.find((u) => u.provider === provider);
@@ -1457,10 +1457,11 @@
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
       const rows = [
-        ['Nome', currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '-'],
+        ['Nome', 'PragMatrix'],
+        ['Account', currentUser?.name || window.pmCurrentUser?.user_metadata?.full_name || '-'],
         ['Email', supaEmail || currentUser?.email || '-'],
         ['Nickname', `@${currentUser?.nickname || '-'}`],
-        ['Provider', supaEmail ? 'Google (Supabase)' : (currentUser?.provider || 'Account')],
+        ['Provider', supaEmail ? `${currentUser?.provider || 'OAuth'} (Supabase)` : (currentUser?.provider || 'Account')],
         ['Compleanno', currentUser?.birthday || 'Non impostato'],
         ['Stato', currentUser?.status || '-'],
         ['Lingua', currentUser?.language || 'Italiano'],
@@ -1905,14 +1906,16 @@
 
     window.pmSupabase = supabase;
 
-    window.pmSignInGoogle = async () => {
+    window.pmSignInOAuth = async (provider) => {
       const redirectTo = window.location.origin + window.location.pathname;
       const { error } = await supabase.auth.signInWithOAuth({
-        provider: "google",
+        provider,
         options: { redirectTo }
       });
       if (error) console.error("Login error:", error.message);
     };
+
+    window.pmSignInGoogle = () => window.pmSignInOAuth("google");
 
     window.pmSignOut = async () => {
       await supabase.auth.signOut();

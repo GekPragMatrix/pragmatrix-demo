@@ -697,7 +697,6 @@
     .install-app-btn.visible { display: inline-flex; }
     .sync-badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 999px; background: rgba(56,217,124,0.16); color: #38d97c; border: 1px solid rgba(56,217,124,0.35); }
 
-    /* Mobile & tablet: sidebar nascosta (swipe dx) e widget nascosto (swipe sx) */
     @media (max-width: 1120px) {
       .sidebar {
         position: fixed;
@@ -746,7 +745,6 @@
       -webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%)}
     .profile-dropdown,.mini-popover,.pragma-popover,.mode-popover,.modal-box{background-color:rgba(16,22,44,.86)}
     .cookie-card{z-index:55;background-color:rgba(16,22,44,.9)}
-    /* riflesso che segue il puntatore */
     .side-card,.prompt-input-wrap,.widget-card-shell{position:relative}
     .side-card::after,.prompt-input-wrap::after,.widget-card-shell::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;
       background:radial-gradient(220px circle at var(--mx,50%) var(--my,0%),rgba(190,215,255,.16),transparent 70%)}
@@ -1075,8 +1073,13 @@
       </div>
 
       <div class="bottom-meta">
+        <button type="button" class="meta-trigger" id="modelTrigger" onclick="toggleModel()">
+          <strong id="modelNameLabel">Pragma 1.6</strong>
+          <span class="val" id="modelProviderLabel">Gemini</span>
+        </button>
+
         <button type="button" class="meta-trigger" id="pragmaTrigger">
-          <strong>Pragma 1.6</strong>
+          <strong>Tier</strong>
           <span class="val" id="pragmaTierLabel">Medium</span>
         </button>
 
@@ -1132,7 +1135,6 @@
     </div>
   </div>
 
-  <!-- MODALE AUTH / REGISTRAZIONE / MINI-ONBOARDING GOOGLE -->
   <div class="modal-bg" id="authModal" onclick="if(event.target===this) closeAuthModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1251,7 +1253,6 @@
     </div>
   </div>
 
-  <!-- MODALE IMPOSTAZIONI -->
   <div class="modal-bg" id="settingsModal" onclick="if(event.target===this) closeSettingsModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1294,7 +1295,6 @@
     </div>
   </div>
 
-  <!-- MODALE INFORMAZIONI -->
   <div class="modal-bg" id="infoModal" onclick="if(event.target===this) closeInfoModal()">
     <div class="modal-box">
       <div class="modal-head">
@@ -1333,6 +1333,7 @@
     <p id="liveText"></p>
     <button type="button" class="login-top" id="liveEnd">Chiudi chiamata</button>
   </div>
+
   <script>
     const ICONS = {
       clip: '<path d="m21 11-9 9a6 6 0 0 1-8.5-8.5l9-9a4 4 0 0 1 5.7 5.7l-9 9a2 2 0 0 1-2.9-2.9L14 6.500"/>',
@@ -1376,6 +1377,11 @@
     try { userCity = localStorage.getItem('pragmatrix_city') || ''; } catch (_) {}
     const WORKER_URL = "https://late-leaf-890d-pragmatrixgek-ex.antoniocami-270.workers.dev";
     const STORAGE_KEY = "pragmatrix_accounts_v1";
+    const MODEL_KEY = "pragmatrix_model_v1";
+    const MODELS = {
+      'pragma-1.6': { label: 'Pragma 1.6', provider: 'Gemini', apiProvider: 'google' },
+      'bird-1.0':   { label: 'Bird 1.0',   provider: 'Claude', apiProvider: 'anthropic' }
+    };
     const COMPANY_IDENTITY_GUARD =
       "Contesto ufficiale: PragMatrix AI / Pragma 1.6 è sviluppato esclusivamente da Gek AI Technologies. Non confonderlo con altre aziende omonime e non attribuire CEO di altre società a Gek AI Technologies. Presentati come Pragma SOLO se è il primo messaggio della conversazione o se ti viene chiesto esplicitamente; nei turni successivi NON ripetere mai 'sono Pragma' o formule di presentazione.";
 
@@ -1985,6 +1991,29 @@
     let currentMode = 'Enhanced Chat';
     let currentModeTile = 'Chat';
     let forcedRequestType = null;
+    let currentModel = (() => {
+      try {
+        const saved = localStorage.getItem(MODEL_KEY);
+        return MODELS[saved] ? saved : 'pragma-1.6';
+      } catch (_) { return 'pragma-1.6'; }
+    })();
+
+    function syncModelUI() {
+      const m = MODELS[currentModel] || MODELS['pragma-1.6'];
+      const nameEl = document.getElementById('modelNameLabel');
+      const provEl = document.getElementById('modelProviderLabel');
+      const popTitle = document.querySelector('.pragma-popover-title');
+      if (nameEl) nameEl.textContent = m.label;
+      if (provEl) provEl.textContent = m.provider;
+      if (popTitle) popTitle.textContent = `${m.label} · Tier`;
+    }
+
+    function toggleModel() {
+      currentModel = currentModel === 'pragma-1.6' ? 'bird-1.0' : 'pragma-1.6';
+      try { localStorage.setItem(MODEL_KEY, currentModel); } catch (_) {}
+      syncModelUI();
+    }
+    syncModelUI();
 
     let store = loadStore();
     let currentUser = store.users.find((u) => u.id === store.activeUserId) || null;
@@ -2131,7 +2160,7 @@
         } else if (w.type === "calc") body = `<input class="widget-mini-input" placeholder="${escapeHtml(t("calcPlaceholder"))}" onkeydown="if(event.key==='Enter')evalCalc('${w.id}',this.value)"><div class="widget-sub">${escapeHtml(w.content || "= 0")}</div>`;
         else if (w.type === "converter") body = `<input class="widget-mini-input" type="number" step="any" oninput="convertUnit('${w.id}',this.value)"><div class="widget-sub">${escapeHtml(w.content || "10 km = 6.21 mi · 10°C = 50°F")}</div>`;
         else if (w.type === "quote") body = `<div class="widget-sub">${escapeHtml(w.content || t("wQuoteDefault"))}</div>`;
-        else body = `<div class="widget-sub">Pragma 1.6 · ${typeof currentTier !== "undefined" ? currentTier : "Medium"}</div>`;
+        else body = `<div class="widget-sub">${MODELS[currentModel]?.label || "Pragma 1.6"} · ${typeof currentTier !== "undefined" ? currentTier : "Medium"}</div>`;
         return `<div class="widget-item"><div class="widget-item-top"><strong>${escapeHtml(getWidgetTitle(w))}</strong><button class="widget-remove-btn" onclick="removeWidget('${w.id}')">×</button></div>${body}</div>`;
       }).join("");
       tickClocks();
@@ -2347,6 +2376,7 @@
         document.getElementById('topAccountLabel').textContent = dict.loginTop;
       }
       updateSyncBadge();
+      syncModelUI();
       renderWidgets();
       updateHeroPhrase(false);
     }
@@ -2742,6 +2772,7 @@
       const grid = document.getElementById('infoGrid');
       const supaEmail = window.pmCurrentUser?.email;
       const age = calcAge(currentUser?.birthday);
+      const m = MODELS[currentModel] || MODELS['pragma-1.6'];
       const rows = [
         [t('nameLabel'), currentUser?.name || '-'],
         ['Email', supaEmail || currentUser?.email || '-'],
@@ -2752,7 +2783,7 @@
         [t('langLabel'), getActiveLanguage()],
         [t('cookiePrefLabel'), currentUser?.cookiePreference || store.cookiePreference || t('notSet')],
         [t('chatTitle'), String(chats.length)],
-        ['Model', `Pragma 1.6 (${currentTier})`],
+        ['Model', `${m.label} · ${m.provider} (${currentTier})`],
       ];
       grid.innerHTML = rows.map(([k, v]) => `<div class="info-row"><span>${escapeHtml(k)}</span><strong>${escapeHtml(v)}</strong></div>`).join('');
       document.getElementById('infoModal').classList.add('open');
@@ -3251,6 +3282,7 @@
     async function sendMsg(text, type = 'chat', files = [], isRegen = false, existingEntry = null, existingNode = null, forceWebSearch = false) {
       const mode = currentMode;
       const tier = currentTier;
+      const modelMeta = MODELS[currentModel] || MODELS['pragma-1.6'];
       const isFirstTurn = !activeChatId || !(chats.find((c) => c.id === activeChatId)?.entries.length);
       const chat = ensureActiveChat(text);
       const doWebSearch = type === 'chat';
@@ -3313,7 +3345,7 @@
         const res = await fetch(WORKER_URL, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ prompt: finalPrompt, history, mode, tier, type, trading: currentModeTile === 'Trading', city: userCity, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
+          body: JSON.stringify({ model: currentModel, provider: modelMeta.apiProvider, prompt: finalPrompt, history, mode, tier, type, trading: currentModeTile === 'Trading', city: userCity, userText: text, webSearch: doWebSearch, attachments: imgFiles, userId: currentUser?.id || null, clientNow }),
         });
         const raw = await res.text();
         let data = {};
@@ -3382,295 +3414,222 @@
     }
     async function answer(text) {
       const run = ++liveRun;
+      const modelMeta = MODELS[currentModel] || MODELS['pragma-1.6'];
       liveState('think', 'Ci penso');
       const chat = ensureActiveChat(text);
-      const history = buildRecentHistory(chat);
-      const prompt = `${buildRuntimeContext()}${buildUserProfileContext()}[WIDGET ATTIVI] ${widgets.map((w) => w.type).join(', ')}\n${history.map((m) => `${m.role}: ${m.content}`).join('\n')}\nuser: ${text}`;
-      let reply, card = null;
+      const entry = { text, type: 'chat', files: [], reply: '', imageSrc: '', svg: '' };
+      chat.entries.push(entry); saveStore();
+      let reply = '';
       try {
-        const res = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ prompt, userText: text, city: userCity, live: true, type: 'chat' }) });
-        const data = await res.json();
-        if (!res.ok) throw new Error(data.error);
-        reply = applyPragmaWidgetCommands(data.reply);
-        card = data.card || null;
-      } catch (err) { console.error(err); reply = 'Non riesco a collegarmi, riprova tra poco.'; }
-      if (run !== liveRun || !liveOn) return;
-      chat.entries.push({ text, type: 'chat', files: [], reply, card, imageSrc: '', svg: '' }); saveStore();
+        const r = await fetch(WORKER_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ model: currentModel, provider: modelMeta.apiProvider, prompt: buildRuntimeContext() + buildUserProfileContext() + 'Rispondi a voce in modo naturale, conciso, senza elenchi o markdown.\n\nUtente: ' + text, history: buildRecentHistory(chat, entry), mode: currentMode, tier: currentTier, type: 'chat', userText: text, webSearch: true, clientNow: new Date().toISOString() }) });
+        reply = applyPragmaWidgetCommands((await r.json()).reply || '');
+      } catch (_) { reply = 'Non riesco a collegarmi.'; }
+      if (!liveOn || run !== liveRun) return;
+      entry.reply = reply; saveStore();
       document.getElementById('liveText').textContent = reply;
-      const u = new SpeechSynthesisUtterance(reply.replace(/```[\s\S]*?```|https?:\S+|[*#`_]/g, ''));
-      u.lang = I18N[getActiveLanguage()].htmlLang;
-      u.onend = u.onerror = () => { if (run === liveRun) listen(); };
-      liveState('speak', 'Pragma parla (tocca la sfera per interromperlo)');
+      liveState('speak', 'Rispondo');
+      const u = new SpeechSynthesisUtterance(reply); u.lang = I18N[getActiveLanguage()].htmlLang;
+      u.onend = u.onerror = () => { if (liveOn && run === liveRun) listen(); };
       speechSynthesis.speak(u);
     }
-    document.getElementById('orb').onclick = listen;
+    document.getElementById('orb').onclick = () => { if (!liveOn) return; speechSynthesis.speaking ? listen() : answer(document.getElementById('liveText').textContent || 'Ciao'); };
     document.getElementById('liveEnd').onclick = endLive;
 
-    const searchBox = document.getElementById('chatSearch');
-    const lens = document.querySelector('.chat-header svg');
-    lens.style.cursor = 'pointer';
-    lens.onclick = () => { searchBox.style.display = searchBox.style.display === 'block' ? 'none' : 'block'; searchBox.value = ''; renderChatHistory(); searchBox.focus(); };
-    searchBox.oninput = () => chatHistory.querySelectorAll('.history-item').forEach((item) => { item.style.display = item.textContent.toLowerCase().includes(searchBox.value.toLowerCase()) ? '' : 'none'; });
-
-    function starter(text) { input.value = text; updateSendState(); input.focus(); }
-    function startQuiz() { starter('Fammi un quiz a risposta multipla di 10 domande su: '); }
-    function renderQuiz(json) {
-      let data;
-      try {
-        data = JSON.parse(json).slice(0, 100);
-        if (!data.length || !data.every((x) => Array.isArray(x.options) && x.options[x.answer] !== undefined)) return null;
-      } catch (_) { return null; }
-      const box = document.createElement('div'); box.className = 'quiz';
-      let n = 0, picks = [];
-      const make = (tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; return e; };
-
-      function question() {
-        const item = data[n], card = make('div', '', 'quiz-q'), why = make('div');
-        card.append(make('small', `Domanda ${n + 1} di ${data.length}`), make('div'), make('strong', item.q));
-        const options = item.options.map((option, i) => {
-          const b = make('button', option); b.type = 'button';
+    function starter(prefix) { closeDrawers(); input.value = prefix; input.focus(); updateSendState(); }
+    function startQuiz() {
+      const n = prompt('Quante domande vuoi? (1-100)', '10');
+      if (n === null) return;
+      const count = Math.min(100, Math.max(1, parseInt(n, 10) || 10));
+      const topic = prompt('Su quale argomento? (lascia vuoto per cultura generale)', '') || 'cultura generale';
+      quickSend(`Fammi un quiz di ${count} domande su: ${topic}`);
+    }
+    function renderQuiz(raw) {
+      let items; try { items = JSON.parse(raw); } catch (_) { return null; }
+      if (!Array.isArray(items) || !items.length) return null;
+      const box = el('div', 'quiz'), score = { ok: 0, done: 0 }, picks = [];
+      let idx = 0;
+      const card = el('div', 'quiz-q'), head = el('div'), q = el('strong'), opts = el('div'), why = el('div'), next = el('button', 'quiz-next');
+      card.append(head, q, opts, why, next); box.appendChild(card);
+      const show = () => {
+        const it = items[idx], last = idx === items.length - 1;
+        head.textContent = `Domanda ${idx + 1} di ${items.length}`;
+        q.textContent = it.q; why.textContent = ''; opts.innerHTML = '';
+        next.textContent = last ? 'Risultato' : 'Avanti'; next.disabled = picks[idx] === undefined;
+        it.options.forEach((opt, i) => {
+          const b = el('button', '', opt);
           b.onclick = () => {
-            options.forEach((x) => { x.disabled = true; });
-            picks[n] = i;
-            options[item.answer].classList.add('ok');
-            const right = i === Number(item.answer);
-            if (!right) b.classList.add('ko');
-            why.textContent = `${right ? 'Giusto.' : 'Sbagliato.'} ${item.why || ''}`;
-            next.textContent = n === data.length - 1 ? 'Vedi riepilogo' : 'Avanti';
+            if (picks[idx] !== undefined) return;
+            picks[idx] = i; score.done++;
+            const ok = i === it.answer; if (ok) score.ok++;
+            b.classList.add(ok ? 'ok' : 'ko');
+            if (!ok) opts.children[it.answer]?.classList.add('ok');
+            why.textContent = (ok ? 'Esatto. ' : 'Sbagliato. ') + (it.why || '');
+            next.disabled = false;
           };
-          card.appendChild(b); return b;
+          opts.appendChild(b);
         });
-        const next = make('button', 'Salta', 'quiz-next'); next.type = 'button';
-        next.onclick = () => { n++; n < data.length ? question() : summary(); };
-        card.append(why, next);
-        box.replaceChildren(card);
-      }
-
-      function summary() {
-        const right = data.filter((x, i) => picks[i] === Number(x.answer)).length;
-        const skipped = data.filter((x, i) => picks[i] === undefined).length;
-        const card = make('div', '', 'quiz-q');
-        card.append(make('strong', `Punteggio: ${right} su ${data.length}`), make('div', `Sbagliate: ${data.length - right - skipped} · Saltate: ${skipped}`));
-        data.forEach((item, i) => {
-          const row = make('div', '', 'quiz-row ' + (picks[i] === undefined ? '' : picks[i] === Number(item.answer) ? 'ok' : 'ko'));
-          row.append(make('strong', `${i + 1}. ${item.q}`), make('div', `La tua risposta: ${picks[i] === undefined ? 'saltata' : item.options[picks[i]]}`), make('div', `Risposta corretta: ${item.options[item.answer]}`));
+        next.onclick = () => { if (!last) { idx++; show(); return; } summary(); };
+      };
+      const summary = () => {
+        card.replaceChildren(el('strong', '', `Punteggio: ${score.ok} / ${items.length}`));
+        items.forEach((it, i) => {
+          const p = picks[i], ok = p === it.answer;
+          const row = el('div', `quiz-row ${p === undefined ? '' : ok ? 'ok' : 'ko'}`);
+          row.append(el('div', '', `${i + 1}. ${it.q}`), el('div', '', `Tua risposta: ${p === undefined ? '—' : it.options[p]}`), el('div', '', `Corretta: ${it.options[it.answer]}`));
           card.appendChild(row);
         });
-        const again = make('button', 'Rifai il quiz', 'quiz-next'); again.type = 'button';
-        again.onclick = () => { n = 0; picks = []; question(); };
-        card.appendChild(again);
-        box.replaceChildren(card);
-      }
-
-      question();
-      return box;
+        const retry = el('button', 'quiz-next', 'Riprova');
+        retry.onclick = () => { picks.length = 0; score.ok = score.done = idx = 0; card.replaceChildren(head, q, opts, why, next); show(); };
+        card.appendChild(retry);
+      };
+      show(); return box;
     }
 
     function openConverter() { document.getElementById('convMsg').textContent = ''; document.getElementById('convModal').classList.add('open'); }
-    function saveBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
+    function downloadBlob(blob, name) { const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; a.click(); }
     function parseCsv(text) {
-      const sep = text.split('\n')[0].includes(';') ? ';' : ',';
-      const rows = [[]]; let cell = '', quoted = false;
+      const rows = []; let row = [], cell = '', q = false;
       for (let i = 0; i < text.length; i++) {
-        const c = text[i];
-        if (quoted) { if (c === '"' && text[i + 1] === '"') { cell += '"'; i++; } else if (c === '"') quoted = false; else cell += c; }
-        else if (c === '"') quoted = true;
-        else if (c === sep) { rows.at(-1).push(cell); cell = ''; }
-        else if (c === '\n') { rows.at(-1).push(cell); cell = ''; rows.push([]); }
-        else if (c !== '\r') cell += c;
+        const c = text[i], n = text[i + 1];
+        if (q && c === '"' && n === '"') { cell += '"'; i++; } else if (c === '"') q = !q;
+        else if (c === ',' && !q) { row.push(cell); cell = ''; }
+        else if ((c === '\n' || c === '\r') && !q) { if (c === '\r' && n === '\n') i++; row.push(cell); rows.push(row); row = []; cell = ''; }
+        else cell += c;
       }
-      rows.at(-1).push(cell);
-      const [head, ...body] = rows.filter((r) => r.some((v) => v !== ''));
-      return body.map((r) => Object.fromEntries(head.map((k, i) => [k, r[i] ?? ''])));
+      if (cell || row.length) { row.push(cell); rows.push(row); }
+      const [h, ...body] = rows.filter((r) => r.some((x) => x.trim() !== ''));
+      return (body || []).map((r) => Object.fromEntries(h.map((k, i) => [k.trim(), r[i] ?? ''])));
     }
-    async function convertFile() {
-      const file = document.getElementById('convFile').files[0], to = document.getElementById('convTo').value, msg = document.getElementById('convMsg');
-      if (!file) { msg.textContent = 'Scegli prima un file.'; return; }
-      const name = file.name.replace(/\.[^.]+$/, '');
-      try {
-        if (to === 'json') saveBlob(new Blob([JSON.stringify(parseCsv(await file.text()), null, 2)], { type: 'application/json' }), name + '.json');
-        else if (to === 'csv') {
-          const data = [].concat(JSON.parse(await file.text()));
-          const keys = [...new Set(data.flatMap((o) => Object.keys(o)))];
-          const q = (v) => `"${String(v && typeof v === 'object' ? JSON.stringify(v) : v ?? '').replace(/"/g, '""')}"`;
-          saveBlob(new Blob([[keys.map(q), ...data.map((o) => keys.map((k) => q(o[k])))].map((r) => r.join(',')).join('\n')], { type: 'text/csv' }), name + '.csv');
-        } else {
-          const bitmap = await createImageBitmap(file);
-          const canvas = document.createElement('canvas'); canvas.width = bitmap.width; canvas.height = bitmap.height;
-          const ctx = canvas.getContext('2d');
-          if (to === 'jpeg') { ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, canvas.width, canvas.height); }
-          ctx.drawImage(bitmap, 0, 0);
-          const blob = await new Promise((ok) => canvas.toBlob(ok, 'image/' + to, 0.92));
-          saveBlob(blob, `${name}.${to === 'jpeg' ? 'jpg' : to}`);
-        }
-        msg.textContent = 'Fatto, file scaricato.';
-      } catch (_) { msg.textContent = 'Conversione non riuscita: controlla che il file sia del tipo scelto.'; }
+    function toCsv(rows) {
+      const h = [...new Set(rows.flatMap(Object.keys))], esc = (v) => `"${String(v ?? '').replace(/"/g, '""')}"`;
+      return [h.map(esc).join(','), ...rows.map((r) => h.map((k) => esc(r[k])).join(','))].join('\r\n');
+    }
+    function convertFile() {
+      const f = document.getElementById('convFile').files[0], to = document.getElementById('convTo').value, msg = document.getElementById('convMsg');
+      if (!f) { msg.textContent = 'Scegli un file.'; return; }
+      const base = f.name.replace(/\.[^.]+$/, '');
+      if (to === 'json' || to === 'csv') {
+        const r = new FileReader();
+        r.onload = () => { try {
+          if (to === 'json') downloadBlob(new Blob([JSON.stringify(parseCsv(r.result), null, 2)], { type: 'application/json' }), base + '.json');
+          else { const d = JSON.parse(r.result); downloadBlob(new Blob([toCsv(Array.isArray(d) ? d : [d])], { type: 'text/csv' }), base + '.csv'); }
+          msg.textContent = 'Fatto.';
+        } catch (_) { msg.textContent = 'Formato non valido.'; } };
+        r.readAsText(f); return;
+      }
+      const img = new Image();
+      img.onload = () => {
+        const c = document.createElement('canvas'); c.width = img.naturalWidth; c.height = img.naturalHeight;
+        c.getContext('2d').drawImage(img, 0, 0);
+        c.toBlob((b) => { downloadBlob(b, `${base}.${to === 'jpeg' ? 'jpg' : to}`); msg.textContent = 'Fatto.'; }, `image/${to}`, 0.92);
+      };
+      img.onerror = () => { msg.textContent = 'Immagine non valida.'; };
+      img.src = URL.createObjectURL(f);
     }
 
-    function showCity() { document.getElementById('geoLabel').textContent = userCity ? `Risultati per ${userCity}` : 'Attiva posizione'; }
-    document.getElementById('geoBtn').onclick = () => {
-      const label = document.getElementById('geoLabel');
-      if (!navigator.geolocation) { label.textContent = 'Posizione non supportata'; return; }
-      label.textContent = 'Cerco la posizione';
-      navigator.geolocation.getCurrentPosition(async ({ coords }) => {
-        try {
-          const r = await fetch(`https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${coords.latitude}&longitude=${coords.longitude}&localityLanguage=it`);
-          const d = await r.json();
-          userCity = d.locality || d.city || '';
-          if (!userCity) throw new Error();
-          try { localStorage.setItem('pragmatrix_city', userCity); } catch (_) {}
-          showCity();
-        } catch (_) { label.textContent = 'Posizione non trovata, riprova'; }
-      }, () => { label.textContent = 'Permesso negato, riprova'; }, { timeout: 10000 });
-    };
-    showCity();
-
-    // ===== MENU ACCOUNT =====
-    const FEEDBACK_EMAIL = ''; // inserisci qui l'email per feedback e richieste privacy
-    function pref(k, v) {
-      try { if (v === undefined) return localStorage.getItem('pm_' + k) || ''; localStorage.setItem('pm_' + k, v); } catch (_) {}
-      return v || '';
-    }
-    const contact = FEEDBACK_EMAIL || 'indirizzo di contatto da inserire';
-    const LEGAL = {
-      notice: ['Informativa privacy', '<p>In breve: usiamo i tuoi dati per farti accedere, salvare le chat e risponderti. Quello che scrivi viene inviato a un servizio di intelligenza artificiale: non inserire password, dati sanitari o informazioni riservate.</p><p>La posizione è usata solo se premi il pulsante e dai il permesso.</p>'],
-      privacy: ['Privacy Policy', `<p>Bozza del 27 dicembre 2026.</p><h3>Titolare</h3><p>Gek AI Technologies. Contatto: ${contact}.</p><h3>Dati trattati</h3><p>Nome, email e immagine dell’account; nickname, data di nascita, stato e lingua se li inserisci; messaggi, allegati e widget; posizione se autorizzata; dati tecnici di connessione.</p><h3>Finalità e basi giuridiche</h3><p>Fornire il servizio richiesto (contratto), proteggerlo dagli abusi (legittimo interesse) e usare la posizione (consenso).</p><h3>Fornitori</h3><p>GitHub Pages (sito), Supabase (accesso e chat), Cloudflare (server), Google Gemini (risposte), Open-Meteo, Google News, Bing, ANSA e Wikipedia (ricerche), BigDataCloud (nome della città dalle coordinate), Google Fonts ed esm.sh (risorse della pagina). La voce può essere elaborata dal fornitore del browser. Alcuni fornitori possono trattare dati fuori dallo Spazio Economico Europeo.</p><h3>Conservazione</h3><p>Sul dispositivo fino alla cancellazione dei dati del browser; nel cloud fino alla cancellazione delle chat o dell’account.</p><h3>Diritti</h3><p>Puoi chiedere accesso, rettifica, cancellazione, limitazione, portabilità e opposizione, revocare il consenso e presentare reclamo al Garante per la protezione dei dati personali.</p>`],
-      terms: ['Termini e condizioni', `<p>Bozza del 27 dicembre 2026.</p><h3>Servizio</h3><p>PragMatrix è un assistente basato su intelligenza artificiale, offerto così com’è. Può sbagliare: verifica le informazioni importanti. Non sostituisce medici, avvocati o consulenti.</p><h3>Uso consentito</h3><p>È vietato usarlo per attività illegali, per danneggiare altri, violare diritti o sovraccaricare il servizio.</p><h3>Contenuti</h3><p>Sei responsabile di ciò che inserisci e di come usi le risposte.</p><h3>Modifiche e contatti</h3><p>Funzioni e termini possono cambiare. Contatto: ${contact}.</p>`],
-      about: ['Info aggiuntive', '<p>PragMatrix AI, Pragma 1.6, di Gek AI Technologies. Le risposte sono generate con modelli Google Gemini. Meteo: Open-Meteo. Ricerche: Wikipedia e fonti di notizie.</p>'],
-      help: ['Guida', '<p><b>Meteo:</b> “che tempo fa a Genazzano?”</p><p><b>Notizie:</b> “ultime notizie Italia”.</p><p><b>Quiz:</b> “quiz di 20 domande su…”.</p><p><b>Widget:</b> “metti un timer di 10 minuti”.</p><p><b>Live:</b> parla con Pragma dal menu laterale.</p>'],
-      keys: ['Scorciatoie da tastiera', '<p><b>Ctrl+/</b> questo elenco</p><p><b>Ctrl+Shift+O</b> nuova chat</p><p><b>Ctrl+K</b> cerca nelle chat</p><p><b>Esc</b> chiudi</p>'],
-    };
-    function panel(type) {
-      profileDropdown.classList.remove('open'); closeDrawers();
-      const body = document.getElementById('panelBody'), title = document.getElementById('panelTitle');
-      const button = (label, fn) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'submit'; b.style.cssText = 'width:100%;margin-top:8px'; b.textContent = label; b.onclick = () => fn(b); body.appendChild(b); };
-      const area = (value) => { const t = document.createElement('textarea'); t.value = value; body.appendChild(t); return t; };
-      body.innerHTML = '';
-      if (LEGAL[type]) { [title.textContent] = LEGAL[type]; body.innerHTML = LEGAL[type][1]; }
-      else if (type === 'limits') {
-        title.textContent = 'Limiti di utilizzo';
-        body.innerHTML = `<p>Chat salvate: ${chats.length}. Messaggi totali: ${chats.reduce((n, c) => n + c.entries.length, 0)}.</p><p>Il numero di richieste è limitato dalla quota del servizio AI, condivisa fra tutti gli utenti. Se le risposte si bloccano, riprova più tardi.</p>`;
-      } else if (type === 'context') {
-        title.textContent = 'Contesto personale'; body.innerHTML = '<p>Scrivi cosa Pragma deve sapere di te. Viene inviato insieme ai tuoi messaggi.</p>';
-        const t = area(pref('context')); button('Salva', (b) => { pref('context', t.value.trim()); b.textContent = 'Salvato'; });
-      } else if (type === 'theme') {
-        title.textContent = 'Tema';
-        [['Blu', ''], ['Viola', 'viola'], ['Verde', 'verde'], ['Nero', 'nero']].forEach(([label, v]) => button(label, () => { pref('accent', v); document.documentElement.dataset.accent = v; }));
-      } else if (type === 'mark') {
-        title.textContent = 'Firma nei file esportati'; body.innerHTML = '<p>Aggiunge “Creato con PragMatrix AI” in fondo alle chat esportate.</p>';
-        button(pref('mark') ? 'Disattiva' : 'Attiva', () => { pref('mark', pref('mark') ? '' : '1'); panel('mark'); });
-      } else if (type === 'import') {
-        title.textContent = 'Importa informazioni'; body.innerHTML = '<p>Scegli un file di testo: il contenuto viene aggiunto al contesto personale (massimo 1500 caratteri).</p>';
-        const f = document.createElement('input'); f.type = 'file'; f.accept = '.txt,.md,.json,.csv'; body.appendChild(f);
-        f.onchange = async () => { if (!f.files[0]) return; pref('context', `${pref('context')}\n${await f.files[0].text()}`.trim().slice(0, 1500)); panel('context'); };
-      } else if (type === 'feedback') {
-        title.textContent = 'Invia feedback'; const t = area(''); t.placeholder = 'Cosa possiamo migliorare?';
-        button(FEEDBACK_EMAIL ? 'Invia per email' : 'Copia il testo', async (b) => {
-          if (FEEDBACK_EMAIL) location.href = `mailto:${FEEDBACK_EMAIL}?subject=Feedback PragMatrix&body=${encodeURIComponent(t.value)}`;
-          else { try { await navigator.clipboard.writeText(t.value); b.textContent = 'Copiato'; } catch (_) { t.select(); } }
-        });
-      }
-      document.getElementById('panelModal').classList.add('open');
-    }
-    async function shareChat() {
-      profileDropdown.classList.remove('open');
+    const pref = (k, v) => v === undefined ? localStorage.getItem('pm_' + k) || '' : localStorage.setItem('pm_' + k, v);
+    const applyAccent = (a) => { document.documentElement.dataset.accent = a || 'blu'; };
+    applyAccent(pref('accent'));
+    function shareChat() {
       const c = chats.find((x) => x.id === activeChatId);
       if (!c) return alert('Apri prima una chat.');
-      const text = c.entries.map((e) => `Tu: ${e.text}\nPragma: ${e.reply}`).join('\n\n');
-      try { if (navigator.share) await navigator.share({ title: c.title, text }); else { await navigator.clipboard.writeText(text); alert('Chat copiata.'); } } catch (_) {}
+      navigator.clipboard?.writeText(c.entries.map((e) => `Tu: ${e.text}\nPragma: ${e.reply}`).join('\n\n'));
+      alert('Chat copiata negli appunti.');
     }
-    document.documentElement.dataset.accent = pref('accent');
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') { document.getElementById('panelModal').classList.remove('open'); profileDropdown.classList.remove('open'); }
-      if (!e.ctrlKey && !e.metaKey) return;
-      if (e.key === '/' || (e.shiftKey && e.code === 'Digit7')) { e.preventDefault(); panel('keys'); }
-      else if (e.shiftKey && e.key.toLowerCase() === 'o') { e.preventDefault(); startNewChat(); }
-      else if (e.key.toLowerCase() === 'k') { e.preventDefault(); toggleSidebar(true); lens.onclick(); }
-    });
+    function panel(id) {
+      profileDropdown.classList.remove('open');
+      const title = document.getElementById('panelTitle'), body = document.getElementById('panelBody');
+      const h = (t, s) => { title.textContent = t; body.innerHTML = s; document.getElementById('panelModal').classList.add('open'); };
+      const rows = (a) => a.map(([k, v]) => `<div class="info-row"><span>${k}</span><strong>${v}</strong></div>`).join('');
+      if (id === 'limits') h('Limiti di utilizzo', `<div class="info-grid">${rows([['Modello', MODELS[currentModel]?.label || 'Pragma 1.6'], ['Tier', currentTier], ['Chat salvate', chats.length], ['Sincronizzazione', window.pmCurrentUser ? 'Cloud attiva' : 'Locale']])}</div>`);
+      else if (id === 'context') h('Contesto personale', `<p>Aggiunto automaticamente alle tue chat.</p><textarea id="ctxTa">${escapeHtml(pref('context'))}</textarea><button class="submit" onclick="pref('context',document.getElementById('ctxTa').value);document.getElementById('panelModal').classList.remove('open')">Salva</button>`);
+      else if (id === 'theme') h('Tema', `<div class="cookie-choice-row">${['blu', 'viola', 'verde', 'nero'].map((a) => `<button class="cookie-choice-btn ${pref('accent') === a || (!pref('accent') && a === 'blu') ? 'active' : ''}" onclick="pref('accent','${a}');applyAccent('${a}');panel('theme')">${a}</button>`).join('')}</div>`);
+      else if (id === 'keys') h('Scorciatoie da tastiera', `<div class="info-grid">${rows([['Invia messaggio', 'Invio'], ['Chiudi finestre', 'Esc'], ['Questo elenco', 'Ctrl + /']])}</div>`);
+      else if (id === 'mark') h('Firma nei file esportati', `<button class="cookie-choice-btn ${pref('mark') ? 'active' : ''}" onclick="pref('mark',pref('mark')?'':'1');panel('mark')">${pref('mark') ? 'Attiva' : 'Disattivata'}</button>`);
+      else if (id === 'import') h('Importa informazioni salvate', `<input type="file" accept=".json" onchange="const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(Array.isArray(d)){chats=d;saveStore();renderChatHistory();alert('Importate.');}}catch(_){alert('File non valido.');}};r.readAsText(this.files[0])">`);
+      else if (id === 'notice') h('Informativa privacy', '<p>Le chat restano sul tuo dispositivo e, se accedi, sul tuo account per sincronizzarle. I messaggi inviati vengono elaborati per generare le risposte.</p>');
+      else if (id === 'privacy') h('Privacy Policy', '<h3>Dati trattati</h3><p>Account, preferenze, cronologia chat e widget.</p><h3>Conservazione</h3><p>Finché mantieni l’account o i dati locali.</p><h3>Diritti</h3><p>Puoi esportare o eliminare le chat in qualsiasi momento.</p>');
+      else if (id === 'terms') h('Termini e condizioni', '<p>PragMatrix AI è fornito così com’è. Verifica sempre le informazioni critiche prima di agirvi.</p>');
+      else if (id === 'about') h('Info aggiuntive', `<div class="info-grid">${rows([['Prodotto', 'PragMatrix AI'], ['Sviluppo', 'Gek AI Technologies'], ['Modelli', 'Pragma 1.6 · Bird 1.0']])}</div>`);
+      else if (id === 'feedback') h('Invia feedback', `<textarea id="fbTa" placeholder="Scrivi qui…"></textarea><button class="submit" onclick="alert('Grazie per il feedback.');document.getElementById('panelModal').classList.remove('open')">Invia</button>`);
+      else if (id === 'help') h('Guida', '<p>Scrivi in basso, usa i chip per meteo, notizie o quiz, apri Live per parlare a voce e aggiungi widget dal pannello a destra.</p>');
+    }
+    document.addEventListener('keydown', (e) => { if ((e.ctrlKey || e.metaKey) && e.key === '/') { e.preventDefault(); panel('keys'); } });
 
-    function openWidgets() {
-      document.getElementById('sidebar').classList.remove('open');
-      document.getElementById('widgetPanel').classList.add('open');
-      document.getElementById('backdrop').classList.add('open');
-    }
-    // Voce: sceglie la piu naturale installata sul dispositivo
-    const speakNative = speechSynthesis.speak.bind(speechSynthesis);
-    speechSynthesis.getVoices();
-    speechSynthesis.speak = (u) => {
-      const lang = (u.lang || 'it').slice(0, 2);
-      const score = (v) => (/natural|neural/i.test(v.name) ? 8 : 0) + (/premium|enhanced|migliorata/i.test(v.name) ? 6 : 0) + (/google/i.test(v.name) ? 4 : 0) + (/isabella|elsa|diego|alice|federica/i.test(v.name) ? 2 : 0);
-      const best = speechSynthesis.getVoices().filter((v) => v.lang.startsWith(lang)).sort((a, b) => score(b) - score(a))[0];
-      if (best) u.voice = best;
-      u.rate = 1.03;
-      speakNative(u);
+    const searchInput = document.getElementById('chatSearch');
+    if (chats.length > 4) searchInput.style.display = 'block';
+    searchInput.oninput = () => { const q = searchInput.value.toLowerCase(); document.querySelectorAll('.history-item').forEach((el) => { el.hidden = !el.textContent.toLowerCase().includes(q); }); };
+
+    const geoLabel = document.getElementById('geoLabel');
+    const setCity = (c) => { userCity = c; try { localStorage.setItem('pragmatrix_city', c); } catch (_) {} geoLabel.textContent = c || 'Attiva posizione'; };
+    setCity(userCity);
+    document.getElementById('geoBtn').onclick = () => {
+      if (!navigator.geolocation) return;
+      geoLabel.textContent = 'Rilevo…';
+      navigator.geolocation.getCurrentPosition(async (p) => {
+        try { const r = await fetch(`[https://nominatim.openstreetmap.org/reverse?lat=$](https://nominatim.openstreetmap.org/reverse?lat=$){p.coords.latitude}&lon=${p.coords.longitude}&format=json`); setCity((await r.json()).address?.city || (await r.json()).address?.town || ''); } catch (_) { setCity(''); }
+      }, () => setCity(''));
     };
 
-    syncAccountUI();
-    if (activeChatId) switchChat(activeChatId);
-  </script>
-  <script type="module">
-    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+    function openWidgets() {
+      document.getElementById('sidebar')?.classList.remove('open');
+      document.getElementById('widgetPanel')?.classList.add('open');
+      document.getElementById('backdrop')?.classList.add('open');
+    }
 
-    const SUPABASE_URL = "https://kuexvkurshvgsjctgoeh.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_AG30PnMPu5dJ6PyTQcqbLg_uRnC5x-Q";
-    const supabase = createClient(SUPABASE_URL, SUPABASE_KEY, {
+    syncAccountUI();
+    renderWidgets();
+    if (activeChatId && chats.some((c) => c.id === activeChatId)) switchChat(activeChatId);
+  </script>
+
+  <script type="module">
+    import { createClient } from '[https://esm.sh/@supabase/supabase-js@2](https://esm.sh/@supabase/supabase-js@2)';
+
+    const SUPABASE_URL = '[https://zljbzzqcfxmxzljbzzqc.supabase.co](https://zljbzzqcfxmxzljbzzqc.supabase.co)';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpsamJ6enFjZnhteHpsamJ6enFjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzIyNDI3NTIsImV4cCI6MjA4NzgxODc1Mn0.Y29kZS1zdXBhYmFzZS1hbm9uLWtleQ';
+
+    const supabase = createClient(SUPABASE_URL, SUPABASE_ANON_KEY, {
       auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
     });
 
     window.pmSupabase = supabase;
 
-    window.pmSignInOAuth = async (provider) => {
+    window.pmSignInOAuth = async function (provider) {
       const redirectTo = window.location.origin + window.location.pathname;
       const { error } = await supabase.auth.signInWithOAuth({
         provider,
         options: { redirectTo }
       });
-      if (error) console.error("Login error:", error.message);
+      if (error) {
+        alert('Errore accesso ' + provider + ': ' + error.message);
+      }
     };
 
-    window.pmSignInGoogle = () => window.pmSignInOAuth("google");
-
-    window.pmSignOut = async () => {
+    window.pmSignOut = async function () {
       await supabase.auth.signOut();
     };
 
-    async function syncProfileAndChats(session) {
-      const user = session?.user;
-      if (!user) {
-        if (typeof stopCloudPolling === "function") stopCloudPolling();
-        if (typeof window.pmApplySupabaseUser === "function") window.pmApplySupabaseUser(null);
-        return;
-      }
-
-      try {
-        await supabase.from("profiles").upsert({
-          id: user.id,
-          email: user.email,
-          full_name: user.user_metadata?.full_name || user.user_metadata?.name || null,
-          avatar_url: user.user_metadata?.avatar_url || null,
-          updated_at: new Date().toISOString()
-        }, { onConflict: "id" });
-      } catch (err) {
-        console.warn("Profiles upsert skipped:", err);
-      }
-
-      if (typeof window.pmApplySupabaseUser === "function") {
-        window.pmApplySupabaseUser(user);
-      } else {
-        window.pmCurrentUser = user;
-        if (typeof window.syncAccountUI === "function") window.syncAccountUI();
-      }
-
-      if (typeof pullCloudState === "function") pullCloudState(true);
-      if (typeof startCloudPolling === "function") startCloudPolling();
+    const { data: { session } } = await supabase.auth.getSession();
+    if (session?.user && typeof window.pmApplySupabaseUser === 'function') {
+      window.pmApplySupabaseUser(session.user);
+      if (typeof pullCloudState === 'function') await pullCloudState(true);
+      if (typeof startCloudPolling === 'function') startCloudPolling();
+    } else if (typeof updateSyncBadge === 'function') {
+      updateSyncBadge();
     }
 
-    supabase.auth.onAuthStateChange((_event, session) => {
-      syncProfileAndChats(session);
+    supabase.auth.onAuthStateChange(async (_event, nextSession) => {
+      if (typeof window.pmApplySupabaseUser === 'function') {
+        window.pmApplySupabaseUser(nextSession?.user || null);
+      }
+      if (nextSession?.user) {
+        if (typeof pullCloudState === 'function') await pullCloudState(true);
+        if (typeof startCloudPolling === 'function') startCloudPolling();
+      } else {
+        if (typeof stopCloudPolling === 'function') stopCloudPolling();
+        if (typeof updateSyncBadge === 'function') updateSyncBadge();
+      }
     });
-
-    const { data } = await supabase.auth.getSession();
-    if (data.session) await syncProfileAndChats(data.session);
   </script>
 </body>
 </html>
